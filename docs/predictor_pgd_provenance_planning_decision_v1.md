@@ -118,3 +118,19 @@ snapshots are retained in
 The next user decision is **Adopt local planning only** or **Keep current hold**.
 Automatic commit/push applies to this completed proposal, then continuation waits
 for that explicit planning decision. No new adoption record has been emitted.
+
+## Preservation seal publication correction v2
+
+The original v1 seal's final member check failed: its stdout log was hashed while
+empty, then filled after hashing. This was a publication bookkeeping error, not
+a candidate or scientific test failure. The v1 seal, log, basis, sources and
+PASS emission remain unchanged as history; the later FAIL review is retained in
+SEAL-PUBLICATION-FAILURE-v1.json. No failure or status was erased.
+
+The current preservation seal is sealed-provenance-planning-decision-v2.json.
+It starts from the unchanged preceding-stage seal, includes every retained v1
+artifact and exact publication snapshots, and uses stable membership with no
+stdout redirection into the census. Its writer verifies every new member before
+returning success. The independent policy-proposal saved audit's original first
+PASS remains separate and was not rerun. Proposal adoption remains pending;
+this correction grants no planning, source, target or execution permission.

@@ -2654,3 +2654,24 @@ guards/owner/hash/immutablecopies/EVERYfreshhash/orderedstate_digest/durability/
 shutdown/continuingclocks fixed. TrainingPGD5/EOT1/routineEOT1/optimizerbackward/
 registry/studyYAML/financial200/160/40/single10caps+holds fixed; oldsnapshots NOT
 currentquotes/balance. Earlier entries historical.
+
+## 2026-11-28: Retain and correct planning proposal seal failure
+
+LATEST November28: PLANNING PROPOSAL SEAL v2 CORRECTION; ADOPTION STILL PENDING.
+Initial proposal commit52802de pushed. Final v1 seal-member review FAIL: stdoutlog
+hashedempty then filled aftercensus. V1 seal/log/basis/sources/PASS emission and
+failure record PRESERVED; no candidate/scientific failure or saved-audit rerun.
+Current seal sealed-provenance-planning-decision-v2.json uses stable membership,
+no redirected stdout in census, verifies all newmembers before success. New v2
+publication snapshots retain all oldhistory byteexact. Original independent
+saved audit FIRSTPASS73643priorhashes/78182fixtures/0new/203pins/sixdefs unchanged.
+Proposal remains PROPOSED_PENDING_NOT_ADOPTED/request PENDING_NOT_AUTHORIZED.
+NO new planning/source/target/execution permission or gatechange. All science/
+native/guard/owner/hash/copy/durability/shutdown/continuingclock/resource/financial/
+history/consumedrecords fixed. All39context/eightrealgroupsOPEN/20DRR24DAS NI/NP.
+Realattempts0/bindingnull/targetHOLD/research-trainingfalse. FIFO LSTAT ONLY NEVER
+OPEN/READ/HASH; priorv4 LOCAL dev33 conditions/old29/target66307/four exceptions
+unchanged. No mountprobe/remap/waiver/volume/causeclaim. Standing commit+push
+correction then wait for exact localplanning-only decision; no trainingestimate.
+Details in provenance planning decision guide/report and raw
+pgd-provenance-planning-decision-v1-20261128/SEAL-PUBLICATION-FAILURE-v1.json.

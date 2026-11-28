@@ -23,7 +23,7 @@
   "budget_gate_opened": false,
   "candidate_runner_scientific_callbacks_or_new_cases_or_oracles": 0,
   "collector_operational_path_API_scope_or_source_implementation_designed": false,
-  "completed_Git_operation_record": "runs/pretrained/diagnostic/pgd-provenance-planning-decision-v1-20261128/COMPLETED-GIT-OPERATION-v1.json",
+  "completed_Git_operation_record": "runs/pretrained/diagnostic/pgd-provenance-planning-decision-v1-20261128/COMPLETED-GIT-OPERATION-v2.json",
   "current_local_device": 16777233,
   "date": "2026-11-28",
   "decision": "LOCAL_PLANNING_SCOPE_PROPOSED_NOT_ADOPTED_REAL_HOLD",
@@ -61,7 +61,17 @@
   "result": "PASS",
   "scientific_candidate_or_replay_started": false,
   "scientific_value_decode_recalc_process_clock_timer_GPU_proof_network_target_in_audit": false,
-  "seal": "runs/pretrained/diagnostic/pgd-provenance-planning-decision-v1-20261128/sealed-provenance-planning-decision-v1.json",
+  "seal": "runs/pretrained/diagnostic/pgd-provenance-planning-decision-v1-20261128/sealed-provenance-planning-decision-v2.json",
+  "seal_publication_history": {
+    "corrected_seal_version": 2,
+    "failure_record": "runs/pretrained/diagnostic/pgd-provenance-planning-decision-v1-20261128/SEAL-PUBLICATION-FAILURE-v1.json",
+    "failure_record_sha256": "862d0773cc64f20bee2967e9c1d0f2c3cd944cf9b29074348904d9d9ce08689b",
+    "original_independent_saved_audit_first_PASS_not_repeated_or_promoted": true,
+    "original_v1_final_member_review": "FAIL_LOG_CHANGED_AFTER_HASH",
+    "original_v1_seal_log_basis_sources_statuses_retained": true,
+    "v2_final_member_verification_required_before_success": true,
+    "v2_stdout_not_redirected_into_membership": true
+  },
   "source_pins": 203,
   "standing_user_commit_push_scope_preserved": true,
   "starting_state": {

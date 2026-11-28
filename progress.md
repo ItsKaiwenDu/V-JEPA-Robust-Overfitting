@@ -1,5 +1,24 @@
 # Research Progress Reports
 
+LATEST November28: PLANNING PROPOSAL SEAL v2 CORRECTION; ADOPTION STILL PENDING.
+Initial proposal commit52802de pushed. Final v1 seal-member review FAIL: stdoutlog
+hashedempty then filled aftercensus. V1 seal/log/basis/sources/PASS emission and
+failure record PRESERVED; no candidate/scientific failure or saved-audit rerun.
+Current seal sealed-provenance-planning-decision-v2.json uses stable membership,
+no redirected stdout in census, verifies all newmembers before success. New v2
+publication snapshots retain all oldhistory byteexact. Original independent
+saved audit FIRSTPASS73643priorhashes/78182fixtures/0new/203pins/sixdefs unchanged.
+Proposal remains PROPOSED_PENDING_NOT_ADOPTED/request PENDING_NOT_AUTHORIZED.
+NO new planning/source/target/execution permission or gatechange. All science/
+native/guard/owner/hash/copy/durability/shutdown/continuingclock/resource/financial/
+history/consumedrecords fixed. All39context/eightrealgroupsOPEN/20DRR24DAS NI/NP.
+Realattempts0/bindingnull/targetHOLD/research-trainingfalse. FIFO LSTAT ONLY NEVER
+OPEN/READ/HASH; priorv4 LOCAL dev33 conditions/old29/target66307/four exceptions
+unchanged. No mountprobe/remap/waiver/volume/causeclaim. Standing commit+push
+correction then wait for exact localplanning-only decision; no trainingestimate.
+Details in provenance planning decision guide/report and raw
+pgd-provenance-planning-decision-v1-20261128/SEAL-PUBLICATION-FAILURE-v1.json.
+
 LATEST November28: LOCAL PROVENANCE PLANNING DECISION PROPOSED; NOT ADOPTED.
 Read docs/predictor_pgd_provenance_planning_decision_v1.md, decision config and
 report/checks/2026-11-28-pgd-provenance-planning-decision-v1-local-review.json/md.

@@ -1,5 +1,11 @@
 # V-JEPA Robust Overfitting
 
+**Planning proposal seal correction v2 (November28):**
+The v1 preservation seal's changing stdout log was caught; all failed version
+records remain. V2 uses stable membership and verifies new members. The
+[planning-only proposal](docs/predictor_pgd_provenance_planning_decision_v1.md)
+is still pending, with all source/target/execution/training gates closed.
+
 **Local provenance planning decision proposed (November28):**
 [Proposal](docs/predictor_pgd_provenance_planning_decision_v1.md) requests permission
 for local requirements/design review of a future provenance evidence proposal.
