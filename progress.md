@@ -1,5 +1,84 @@
 # Research Progress Reports
 
+LATEST November28: LOCAL PROVENANCE PLANNING ADOPTED/REVIEWED; SOURCE DRAFT PENDING.
+Read docs/predictor_pgd_provenance_planning_review_v1.md, planning review config and
+report/checks/2026-11-28-pgd-provenance-planning-review-v1-local-review.json/md.
+Raw pgd-provenance-planning-review-v1-20261128. Starting clean56e81848a793da9fad3d6d403abe1a9d75ed8e50
+==origin/main. Exact user **Adopt local planning only.** adopts ONE bounded local
+requirements/design review, bound to prior request/proposal/basis/constraints
+hashes. Adoption changes planning permission ONLY; no collection/source/run/grant/
+operationalrequest/gatechange. Bounded documentary review now COMPLETED; no reuse
+for another design/source/run. STANDING autoCOMMIT+PUSH shorttitle+NUMBERED body
+then continue until human/input/permission/university/training boundary remains.
+Preserve ALL versions/sources/tests/auditors/fixtures/logs/failures/results/statuses.
+
+NEW13role question rows/39CONTEXT-BOUNDS-ORDER actualdefinitions UNKNOWN/OPEN;
+eight exact independent real-evidence groups retained OPEN. Four conceptual paths
+separate already-offline evidence/future regular-file observations/independent
+deployed-live facts/full original workload qualification. No artifactpath supplied,
+not absenceproof. Filebytes/digests/source labels cannot establish actual loaded
+binary/build/ABI/backend/provider, physicalclock/ownership/history or workloadfit.
+No actual targetsubject/path/command/API/encoding/namespace/member/bounds/source/
+operationalroute/activeauthority/budgetdecision selected. All20DRR24DAS NI/NP;
+zero actualcontext or realgapsclosed. Fourteen PE source/domain/firsteffect/
+refusal/error/lifetime/ownership/clock/durability/resource/financial/claims
+obligations +12 lateradmission gates documentary ONLY, not runtime states/
+implementation/testmembership/oracles. Missing/contradictory/unknown facts HOLD;
+no first-last-newest/defaultempty/guessedlimits/historyreset/implicitdereference.
+Missingreceipt never erases effects; causal/processorder not globalepochs.
+
+NEXT fresh LOCAL SOURCE-DRAFT DECISION per LOCAL-SOURCE-DRAFT-PLAN-v1.json and
+NEXT-LOCAL-COLLECTOR-SOURCE-DRAFT-REQUEST-v1.json: ONE UNEXECUTED standalone stdlib
+regular-file provenance observer draft <=65536SOURCEbytes, outside frozen runtime/
+upload graph, plus fullsource/domain/firsteffect/refusal/ownership/clock/resource
+reviewplan. Proposed models/predictor_pgd_provenance_file_observer_draft_v1.py
+ABSENT; request PENDING_NOT_AUTHORIZED. Current localplanning approval permits
+NO collector implementation source. DO NOT author/import/compileforexecution/
+call/test/run it before explicit fresh source-draft adoption. Future source-only
+scope permits no caseplan/oracle/prototype/benchmark/filecollection/dereference/
+process/clock/timer/thread/network/target/GPU/proof/paidwork/CLI/transport/active
+grant-control-handoff-package-launch/runtimebinding/gatechange/operationalrequest.
+Actual subjects/paths/commands/inputbounds/authority unselected; sourcebyte bound
+NOT input/heap/RSS/time/fit proof. Later validation/collection needs concrete
+reviewed source/bounds/owner-clock-error accounting +fresh explicit authorization;
+consumed local32/48/realgrants NOT reusable. Pause after commit/push for source-only
+decision; no university run or target approval requested.
+
+Independent saved auditv1 FIRSTPASS73768priorhashes/78182fixtures/0new/214pins/
+nine frozen definitions/13roles/39slots/8realjoins/4paths/14obligations/12gates.
+No author/reviewer/candidate/runner/originalproject/test/prototype/scientific
+callback or scientificvalue decode-recalc/process/clock/timer/GPU/proof/network/
+target IN AUDIT. JSON/source/AST/FS/hash REAL. Authorv1 syntaxerror BEFORE execution/
+definitionemission; v2 fixes keywordsyntax +actualauthor freeze filename ONLY.
+Both sources/failurelog/twoedit fullinverse retained; not candidate/science test
+failure. Priorproposal v1seal/log failure/v2corrected seal retained unchanged.
+No oldinventory/cache/cost route/closedcohort repeated. Actualv2 48/48PASS/578008B
+and oldv1 657504B/source/runner/oracles/failures/consumedapprovals preserved.
+Candidate19211B/runner15253B locally executedONCE; no newcalls/cases/oracles/source
+changes. Original UNEXECUTED/NOT_RUN bytes history. No trainingpercentage/timeestimate.
+
+Device33 priorv4 conditional LOCAL LSTAT only/old29 refusal/target66307/four exact
+lifecycle exceptions fixed. FIFO LSTAT ONLY NEVER OPEN/READ/HASH. No mountprobe/
+remap/waiver/volume/causeclaim; futuredevicechange NEWrecord/review. Fixturetotal
+78182/new0. Seal sealed-provenance-planning-review-v1.json; stablemembership,
+no stdout redirected into census/allnewmembers verified afterwrite. Liveindexes
+excluded/exactbefore-after snapshots/oldhistory retained byteexact.
+
+All realgrants/usedlocal32/48 scopes CONSUMED/attempts0/bindingnull/targetHOLD_NOT_
+READY_NOT_REQUESTED/research-trainingFALSE. Remotequiescence/deployedbinary-build-
+ABI-backend-provider/actualcurrentphase execution UNKNOWN; no lostprimarycauseclaim.
+Proof31gradients/wholeunits0/scientificcandidate-replay notstarted/oldfailed-partial-
+pending-consumed fixed. Budget REJECT_CURRENT_ROUTE_FOR_NEW_SCOPE; supportedv5
+unconditional refusal beforedelegateclock/ATTEMPT/connection, no private/older
+bypass/universalphysicalproof. Graph56uploads936711B/runtime48files481518B/cache47/
+ninesupervisors/270paths/controld997bf9e...fixed; oldv347/450548B historical.
+Objective120/unit720/setup180/proof60/soft2280-hard2400/final120/collection600/
+connection3000/RSS4GiB/allocator7GiB/allothercaps fixed. Originalscience/native/
+guards/owner/hash/immutablecopies/EVERYfreshhash/orderedstate_digest/durability/
+shutdown/continuingclocks fixed. TrainingPGD5/EOT1/routineEOT1/optimizerbackward/
+registry/studyYAML/financial200/160/40/single10caps+holds fixed; oldsnapshots NOT
+currentquotes/balance. Earlier entries historical.
+
 LATEST November28: PLANNING PROPOSAL SEAL v2 CORRECTION; ADOPTION STILL PENDING.
 Initial proposal commit52802de pushed. Final v1 seal-member review FAIL: stdoutlog
 hashedempty then filled aftercensus. V1 seal/log/basis/sources/PASS emission and

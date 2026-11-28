@@ -1,5 +1,15 @@
 # V-JEPA Robust Overfitting
 
+**Local provenance planning adopted and reviewed (November28):**
+[Design review](docs/predictor_pgd_provenance_planning_review_v1.md) separates
+future file observations from deployed/live facts and full workload gates.
+All39 actual definitions/eight real groups remain open. Fourteen source-review
+obligations and12later gates retained; no collector code or target work.
+Next: fresh decision on one UNEXECUTED local source draft <=65536B; concrete plan
+pending, source absent. Current budget/execution/research/training gates closed.
+Saved metadata audit passed; automatic commit/push then wait at source boundary.
+Earlier entries historical.
+
 **Planning proposal seal correction v2 (November28):**
 The v1 preservation seal's changing stdout log was caught; all failed version
 records remain. V2 uses stable membership and verifies new members. The
