@@ -1,5 +1,97 @@
 # Research Progress Reports
 
+LATEST November28: OBSERVER SOURCE DRAFTED/STATIC REVIEWED; UNEXECUTED, REAL HOLD.
+Read docs/predictor_pgd_provenance_observer_source_draft_v1.md, source draft config
+and report/checks/2026-11-28-pgd-provenance-observer-source-draft-v1-local-review.json/md.
+Raw pgd-provenance-observer-source-draft-v1-20261128. Starting cleanafe6d1560155c9b60706e10faa36e08913ce7fb0
+==origin/main. Exact user "I approve." binds prior concrete LOCAL source-only
+request/plan/question. One new standalone stdlib source9589B<=65536B/hash6a9ecbdd...
+models/predictor_pgd_provenance_file_observer_draft_v1.py outside frozen runtime/
+upload graph. Source-only authoring/static review COMPLETED; NOT reusable for
+cases/plan/run/collection. STANDING autoCOMMIT+PUSH shorttitle+NUMBERED description
+then continue until human/input/permission/university/training boundary remains.
+Preserve ALL versions/sources/tests/auditors/fixtures/logs/failures/results/statuses.
+
+UNEXECUTED: DO NOT import/compileforexecution/call/test/prototype/benchmark this
+module without NEW explicit reviewed scope. Public observe_regular_file raises
+FO_NOT_ADMITTED unconditionally before argument inspection or file-port dispatch.
+Private _draft_owned_fd_copy contains REAL fstat/pread/hash IF called; NOT called
+by publicentry, NOT supported/admitted/authorized, NO privatecall/bypass allowed.
+No pathopener/resolver/traversal/FDacquisition/close/dup/writer/CLI/transport/
+process/thread/clock/timer/network/project/sciencecallback or activebinding.
+No original runtime/upload/cache/control gate/source/graph change. Source
+definitionload/import/exception/traceback work not free/zero-cost or privacyproof.
+
+Six ASTdefinition/range anchors/18source-domain-refusal reviewsteps/22sourcecoded
+identifiers/10proposedjournal labels. Source relations NOT executed paths/tests/
+oracles/inverse/domain/OSsecurity proof or adopted operationalencoding/protocol.
+Exactprimitive/declaredkind/identity/size/request/call bounds only proposedprivate
+logic; supplied values NEVER authority. Regular physicalowner/heldFD domain must
+be independently established BEFORE first fstat; this is UNIMPLEMENTED/UNPROVEN.
+FIFO/unknownhandle NOT admitted. Private cap counters NOT actual limits/OSquota/
+heap/RSS/time/completeunitfit. Stat equality NOT atomic/immutable source proof;
+copydigest NOT actualdeployedbinary/build/ABI/backend/provider or alloriginal
+freshhashes/immutablecopies/orderedstate_digest completion. Read-starts precede
+I/O, priorjournal entries/blocks retained, but post-effect appends/allocations can
+fail; missingreceipt never erases effects. PrimaryOS/BaseException propagates;
+no errorretry/fallback/historyreset/clockreset. Journals NOT durableledger/erasure/
+ownership/clock/fullhistory proof. All joins unknown/actualexecution-research-
+trainingflags hardFalse/attempts0/bindingnull/targetHOLD in proposed output.
+
+Eight localqualification gaps OPEN; all39actual CONTEXT-BOUNDS-ORDER slots/eight
+real-evidence groups OPEN; all20DRR24DAS NI/NP. Fourteen PE joins/all12 later gates
+still unqualified. ZERO actualcontext/realgapsclosed. No actualsubject/path/API/
+encoding/membernamespace/operationalbounds/authority selected or bound. No
+first-last-newest/defaultempty/guessedlimits/implicitdereference. Per-call empty
+journal NOT empty realhistory. Causal/processorder not globalcrossprocess epochs.
+
+NEXT fresh LOCAL PLAN-PREPARATION DECISION per NEXT-LOCAL-VALIDATION-PLAN-REQUEST-
+v1.json: ceiling<=8NEW publicentry refusal cases ONLY. Ceiling NOT membership/
+expected outputs; NO cases/recipes/oracles/foreignobjects created. Permission to
+PREPARE bounded newplan+independent expectedrefusals/empty-observationtraces/freeze
+only requested, PENDING_NOT_AUTHORIZED. Current source-only scope permits NO
+caseplan/membership/oracle. DO NOT prepare until fresh explicit approval. No
+candidateimport/compileforexecution/call/privatekernelcall/file-FDobservation/
+originalcallback/prototype/benchmark/target/GPU/proof/paid/active authority/gate
+change. Any later RUN needs complete frozenplan +separate explicit decision.
+PrivateIO remains unsupported/unexecuted/outside request. Newpublicrefusal tests
+could not qualify privatekernel/actualcontext/provenance/budget/training. Old
+local32/48/real grants CONSUMED_NOT_REUSABLE. Pause after commit/push for newlocal
+plan-preparation decision; NO universityrun or targetoperationalrequest.
+
+Independent saved auditv1 FIRSTPASS73860priorhashes/78182fixtures/0new/225pins/
+nine frozen definitions/9589Bsource/sixanchors/18steps/14PE/22codes/10labels/
+eightlocalgaps/39slots/eightrealgroups. No author/reviewer/candidate/runner/
+originalproject/test/prototype/scientific callback or scientificvalue decode-
+recalc/process/clock/timer/GPU/proof/network/target IN AUDIT. JSON/source/AST/FS/
+hash REAL. No oldinventory/cache/cost route/closedcohort repeated. Actualv2
+48/48PASS/578008B and oldv1 657504B/source/runner/oracles/consumedscopes/failures/
+corrections retained unchanged. Oldcandidate19211B/runner15253B executedONCE
+distinct from NEW observer UNEXECUTED. All oldsource UNEXECUTED/NOT_RUN bytes
+history. Earlier metadataauthor/seal-log failures retained. No newscientificwork.
+
+Device33 priorv4 conditional LOCAL LSTAT only/old29 refusal/target66307/four exact
+lifecycle exceptions fixed. FIFO LSTAT ONLY NEVER OPEN/READ/HASH. No mountprobe/
+remap/waiver/volume/causeclaim; futuredevicechange NEWrecord/review. Fixturetotal
+78182/new0; seal sealed-provenance-observer-source-draft-v1.json uses stable
+membership/no redirectedstdout in census/post-write newmember checks. Liveindexes
+excluded/exactbefore-after snapshots/oldhistory retained byteexact.
+
+All realgrants/usedlocal32/48 scopes CONSUMED/attempts0/bindingnull/targetHOLD_NOT_
+READY_NOT_REQUESTED/research-trainingFALSE. Remotequiescence/deployedbinary-build-
+ABI-backend-provider/actualcurrentphase execution UNKNOWN; no lostprimarycauseclaim.
+Proof31gradients/wholeunits0/scientificcandidate-replay notstarted/oldfailed-partial-
+pending-consumed fixed. Budget REJECT_CURRENT_ROUTE_FOR_NEW_SCOPE; supportedv5
+unconditional refusal beforedelegateclock/ATTEMPT/connection, no private/older
+bypass/universalphysicalproof. Graph56uploads936711B/runtime48files481518B/cache47/
+ninesupervisors/270paths/controld997bf9e...fixed; oldv347/450548B historical.
+Objective120/unit720/setup180/proof60/soft2280-hard2400/final120/collection600/
+connection3000/RSS4GiB/allocator7GiB/allothercaps fixed. Originalscience/native/
+guards/owner/hash/immutablecopies/EVERYfreshhash/orderedstate_digest/durability/
+shutdown/continuingclocks fixed. TrainingPGD5/EOT1/routineEOT1/optimizerbackward/
+registry/studyYAML/financial200/160/40/single10caps+holds fixed; oldsnapshots NOT
+currentquotes/balance. No trainingpercentage/timeestimate. Earlier entries historical.
+
 LATEST November28: LOCAL PROVENANCE PLANNING ADOPTED/REVIEWED; SOURCE DRAFT PENDING.
 Read docs/predictor_pgd_provenance_planning_review_v1.md, planning review config and
 report/checks/2026-11-28-pgd-provenance-planning-review-v1-local-review.json/md.

@@ -1,5 +1,15 @@
 # V-JEPA Robust Overfitting
 
+**Provenance observer source drafted, unexecuted (November28):**
+[Source review](docs/predictor_pgd_provenance_observer_source_draft_v1.md) records
+the9589B stdlib draft: public entry refuses; private proposed file I/O remains
+undispatched/unqualified. Six anchors/18review steps; all39actual definitions/
+eight real groups remain open. No module import/call/test or file observation.
+Next fresh decision: prepare a new <=8case PUBLIC-refusal validation plan only;
+ceiling not membership, no execution/private I/O permitted. Current gates closed.
+Saved metadata audit passed; automatic commit/push then wait at plan boundary.
+Earlier entries historical.
+
 **Local provenance planning adopted and reviewed (November28):**
 [Design review](docs/predictor_pgd_provenance_planning_review_v1.md) separates
 future file observations from deployed/live facts and full workload gates.
