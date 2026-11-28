@@ -1,5 +1,14 @@
 # V-JEPA Robust Overfitting
 
+**Observer public-refusal plan frozen (November28):**
+[Six-case plan](docs/predictor_pgd_provenance_observer_validation_plan_v1.md):
+four plain-data cases/two trap recipes; independent expected refusals/empty
+observations. All NOT_RUN; observer/runner/capture unexecuted, source unchanged.
+Completecaseevidence189006B under1MiB. Private I/O unadmitted; all39actual slots/
+eight real groups open. Metadata audit passed. Next fresh decision: one frozen
+LOCAL six-call run, no warmup/retry/private I/O/target work. All real gates closed.
+Automatic commit/push then wait for that exact execution approval. Earlier historical.
+
 **Provenance observer source drafted, unexecuted (November28):**
 [Source review](docs/predictor_pgd_provenance_observer_source_draft_v1.md) records
 the9589B stdlib draft: public entry refuses; private proposed file I/O remains
