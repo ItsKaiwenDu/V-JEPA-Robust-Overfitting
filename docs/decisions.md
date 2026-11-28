@@ -2505,3 +2505,79 @@ owner/hash/immutablecopies/EVERYfreshhash/orderedstate_digest/durability/shutdow
 continuingclocks fixed. TrainingPGD5/EOT1/routineEOT1/optimizerbackward/registry/
 studyYAML/financial200/160/40/single10caps+holds fixed; oldsnapshots not currentquotes/
 balance. No trainingpercentage/timeestimate. Earlier entries historical.
+
+## November28: review saved v2 evidence limits; require new offline evidence
+
+LATEST November28: V2 SAVED-RESULT BOUNDARIES REVIEWED; NEW OFFLINE EVIDENCE NEEDED.
+Read docs/predictor_pgd_documentary_evidence_boundaries_v2.md, evidence-boundaries
+config and report/checks/2026-11-28-pgd-documentary-evidence-boundaries-v2-local-review.json/md.
+Raw pgd-documentary-evidence-boundaries-v2-20261128. Starting clean4c5eb6a3f59386e18aa79b30d7f93ea3815be804
+== origin/main after actualv2 local48PASS commit/push. STANDING user autoCOMMIT+
+PUSH reviewed bigsteps short title+NUMBERED description then CONTINUE until human/
+input/permission/university/training boundary. Preserve ALL versions/sources/tests/
+auditors/fixtures/logs/failures/results/statuses/claims. This step DATA-ONLY saved
+NEW-v2 result/source relations; no candidate/runner/original callback or new run.
+
+Nine new nested code relations/13roleHOLD reason joins in sevenprimary cases/four
+strictguard-priority combinations/six empty-null-unknown sample joins. Those saved
+literal outcomes observed; receipts NOT instrumented fieldvisit traces/universal
+priority/domain/inverse/error/physicalownership or absence-of-effects proof.
+Sources/ASTrelations inherited from frozen v2 review, no oldinventory rerun.
+All39actual CONTEXT/BOUNDS/ORDER definitions/namespace/vocabulary/member completeness/
+source-origins/authority/clocks/ownership/resource joins remain unsupplied/unproven.
+All20DRR24DAS NI/NP/eight independentrealgroupsOPEN; zero actualcontext or real
+evidence groups closed. Synthetic JSONidentity/labels/role syntax are not actual
+provenance/completehistory/owned clock/physicalhandle/fit/permission. Required-null
+refusal covered samples, nullable/empty/innerunknown stayHOLD. Missing receipts
+never erase effects; no first-last-newest/defaultempty/guessedlimits/historyreset.
+Budget REJECT_CURRENT_ROUTE_FOR_NEW_SCOPE fixed; localPASS NOT budget solution.
+
+Independent saved auditv1 FIRSTPASS73551priorhashes/78182fixtures/0new/195pins/
+seven frozen definitions/48saved joins/9codes/13role reasons/4priority/6null-empty/
+4families/8realgroups/39slots/4intake categories. No author/reviewer/capture/
+candidate/runner/originalproject/test/prototype/scientific callback or scientific
+value decode-recalc/process/clock/timer/GPU/proof/network/target IN AUDIT. Metadata
+JSON/source/FS/hash REAL. Actualv2 48/48PASS/578008B caseevidence and oldv1 657504B/
+consumed local48/32/realgrants/43boundary/proof/cost/closedcohorts/source/runner/
+oracles/failures/corrections preserved NOT repeated/promoted. Candidate19211B and
+runner15253B locally executedONCE; originalUNEXECUTED/NOT_RUN bytes HISTORY. No
+additionalcandidate/runner calls/source changes/newcases/oracles/adoption/resolver.
+Device33 priorv4 conditional LOCAL LSTAT only; old29 refusal/target66307/four exact
+lifecycle exceptions fixed. FIFO LSTAT ONLY NEVER OPEN/READ/HASH; no mountprobe/
+remap/waiver/volume/cause claim. Futuredevicechange NEWrecord/review. Fixturetotal
+78182/new0. Seal sealed-documentary-evidence-boundaries-v2.json; liveindexes
+excluded/exact before-after snapshots included, oldindexhistory byteexact.
+
+NEXT REQUIRED USER INPUT per NEXT-USER-NEW-EVIDENCE-INPUT-v1.json and OFFLINE-
+EVIDENCE-INTAKE-BRIEF-v1.json: exact path to a NEW already-offline actualcontext-
+definition or targetprovenance artifact +its subject/version/domain, OR state none.
+Four intake topics: justified complete role namespaces/vocabulary/member/bounds/
+order definitions; actual deployed executable/library/build/source/ABI/backend/
+provider identity; realhistory/ownedclock/held-death-status-closure facts; original
+full guardedworkload/domain/resource/freshreplay/recovery/economics/protocol gates.
+Artifact existence NOT assumed. Future artifact review first bounded LOCAL metadata/
+source ONLY; NO automaticdereference/import/modeldeserialization/targetcollector/
+command/sourcechange/API/constructor/resolver/active operationalmaterial/request/
+grant/targetaction. More synthetic cases cannot supply missing external facts;
+no closed inventory/cost route/cohort repeat without genuinely new evidence.
+PAUSE automaticcontinuation after this review commit/push for needed new input.
+Current localvalidation covered scope complete/approvalCONSUMED_NOT_REUSABLE.
+No candidate/runner or target execution authority remains; every later original source/inverse/
+domain/refusal/ownership/timing/memory/freshreplay/recovery/economics/calibration/
+data/protocol/training gate independent. No trainingpercentage/timeestimate.
+
+All realgrants/usedlocalapprovals CONSUMED/attempts0/bindingnull/targetHOLD_NOT_READY_
+NOT_REQUESTED/research-trainingFALSE. No university query/SSH/upload/download/install/
+retry/resume/retrieval/cleanup/GPU/proof/paidwork/manualpaste/active grant-control-
+handoff-package-launch/operationalrequest. Remotequiescence/deployedbinary-build-
+ABI-backend-provider/actualcurrentphase execution UNKNOWN; no lostprimarycauseclaim.
+Proof31gradients/wholeunits0/scientificcandidate-replay notstarted/oldfailed-partial-
+pending-consumed fixed. Oldv347/450548B NOT current48/481518B. Supportedv5 unconditional
+refusal beforedelegateclock/ATTEMPT/connection; no private/older bypass/universal
+physicalproof. Graph56uploads936711B/runtime48files481518B/cache47/ninesupervisors/
+270paths/controld997bf9e...fixed. Objective120/unit720/setup180/proof60/soft2280-
+hard2400/final120/collection600/connection3000/RSS4GiB/allocator7GiB/allothercaps
+fixed. Originalscience/native/guards/owner/hash/immutablecopies/EVERYfreshhash/
+orderedstate_digest/durability/shutdown/continuingclocks fixed. TrainingPGD5/EOT1/
+routineEOT1/optimizerbackward/registry/studyYAML/financial200/160/40/single10caps+holds
+fixed; oldsnapshots not currentquotes/balance. Earlier entries historical.

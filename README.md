@@ -1,5 +1,13 @@
 # V-JEPA Robust Overfitting
 
+**Validator v2 evidence boundaries reviewed (November28):**
+[Review and offline intake](docs/predictor_pgd_documentary_evidence_boundaries_v2.md)
+retain the48/48 localPASS and distinguish covered syntax/refusals from missing
+actual context and target provenance. All39 definitions/eight real groups open;
+original budget route still rejected. Saved metadata audit passed; no rerun.
+Next input: a NEW offline artifact path and its subject/domain, or none. Automatic
+commit/push then pause for that input. Target work/training closed. Earlier historical.
+
 **Validator v2 local48 validation passed (November28):**
 [Results](docs/predictor_pgd_documentary_validation_v2.md):48NEW cases/48calls,
 2structure-only/11HOLD/35refusals, no retries or unexpected errors. Complete case
