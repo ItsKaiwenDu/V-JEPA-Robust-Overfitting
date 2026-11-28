@@ -2949,3 +2949,102 @@ guards/owner/hash/immutablecopies/EVERYfreshhash/orderedstate_digest/durability/
 shutdown/continuingclocks fixed. TrainingPGD5/EOT1/routineEOT1/optimizerbackward/
 registry/studyYAML/financial200/160/40/single10caps+holds fixed; oldsnapshots NOT
 currentquotes/balance. No trainingpercentage/timeestimate. Earlier historical.
+
+## 2026-11-28: Validate six public observer refusals once
+
+LATEST November28: OBSERVER6 PUBLIC REFUSALS FIRST PASS; LOCAL SCOPE CONSUMED.
+Read docs/predictor_pgd_provenance_observer_validation_v1.md, validation config and
+report/checks/2026-11-28-pgd-provenance-observer-validation-v1-local-review.json/md.
+Raw pgd-provenance-observer-validation-v1-20261128. Starting cleanfa7b25b60c69d7e83098631ac4d455b7eddfbd4e
+==origin/main. Exact user "I approve." after frozen6case execution question binds
+source/runner/capture/freeze BEFORE capturedefinitionload. One LOCAL run approved,
+completed FIRSTPASS, CONSUMED_NOT_REUSABLE/remainingcalls0. Old prep/source/local
+32/48/real grants NOT reused. STANDING autoCOMMIT+PUSH shorttitle+NUMBERED body
+then continue until human/input/permission/university/training boundary remains.
+Preserve ALL versions/sources/tests/auditors/fixtures/logs/failures/results/statuses.
+
+Actual6NEWcases/6publiccalls/oneobserverdefinitionload/6FO_NOT_ADMITTED refusals
+FIRSTPASS. Two foreigntrap constructions/empty hook traces. Each publictrace
+[observe_regular_file]/private tracesEMPTY/declaredport tracesEMPTY. Warmups0/
+retries0/unexpected0/capstops0/privatecalls0/candidateFD-fileobservations0. No
+originalproject/model/scientific callbacks. Fullsource9589B/hash6a9ecbdd...and17
+frozen definitions unchanged before-after. Selectedrunner/capture executedONCE;
+supersededv1 unexecuted. Original UNEXECUTED comments/NOT_RUN/PENDING bytes kept
+HISTORY, not currentclaims. Privatekernel BODY unexecuted/unadmitted; complete
+module compile/load NOT privatequalification. No additional candidate/runner call,
+repeat/newcases/oracles/privatetest/prototype/benchmark authorized or prepared.
+
+Completecaseevidence205705B<=1048576B incl189006B frozenprep +ALL capturetree +
+extra hostloader/source/log/outcome; no dedup/subtraction. Capturestdout236B/
+outer0B<=8192B/runtimeartifacts<=32768B/failurereserve32768 unchanged. Hostloader
+prebound959054B within SAME approvedcap beforeload. Capture/root/private0700
+stages, startconsumption before runnerload/observerstart beforecompile and case
+starts beforeconstruction/call retained. Twentyfour NEW FS records=20capture+
+4host/source/log/outcome, NOT24calls. Prior78182/total78206 fixtures. Artifactcaps
+NOT heap/RSS/time/OSquota/writability/physicaldurability/ownedclock/wholeunitfit.
+All setup/import/definitionload/FS/allocations/hash/capture/errorwork REAL/nonzero/
+unmeasured. No clockreset/overheadsubtraction. Missingreceipt never erases effects.
+
+Independent saved auditv1 FIRSTPASS74083priorhashes/78182priorfixtures/24new/
+78206total/263pins/17unchangedcasefreeze/13savedreviewfreeze/sixactualjoins. No
+author/reviewer/capture/candidate/runner/originalproject/test/prototype/scientific
+callback or scientificvalue decode-recalc/process/clock/timer/GPU/proof/network/
+target IN AUDIT. Approved one run separate, audit NEVER reruns it. JSON/source/
+AST/FS/hash REAL. Source-entry traces NOT originalfield/effect/inverse/fullnative/
+arbitraryPython/error/OSsecurity/privacy/physicalownership/resource proof. Profile/
+audit denials unexercised/notfaultinjected, unchanged nativebindings/restricted
+importer declaredisolation only. All39actual CONTEXT-BOUNDS-ORDER slots/eightreal
+groups/eightprivateIOgaps OPEN/20DRR24DAS NI/NP/ZERO actualgapsclosed. All14PE/all12
+later gates remainindependent. More publicrefusals cannot supply ownedFD facts or
+actualtargetprovenance. Need independentlyqualified regular-file ownership/
+acquisition domain BEFORE privatefirst fstat; integers/identitytuples/caps/empty
+percalljournals NOT ownership/completeness/permission. No first-last-newest/
+defaultempty/guessedlimits/implicitdereference/historyreset/retroactivepermission.
+Source/process/causal order NOT globalcrossprocess epocharithmetic.
+
+NEXT fresh LOCAL DOMAIN-REVIEW DECISION per NEXT-LOCAL-OWNERSHIP-DOMAIN-REVIEW-
+REQUEST-v2.json and LOCAL-OWNERSHIP-DOMAIN-REVIEW-PROPOSAL-v2.json PENDING_NOT_
+AUTHORIZED/PROPOSED_NOT_ADOPTED. One bounded LOCAL requirements/design review ONLY
+of whether a regularFD ownership/acquisition domain could qualify beforefirst
+fstat under every unchangedconstraint. Three proposed deliverables/four exclusion
+groups; no actualdomain/API/route/subject/path/commands/inputlimits/authority/
+implementation selected NOW. Normal document/source metadata reads/writes/hashes
+for that review permitted and REAL; observationfile creation/open/read/hash or
+FDacquisition/query/candidate-helpercall/caseplan-run/prototype/benchmark/
+originalcallback/process-control/clock/timer/thread/network/target/GPU/proof/
+paidwork/active REALgrant-control-handoff-package-launch/runtimebinding/gatechange
+NOT allowed. Public and original gates stayclosed. Feasibility NOT claimed;
+unknown/incompatible staysHOLD. Later source/run needs concrete independent
+review/new explicitauthorization. Prior boundedplanningreview complete; current
+one-run scope consumed, neither grants this NEW domain design. Do not begin
+before fresh adoption. Pause after commit/push for this localdesign-only decision.
+No universityrun/operationaltarget request. V1proposal/request retained pending/
+unadopted; V2 clarifies normalmetadata vs observationI/O, supplementarydelta PASS
+with fullJSONinverse exceptdeclaredclarification/no case/full-audit repeat.
+Metadata-author print-label typo fixedbeforefirstexecution, originalbytes kept;
+no candidate/source/case/capture/result change or failedtest. All priorfailures/
+corrections/source/auditor versions retained. Oldv2 48/48PASS/578008B/v1 657504B/
+closedcohorts/source/runner/oracles/consumedscopes NOT repeated/promoted.
+
+Device33 priorv4 conditional LOCAL LSTAT only/old29 refusal/target66307/four exact
+lifecycle exceptions fixed. FIFO LSTAT ONLY NEVER OPEN/READ/HASH. No mountprobe/
+remap/waiver/volume/causeclaim; futuredevicechange NEWrecord/review. Fixturetotal
+78206/new24. Seal sealed-provenance-observer-validation-v1.json stablemembership/
+no redirectedstdout in census/post-write newmember checks. Liveindexes excluded/
+exactbefore-after snapshots/oldhistory retained byteexact.
+
+All realgrants/usedlocal32/48/observer6 scopes CONSUMED/realattempts0/bindingnull/
+targetHOLD_NOT_READY_NOT_REQUESTED/research-trainingFALSE. Remotequiescence/
+deployedbinary-build-ABI-backend-provider/actualcurrentphase execution UNKNOWN;
+no lostprimarycauseclaim. Proof31gradients/wholeunits0/scientificcandidate-replay
+notstarted/oldfailed-partial-pending-consumed fixed. Budget REJECT_CURRENT_ROUTE_
+FOR_NEW_SCOPE; supportedv5 unconditional refusal beforedelegateclock/ATTEMPT/
+connection, no private/older bypass/universalphysicalproof. Graph56uploads936711B/
+runtime48files481518B/cache47/ninesupervisors/270paths/controld997bf9e...fixed;
+oldv347/450548B historical. Objective120/unit720/setup180/proof60/soft2280-hard2400/
+final120/collection600/connection3000/RSS4GiB/allocator7GiB/allothercaps fixed.
+Originalscience/native/guards/owner/hash/immutablecopies/EVERYfreshhash/ordered
+state_digest/durability/shutdown/continuingclocks fixed. TrainingPGD5/EOT1/routine
+EOT1/optimizerbackward/registry/studyYAML/financial200/160/40/single10caps+holds
+fixed; oldsnapshots NOT currentquotes/balance. No trainingpercentage/timeestimate.
+Earlier entries historical.

@@ -1,5 +1,15 @@
 # V-JEPA Robust Overfitting
 
+**Observer public-refusal validation passed once (November28):**
+[Actual results](docs/predictor_pgd_provenance_observer_validation_v1.md):6/6PASS,
+six public refusals/one definition load, empty declared foreign/private/port traces,
+no retries or candidate file observations. Completeevidence205705B; scope consumed.
+All39actual slots/eight real groups/privateI/O gaps remain open; gates closed.
+Next fresh decision: bounded LOCAL ownership/acquisition-domain requirements/
+design review only, before any first fstat; no implementation/observation/run.
+Saved metadata audit passed. Automatic commit/push then wait for that decision.
+Earlier entries historical.
+
 **Observer public-refusal plan frozen (November28):**
 [Six-case plan](docs/predictor_pgd_provenance_observer_validation_plan_v1.md):
 four plain-data cases/two trap recipes; independent expected refusals/empty
