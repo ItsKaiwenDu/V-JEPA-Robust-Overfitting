@@ -1,5 +1,15 @@
 # V-JEPA Robust Overfitting
 
+**Ownership domain reviewed; all acquisition classes HOLD (November28):**
+[Review](docs/predictor_pgd_provenance_ownership_domain_review_v1.md) records
+five local source/document inputs, four acquisition classes and eighteen
+requirements. No owner or observation domain qualified; no source/case/run.
+Saved metadata audit passed; all39actual slots/eight real groups remain open.
+Next fresh decision: at most six official source-text documents through a
+limited read-only web exception; no download/install or operational action.
+Current gates stay closed. Automatic commit/push then wait at that boundary.
+Earlier entries historical.
+
 **Observer public-refusal validation passed once (November28):**
 [Actual results](docs/predictor_pgd_provenance_observer_validation_v1.md):6/6PASS,
 six public refusals/one definition load, empty declared foreign/private/port traces,

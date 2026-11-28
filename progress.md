@@ -1,5 +1,89 @@
 # Research Progress Reports
 
+LATEST November28: OWNERSHIP DOMAIN REQUIREMENTS REVIEWED; NO DOMAIN QUALIFIED.
+Read docs/predictor_pgd_provenance_ownership_domain_review_v1.md, review config and
+report/checks/2026-11-28-pgd-provenance-ownership-domain-review-v1-local-review.json/md.
+Raw pgd-provenance-ownership-domain-review-v1-20261128. Starting clean783172098fb26dd0f607f0f119a078566ce8f42c
+==origin/main. Exact user "I approve." adopts prior v2 ownership-domain review
+question/proposal by hashes. Three requirements/design deliverables completed;
+four exclusion groups fixed. Normal LOCAL document/source metadata reads/writes/
+hashes allowed and REAL; no observation-file or descriptor operation. STANDING
+autoCOMMIT+PUSH shorttitle+NUMBERED body then continue until genuine human/input/
+permission/university/training boundary remains. Preserve ALL historical bytes.
+
+Five LOCAL contexts=venvconfig/tempfilesource/SDKopen-dup-close docs; 18exact
+source-range anchors/four acquisition classes/18new ODR requirements/12conceptual
+effect-error-lifetime boundaries/18nonoperative checklist items. No actual domain/
+API/route/subject/path/command/inputlimit/authority selected, implemented or proven.
+HOLD_NO_QUALIFIED_ACQUISITION_DOMAIN; suppliedFD/pathmetadata/dup/newcontainer/
+sampledstat/copydigest cannot establish independent owner BEFORE privatefstat.
+Newcontrolledobject class conditionally reviewable only, NOT selected/feasible/
+actualtargetprovenance. Copy requires BOTH earlier source and destination domains.
+
+Localtempfilesource includes imports/locks/PID-random/defaultdiscovery/audit/
+collisionretry/possible probecreate-write-close-unlink. No such code imported or
+called; no defaults/API selected. SDK descriptor sharing/close errors are context
+ONLY, not native Python retry/posterrorstate/build/ABI/provider/actualowner proof.
+Exact new install-prefix basename query found os.py/random.py, no posixmodule.c/
+fileutils.c; outsideprefix NOTsearched/no globalabsence or oldinventoryrepeat.
+All prelude/acquisition/population/read-probe/copy-hash/error/close/publication/
+recovery/shutdown work REAL/nonzero/unmeasured; no overheadsubtraction/clockreset/
+guessedbounds/emptyhistory/first-last-newest/implicitdereference/retropermission.
+Missingreceipt never erases effects. Primary+secondary errors/partial effects/
+unknownownership retained. Causalprocessorder NOT globalcrossprocess epochs.
+
+Independent saved auditv1 FIRSTPASS74211priorhashes/78206priorfixtures/0new/
+280pins/19frozenreviewdefinitions/5contexts/18anchors/4classes/18requirements/
+12boundaries/18checklistjoins. No author/reviewedsource/candidate/helper/runner/
+project/test/prototype/scientific callback or scientificvalue decode-recalc/
+observation/process-control/clock/timer/thread/network/target/GPU/proof IN AUDIT.
+JSON/source/AST/FS/hash REAL. All39actualslots/eightrealgroups/eightprivateIOgaps
+OPEN/20DRR24DAS NI-NP/ZERO actualgapsclosed/14PE and12later gates independent.
+Observer9589B/6a9ecbdd...UNCHANGED; earlier6publiccalls/1definitionload executed
+ONCE/CONSUMEDremaining0/privatebodiesUNEXECUTED; old UNEXECUTED/NOT_RUN bytes
+HISTORY. Prior657504/578008/205705B caseevidence/old32-48cohorts/proof/cost routes
+not repeated. No new case membership/oracle/plan/run/sourceimplementation.
+Metadataauthorv1 rangefailure BEFORE emission (134>132lines), v2 sole anchor fix
+to close ERRORS102–119/fullinverse/source/log/failure retained; not candidatefail.
+
+NEXT separate decision per NEXT-PRIMARY-SOURCE-TEXT-REVIEW-REQUEST-v1.json is
+PENDING_NOT_AUTHORIZED. Proposed at-most-six official CPython/Apple source-text
+documents ONLY to investigate native acquisition/alias/retry/error/close/prelude.
+Current adopted scope excludes network: DO NOT browse before fresh exception.
+Proposed webrequests only official source text +normal local metadata; NO artifact/
+package download/install/sourceimplementation/import/candidate-helpercall/
+observation-FDoperation/caseplan-run/prototype/benchmark/operationalselection/
+process-control/clock/timer/thread/university-SSH/target/GPU/proof/paidwork/active
+grant-control-handoff-package-launch/runtimebinding/gatechange. Officialtext is
+NOT loaded/deployed binary-build-ABI-provider or actualowner attestation; unknown
+staysHOLD. Later source/run needs its own concrete review/fresh explicit scope.
+Pause after standing commit/push for this NEW limited source-text web exception.
+
+Publication selects INDEX-TRANSITIONS-v2.json: v1 new-EOF blankline failure
+and all v1 snapshots retained; v2 fixes only new whitespace +this disclosure.
+
+Device33 priorv4 conditional LOCAL LSTAT only/old29 refusal/target66307/four exact
+lifecycle exceptions fixed. FIFO LSTAT ONLY NEVER OPEN/READ/HASH. No mountprobe/
+remap/waiver/volume/causeclaim; futuredevicechange NEWrecord/review. Fixturetotal
+78206/0new. Seal sealed-provenance-ownership-domain-review-v1.json excludes live
+indexes; exactbefore-after snapshots and ALL prior review roots/history retained.
+
+All realgrants/usedlocal32-48-observer6 scopes CONSUMED/realattempts0/bindingnull/
+targetHOLD_NOT_READY_NOT_REQUESTED/research-trainingFALSE. Remotequiescence/
+deployedbinary-build-ABI-backend-provider/actualcurrentphase execution UNKNOWN;
+no lostprimarycauseclaim. Proof31gradients/wholeunits0/scientificcandidate-replay
+notstarted/oldfailed-partial-pending-consumed fixed. Budget REJECT_CURRENT_ROUTE_
+FOR_NEW_SCOPE; supportedv5 unconditional refusal beforedelegateclock/ATTEMPT/
+connection, no private/older bypass/universalphysicalproof. Graph56uploads936711B/
+runtime48files481518B/cache47/ninesupervisors/270paths/controld997bf9e...fixed;
+oldv347/450548B historical. Objective120/unit720/setup180/proof60/soft2280-hard2400/
+final120/collection600/connection3000/RSS4GiB/allocator7GiB/allothercaps fixed.
+Originalscience/native/guards/owner/hash/immutablecopies/EVERYfreshhash/ordered
+state_digest/durability/shutdown/continuingclocks fixed. TrainingPGD5/EOT1/routine
+EOT1/optimizerbackward/registry/studyYAML/financial200/160/40/single10caps+holds
+fixed; oldsnapshots NOT currentquotes/balance. No trainingpercentage/timeestimate.
+Earlier entries historical.
+
 LATEST November28: OBSERVER6 PUBLIC REFUSALS FIRST PASS; LOCAL SCOPE CONSUMED.
 Read docs/predictor_pgd_provenance_observer_validation_v1.md, validation config and
 report/checks/2026-11-28-pgd-provenance-observer-validation-v1-local-review.json/md.
