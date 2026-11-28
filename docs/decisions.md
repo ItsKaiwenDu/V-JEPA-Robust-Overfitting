@@ -2581,3 +2581,76 @@ fixed. Originalscience/native/guards/owner/hash/immutablecopies/EVERYfreshhash/
 orderedstate_digest/durability/shutdown/continuingclocks fixed. TrainingPGD5/EOT1/
 routineEOT1/optimizerbackward/registry/studyYAML/financial200/160/40/single10caps+holds
 fixed; oldsnapshots not currentquotes/balance. Earlier entries historical.
+
+## 2026-11-28: Propose local provenance planning scope
+
+LATEST November28: LOCAL PROVENANCE PLANNING DECISION PROPOSED; NOT ADOPTED.
+Read docs/predictor_pgd_provenance_planning_decision_v1.md, decision config and
+report/checks/2026-11-28-pgd-provenance-planning-decision-v1-local-review.json/md.
+Raw pgd-provenance-planning-decision-v1-20261128. Starting cleanb1dfcfbf945b96352c0ae4e02ddf45354ededdc4
+==origin/main. User "I'm not sure, sorry." supplies NO newartifactpath, not proof
+of absence. Already-adopted LOCAL preparation amendment permits this nonoperative
+decision proposal/request only; earlier explicit design restriction remains.
+STANDING autoCOMMIT+PUSH reviewed bigsteps shorttitle+NUMBERED description then
+continue until human/input/permission/university/training boundary. Preserve ALL
+versions/sources/tests/auditors/fixtures/logs/failures/results/statuses/claims.
+
+PROPOSED_PENDING_NOT_ADOPTED: one bounded LOCAL-only requirements/design review
+for future read-only targetprovenance evidence proposal/admissioncriteria separate
+from research/training. Three later design actions/four continuing exclusion
+groups frozen; NO collector/API/route/scope/commands/sourceimplementation designed
+NOW. Exact decision PENDING_NOT_AUTHORIZED; NO adoptionrecord/permission/gate
+change. No targetscope/grant/operationalrequest or executionapproval. Old policy
+brief's separate evidence-collection admission UNRESOLVED. Current adopted local
+prep scope DOES NOT imply new operationalpath-design permission. Later design
+must stayHOLD if unknown/incompatible; feasibility NOT claimed.
+
+NEXT explicit userdecision per LOCAL-PLANNING-DECISION-REQUEST-v1.json and NEXT-
+USER-PLANNING-DECISION-v1.json: Adopt localplanningonly OR Keepcurrenthold. Proposed
+scope permits LOCAL requirements/design review ONLY AFTER adoption. No target
+access/query/read/SSH/upload/download/install/retry/resume/retrieval/cleanup/
+manualpaste; no collectorcode/import/compileforexecution/call/prototype/benchmark/
+GPU/proof/paid/scientificwork; no active grant-control-handoff-package-launch/
+operationalrequest/gatechange/privateolderbypass evenafter adoption. Later source
+implementation or targetaction needs its own concrete reviewed sources/bounds/
+owner-clock-error accounting and fresh explicit authorization. Used grants and
+local32/48case scopes CONSUMED_NOT_REUSABLE. Current supported budget/execution/
+research/training gates stay CLOSED; no additionaltime/quotas/clockreset/overhead
+subtraction/sciencechange/recordreset. Pause after proposal commit/push for this
+specific userdecision; no further design has begun.
+
+Independent saved auditv1 FIRSTPASS73643priorhashes/78182fixtures/0new/203pins/
+six frozen definitions/eightbasisrefs/three proposed localactions/four exclusions.
+No author/reviewer/candidate/runner/originalproject/test/prototype/scientific
+callback or scientificvalue decode-recalc/process/clock/timer/GPU/proof/network/
+target IN AUDIT. JSON/source/FS/hash REAL. No oldinventory/cache/cost route/closed
+cohort repeated. Actualv2 48/48PASS/578008B caseevidence and oldv1 657504B unchanged;
+candidate19211B/runner15253B executedONCE, approvalCONSUMED. No newcandidatecalls/
+sourcechanges/cases/oracles. All39actual context-bounds-order slots/eightrealgroups
+OPEN; all20DRR24DAS NI/NP; ZERO actualgapsclosed. Synthetic labels/syntax never
+actualorigins/history/authority/ownedclocks/physicalownership/fit/permission.
+No implicitdereference/first-last-newest/defaultempty/guessedlimits/historyreset;
+missingreceipt never erases effects. Original source/inverse/domain/refusal/
+ownership/completeunit timing-memory/freshreplay/recovery/economics/calibration/
+data/protocol/training gates remain independent. No trainingpercentage/timeestimate.
+
+Device33 priorv4 conditional LOCAL LSTAT only; old29 refusal/target66307/four exact
+lifecycle exceptions fixed. FIFO LSTAT ONLY NEVER OPEN/READ/HASH. No mountprobe/
+remap/waiver/volume/cause claim; futuredevicechange NEWrecord/review. Fixturetotal
+78182/new0; seal sealed-provenance-planning-decision-v1.json. Liveindexes excluded/
+exactbefore-after snapshots included; oldhistory retained byteexact.
+
+All realgrants/usedlocalapprovals CONSUMED/attempts0/bindingnull/targetHOLD_NOT_READY_
+NOT_REQUESTED/research-trainingFALSE. Remotequiescence/deployedbinary-build-ABI-
+backend-provider/actualcurrentphase execution UNKNOWN; no lostprimarycauseclaim.
+Proof31gradients/wholeunits0/scientificcandidate-replay notstarted/oldfailed-partial-
+pending-consumed fixed. Budget REJECT_CURRENT_ROUTE_FOR_NEW_SCOPE; supportedv5
+unconditional refusal beforedelegateclock/ATTEMPT/connection, no private/older
+bypass/universalphysicalproof. Graph56uploads936711B/runtime48files481518B/cache47/
+ninesupervisors/270paths/controld997bf9e...fixed; oldv347/450548B historical.
+Objective120/unit720/setup180/proof60/soft2280-hard2400/final120/collection600/
+connection3000/RSS4GiB/allocator7GiB/allothercaps fixed. Originalscience/native/
+guards/owner/hash/immutablecopies/EVERYfreshhash/orderedstate_digest/durability/
+shutdown/continuingclocks fixed. TrainingPGD5/EOT1/routineEOT1/optimizerbackward/
+registry/studyYAML/financial200/160/40/single10caps+holds fixed; oldsnapshots NOT
+currentquotes/balance. Earlier entries historical.

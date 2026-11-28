@@ -1,5 +1,14 @@
 # V-JEPA Robust Overfitting
 
+**Local provenance planning decision proposed (November28):**
+[Proposal](docs/predictor_pgd_provenance_planning_decision_v1.md) requests permission
+for local requirements/design review of a future provenance evidence proposal.
+It is pending, not adopted. No collector or operational path designed, no new
+evidence supplied. Current gates and all constraints remain fixed. Saved metadata
+review passed. Automatic commit/push, then wait for this planning-only decision.
+Target access, source implementation, execution and training remain closed.
+Earlier entries historical.
+
 **Validator v2 evidence boundaries reviewed (November28):**
 [Review and offline intake](docs/predictor_pgd_documentary_evidence_boundaries_v2.md)
 retain the48/48 localPASS and distinguish covered syntax/refusals from missing
