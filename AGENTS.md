@@ -2,6 +2,87 @@
 
 ## Current stage
 
+LATEST November28: V2 APPROVED48 VALIDATION FIRST PASS; REAL HOLD.
+Read docs/predictor_pgd_documentary_validation_v2.md, validationv2 config and
+report/checks/2026-11-28-pgd-documentary-validation-v2-local-review.json/md.
+Raw pgd-documentary-validation-v2-20261128. Starting clean b52a583e92175f2787bc970fccea76ef60ae1dd1
+== origin/main. Exact current user "Approve." after concrete frozen48case request
+authorizes ONE local run, claim beforelaunch, approvedowned0700stage. Approval
+CONSUMED_NOT_REUSABLE; old source-only/48/32/real grants NOT reused. STANDING user
+autoCOMMIT+PUSH each reviewed bigstep short title+NUMBERED description then CONTINUE
+until human/input/freshpermission/university/training remains. Preserve ALL versions/
+sources/tests/auditors/fixtures/logs/failures/results/statuses/claims.
+
+Actual48NEWcase/48publiccall FIRSTPASS:2structure-only/11unsupported-HOLD/35refusals/
+16sourcecodes incl nine nestedIDs. Dictionarytrap+memoryview observed tracesEMPTY.
+Warmups0/retries0/unexpected0/capstops0/blocked-port attempts0. All58source/runner/
+membership/oracle/cap/plan/46raw frozen definitions unchanged before-after.
+Candidate19211B/hash420eefe5... and runner15253B/hashdc54064a... NOW locally executed
+ONCE. Original UNEXECUTED comments/oldplan NOT_RUN/pending bytes preserved HISTORY,
+not currentclaims. Scientificcandidate-replay notstarted remains separate. No
+candidate/runner run or repeat remains authorized; future execution needs NEW
+reviewed scope/fresh explicit approval; consumed local/real scopes NOT reusable.
+
+Complete caseevidence578008B<=1048576B incl allCASEsources/versions/inputs/oracles/
+logs/frozencopies+15externalsource/version/frozenreview files+51runtimefiles+stdout.
+Eachruntimeartifact max3743B<=32768B/stdio174B<=8192B/failurereserve32768. Exact
+admin/history exclusions fixed BEFORE run, no overheadsubtraction/dedup. Not heap/
+RSS/time/OS/security/physicalownership/unitfit proof. Isolated namespace/preloaded
+json/math/declared process-clock-timer-signal-thread-network/import-newsource denials,
+no realportprobe/unavailablemodule import to test denial/faultinjection. No original
+project/Snapshot/Torch/NumPy/model/tensor/gradient/worker/FileSink/ledger/scientific
+callbacks/GPU/proof/targetwork/gatechange. Source/metadata/compile work REAL.
+
+Independent saved auditv1 FIRSTPASS73412priorhashes/78129priorfixtures/53new/78182
+total/187pins/58frozenplan/eight frozenauthority-reviewdefs/48typed receipt-trace
+joins.53fixtures=48casefiles+3run-start-journal+stdout+one directory NOT53calls.
+No capture/author/reviewer/candidate/runner/original project/test/prototype/scientific
+callback or scientificvalue decode-recalc/process/clock/timer/GPU/proof/network/
+target IN AUDIT. Approved one run separate; audit NEVER reruns it. JSON/source/FS/
+hash REAL. Priorv1 48case657504B evidence/consumed scopes/32case/43boundary/proof/
+cost/closedcohorts inherited NOT repeated/promoted. All failures/corrections retained.
+Device33 priorv4 conditional LOCAL LSTAT only; old29 refusal/target66307/four exact
+lifecycle exceptions fixed. FIFO LSTAT ONLY NEVER OPEN/READ/HASH; no mountprobe/
+remap/waiver/volume/cause claim. Futuredevicechange NEWrecord/review. Fixturetotal
+78182. Seal sealed-documentary-validation-v2.json; liveindexes excluded/exact before-
+after snapshots included; oldindexhistory byteexact. GitHub push real/authorized,
+separate from local audit and university permission.
+
+All39actual CONTEXT/BOUNDS/ORDER definitions/member/vocabulary/completeness/origins/
+authority/source/ownership/clock/resource joins unresolved; all20DRR24DAS NI/NP/
+eightrealgroupsOPEN. Localcovered syntax/refusal PASS NOT fulloriginal domain/
+inverse/refusal/Unicode/numeric/concurrency/security/resourcefit/actualorigin proof.
+Receipts NOT fieldvisit traces or proof of absent earlier effects. All actualreal
+execution/research/training flagsFALSE/attempts0/bindingnull/targetHOLD. Empty/
+null/labels still not complete history/authority/no work/owned clocks/permission.
+
+NEXT SEPARATE LOCAL per NEXT-LOCAL-SAVED-BOUNDARY-REVIEW-v2.json: bounded DATA-ONLY/
+source-and-NEW-saved-v2-receipt qualification-boundary review:48saved joins/nine new
+refusalIDs/13roleHOLD/four strictpriority/empty-null-unknown cases. Separate actual
+local observations from real context/namespace/vocabulary/member/completeness/
+origins/authority/bound/order/resource evidence; produce concrete OFFLINE evidence-
+intake brief. NO candidate/runner call/source change/implementation/adoption/
+resolver/oldsource inventory/closedcohort repeat/operational material-request/
+targetaction. All later source/inverse/domain/refusal/ownership/completeunit timing/
+memory/freshreplay/recovery/economics/calibration/data/protocol/training independent.
+
+All realgrants/usedlocalapprovals CONSUMED/attempts0/bindingnull/targetHOLD_NOT_READY_
+NOT_REQUESTED/research-trainingFALSE. No university query/SSH/upload/download/install/
+retry/resume/retrieval/cleanup/GPU/proof/paidwork/manualpaste/active grant-control-
+handoff-package-launch/operationalrequest. Remotequiescence/deployedbinary-build-
+ABI-backend-provider/actualcurrentphase execution UNKNOWN; no lostprimarycauseclaim.
+Proof31gradients/wholeunits0/scientificcandidate-replay notstarted/oldfailed-partial-
+pending-consumed flags fixed. Oldv347/450548B NOT current48/481518B. BUDGET
+REJECT_CURRENT_ROUTE_FOR_NEW_SCOPE; supportedv5 unconditional refusal beforedelegate
+clock/ATTEMPT/connection; no private/older bypass/universal physicalproof. Graph56
+uploads936711B/runtime48files481518B/cache47/ninesupervisors/270paths/controld997bf9e...
+fixed. Objective120/unit720/setup180/proof60/soft2280-hard2400/final120/collection600/
+connection3000/RSS4GiB/allocator7GiB/allothercaps fixed. Originalscience/native/guards/
+owner/hash/immutablecopies/EVERYfreshhash/orderedstate_digest/durability/shutdown/
+continuingclocks fixed. TrainingPGD5/EOT1/routineEOT1/optimizerbackward/registry/
+studyYAML/financial200/160/40/single10caps+holds fixed; oldsnapshots not currentquotes/
+balance. No trainingpercentage/timeestimate. Earlier entries historical.
+
 LATEST November28: V2 NEW48 VALIDATION PLAN FROZEN; ALL NOT_RUN, REAL HOLD.
 Read docs/predictor_pgd_documentary_validation_plan_v2.md, validationplanv2 config
 and report/checks/2026-11-28-pgd-documentary-validation-plan-v2-local-review.json/md.

@@ -1,5 +1,13 @@
 # V-JEPA Robust Overfitting
 
+**Validator v2 local48 validation passed (November28):**
+[Results](docs/predictor_pgd_documentary_validation_v2.md):48NEW cases/48calls,
+2structure-only/11HOLD/35refusals, no retries or unexpected errors. Complete case
+evidence578008B under1MiB. Candidate/runner unchanged, now locally executed once;
+approval consumed. Saved audit passed. Next: NEW saved-evidence boundary review
+and offline evidence-intake brief. All39 actual context gaps, target permission
+and training remain unresolved/closed. Earlier entries historical.
+
 **Validator v2 validation plan frozen (November28):**
 [Plan](docs/predictor_pgd_documentary_validation_plan_v2.md) contains48NEW cases
 and independent frozen expectations. Candidate and runner unexecuted; all48NOT_RUN.
