@@ -6,7 +6,7 @@ model:
   upstream_dir: external/vjepa2
   upstream_commit: 204698b45b3712590f06245fbfba32d3be539812
   checkpoint: checkpoints/vitl.pt
-  checkpoint_sha256: 5346856e9896608aa208b691d74e9a62a00368e4234a9c6984d3965b33d1550c
+  checkpoint_sha256: 5346856ec9df69487fe72a25bf2632aaa8112df33fb67708e3f7374edc1f7012
   patch_embedding: conv3d
   activation_checkpointing: true
 
