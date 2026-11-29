@@ -30,7 +30,7 @@ from models.experiment import (
     run_final_diagnostics,
 )
 from models.features import fit_ridge_probe
-from models.training import runtime_contract
+from models.training import TrainingMaskSampler, runtime_contract
 from scripts.plot_results import generate_report
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -338,6 +338,21 @@ def test_benchmark_projection_returns_valid_summary():
     assert bench["clean_update_seconds"] > 0
     assert bench["adv_update_seconds"] > 0
     assert bench["projected_full_8runs_usd"] > 0
+
+
+def test_training_mask_sampler_supports_batched_microbatches():
+    sampler = TrainingMaskSampler(UPSTREAM)
+    masks = sampler(12345, batch_size=4)
+    masks_repeat = sampler(12345, batch_size=4)
+    assert len(masks) >= 1
+    for pair, pair_repeat in zip(masks, masks_repeat):
+        assert pair.context.ndim == 2 and pair.target.ndim == 2
+        assert pair.context.shape[0] == 4 and pair.target.shape[0] == 4
+        assert pair.context.dtype == torch.long and pair.target.dtype == torch.long
+        assert torch.equal(pair.context, pair_repeat.context)
+        assert torch.equal(pair.target, pair_repeat.target)
+        for row_idx in range(4):
+            assert not torch.isin(pair.context[row_idx], pair.target[row_idx]).any()
 
 
 def test_staged_panel_gate_blocks_confirmation_and_test_by_default(tmp_path):

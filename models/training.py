@@ -81,16 +81,18 @@ class TrainingMaskSampler:
         self.generators = cls(config['mask'], [frames], crop_size=crop_size,
                               patch_size=patch_size, tubelet_size=2).mask_generators[frames]
 
-    def __call__(self, seed):
+    def __call__(self, seed, batch_size=1):
         if not 0 <= seed < 2**31 - 1:
             raise ValueError('Invalid upstream mask seed.')
+        if type(batch_size) is not int or batch_size < 1:
+            raise ValueError('Batch size must be a positive integer.')
         with torch.random.fork_rng(devices=[]):
             torch.random.default_generator.manual_seed(seed)
             result = []
             for generator in self.generators:
                 with generator._itr_counter.get_lock():
                     generator._itr_counter.value = seed - 1
-                result.append(MaskPair(*generator(1)))
+                result.append(MaskPair(*generator(batch_size)))
             return result
 
 

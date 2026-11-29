@@ -329,11 +329,16 @@ def train_epoch(
             micro_count = len(micro_indices)
             clean_batch = torch.cat([dataset.clip(i) for i in micro_indices], dim=0).to(device)
             target_batch = torch.cat([clean_targets[i] for i in micro_indices], dim=0).to(device)
-            mask_lists = [
-                masks_for(stable_seed(seed, "mask", epoch, dataset.video_ids[i]))
-                for i in micro_indices
-            ]
-            batched_masks = batch_mask_pairs(mask_lists, device)
+            micro_video_ids = [dataset.video_ids[i] for i in micro_indices]
+            micro_mask_seed = stable_seed(seed, "mask", epoch, *micro_video_ids)
+            try:
+                batched_masks = [pair.to(device) for pair in masks_for(micro_mask_seed, batch_size=micro_count)]
+            except TypeError:
+                mask_lists = [
+                    masks_for(stable_seed(seed, "mask", epoch, vid))
+                    for vid in micro_video_ids
+                ]
+                batched_masks = batch_mask_pairs(mask_lists, device)
 
             pixels = clean_batch
             if condition == "adversarial-finetune":
@@ -1094,9 +1099,19 @@ def build_tiny_vjepa(upstream: Path, *, seed: int = 7) -> tuple[FixedTargetVJEPA
         target.patch_embed.proj.weight.add_(0.01)
     model = FixedTargetVJEPA(encoder, predictor, target)
 
-    def masks_for(mseed: int) -> list[MaskPair]:
-        indices = torch.randperm(32, generator=torch.Generator().manual_seed(mseed)).unsqueeze(0)
-        return [MaskPair(indices[:, :8], indices[:, 8:]), MaskPair(indices[:, :24], indices[:, 24:])]
+    def masks_for(mseed: int, batch_size: int = 1) -> list[MaskPair]:
+        gen = torch.Generator().manual_seed(mseed)
+        ctx0, tgt0, ctx1, tgt1 = [], [], [], []
+        for _ in range(batch_size):
+            indices = torch.randperm(32, generator=gen)
+            ctx0.append(indices[:8])
+            tgt0.append(indices[8:])
+            ctx1.append(indices[:24])
+            tgt1.append(indices[24:])
+        return [
+            MaskPair(torch.stack(ctx0, dim=0), torch.stack(tgt0, dim=0)),
+            MaskPair(torch.stack(ctx1, dim=0), torch.stack(tgt1, dim=0)),
+        ]
 
     gen = torch.Generator().manual_seed(17)
     train_clips = [0.2 + 0.6 * torch.rand(3, 4, 16, 16, generator=gen) for _ in range(4)]
