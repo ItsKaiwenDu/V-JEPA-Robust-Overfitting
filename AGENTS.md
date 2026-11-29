@@ -35,11 +35,10 @@
 
 ## Current status
 
-- **Updated:** 2026-11-28
-- **Repository reset:** Pre-reset governance/provenance scaffolding archived under git tag `archive/nov28-pre-reset` and cleaned from `main`.
-- **Ready locally:**
-  - `checkpoints/vitl.pt` (4.8 GB) verified.
-  - `data/processed/staged-exploration-v1/` (100 `train` + 20 `exploration_validation` decoded `.pt` clips) verified.
-  - Production `bfloat16`/FP32 training, evaluation, checkpoint-resume, and plotting pipeline implemented (`models/experiment.py`, `scripts/run_experiment.py`, `scripts/plot_results.py`, `scripts/launch_training.sh`) and tested on CPU.
-- **Training status:** 0 epochs of full V-JEPA 2 fine-tuning run so far.
-- **Immediate next step:** Rent a 24–48 GB CUDA GPU (e.g., RunPod A40 / RTX 3090 / RTX 5090 or Lambda Labs), run `./scripts/launch_training.sh benchmark <hourly_usd>`, confirm budget fit, and run `./scripts/launch_training.sh explore 0` for `clean-finetune` and `adversarial-finetune`.
+- **Updated:** 2026-11-29
+- **Stage 1 Exploration (`seed-0` on `exploration_validation`) complete:**
+  - Baseline `lr=1e-5`/30ep (`configs/experiment_v1.yaml`): zero robust overfitting (`clean`: `0.6859 -> 0.6584`, `adv`: `0.6910 -> 0.5951`, both `best_epoch=30`, gap `0.0000`); full final diagnostics pass (PGD-50/EOT-8 `0.6040` adv vs `0.7082` clean, ridge probe `85%` adv transfer vs `65%`).
+  - Stress `lr=5e-5`/50ep (`configs/experiment_v1_stress_lr5e5.yaml`): `adv` deteriorates post-Ep 20 (`0.5914 -> 0.6001`, `+0.0086`) while paired `clean` also overfits `val_clean` (`0.5669 -> 0.5834`, `val_adv` `+0.0043`), keeping `val_adv - val_clean` flat (`+0.0098 -> +0.0093`).
+  - Exported all `runs/`, `run_logs/`, `report/figures/exploration/`, and all 4 SHA-256-verified `best.pt` weights locally; RunPod RTX 4090 pod terminated (settled bill pending invoice).
+- **Data gate:** `confirmation_validation` and `test` remain **unopened**.
+- **Immediate next step:** Lock the Stage 2 Confirmation regime (`lr=1e-5` vs `lr=5e-5` or both across `seeds 11, 22, 33`), decode `confirmation_validation`, and run Stage 2 before final held-out `test`.

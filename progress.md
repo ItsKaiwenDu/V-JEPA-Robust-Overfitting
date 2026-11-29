@@ -54,6 +54,18 @@
 - Overhauled `AGENTS.md`, `README.md`, `goals.md`, `progress.md`, `setup_lambda_labs.md`, and `docs/decisions.md`.
 - **Next:** Run `./scripts/launch_training.sh benchmark <hourly_usd>` on a 24–48 GB CUDA GPU and launch `clean-finetune` and `adversarial-finetune` for exploration seed `0`.
 
+## 2026-11-29 — Stage 1 Exploration Complete on RunPod RTX 4090 (Seed 0)
+
+- **Benchmark (`configs/experiment_v1.yaml`, `bfloat16` + TF32, `micro_batch_size=4`, `\$0.91/hr`):** Measured `7.77 GiB` peak VRAM, `1.24s` clean update, `5.64s` adversarial PGD-5 update, and `62.38s/clip` primary PGD-20/R2/EOT-4 eval; projected 8-run core study `\$37.41` (`fits_compute_cap_160_usd: true`). Fixed `checkpoint_sha256` in `configs/experiment_v1.yaml` (`3ecc9c6`) and batched upstream mask sampling in `models/training.py` / `models/experiment.py` (`59fad85`).
+- **Baseline pair (`lr=1e-5`, 30 epochs, `--run-final-diagnostics`, `exploration_validation` 20 clips):**
+  - `clean-finetune/seed-0` (`26,019.5s`): `val_p20` `0.6859 -> 0.6584` (`best_epoch=30`, gap `0.0000`), `PGD-50/EOT-8=0.7082`, embedding L2 shift `7.008`, ridge probe `90.0%` clean / `65.0%` native transfer / `0.0%` direct PGD-20 (`runs/clean-finetune/seed-0/summary.json`).
+  - `adversarial-finetune/seed-0` (`27,543.6s`): `val_p20` `0.6910 -> 0.5951` (`best_epoch=30`, gap `0.0000`), `PGD-50/EOT-8=0.6040`, embedding L2 shift `0.531`, ridge probe `85.0%` clean / `85.0%` native transfer / `20.0%` direct PGD-20, strict monotonic attack & ε-sweep ordering, full centered feature rank (`runs/adversarial-finetune/seed-0/summary.json`).
+- **High-LR stress pair (`configs/experiment_v1_stress_lr5e5.yaml`, `lr=5e-5`, 50 epochs, Ep-30 decay, `d6cc3ea`):**
+  - `adversarial-finetune/seed-0-stress-lr5e5` (`11,129.3s`): `val_p20` `0.6857 -> 0.5914` (`best_epoch=20`) `-> 0.6001` (Ep 50, gap `+0.0086`), while `val_clean` rose `0.5816 -> 0.5907` (`+0.0091`) and perturbation penalty `val_adv - val_clean` stayed flat (`+0.0098 -> +0.0093`).
+  - `clean-finetune/seed-0-stress-lr5e5` (`9,257.1s`): `val_p20` `0.6878 -> 0.6470` (`best_epoch=30`) `-> 0.6513` (Ep 50, gap `+0.0043`), while `val_clean` overfit from `0.5669` (Ep 10) to `0.5834` (Ep 50, `+0.0165`).
+- **Exports & pod status:** Exported `runs/`, `report/figures/exploration/` (4-run tables/SVGs), `run_logs/`, and all 4 SHA-256-verified `best.pt` weights locally; RunPod RTX 4090 pod stopped & terminated (`confirmation_validation` and `test` remain unopened; final settled RunPod bill pending invoice).
+- **Next:** Lock Stage 2 confirmation design (`seeds 11, 22, 33`) before unlocking `confirmation_validation`.
+
 ## Progress entry template
 
 ```text
