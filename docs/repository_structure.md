@@ -1,59 +1,35 @@
-# Repository structure
+# Repository Structure
 
-The organization follows [Robust-Overfitting](https://github.com/ItsKaiwenDu/Robust-Overfitting)
-while giving video data, native prediction losses, and experiment provenance
-explicit homes.
+The repository keeps reusable model, attack, and dataset code in packages while keeping CLI scripts thin.
 
-| Familiar location | Role in this project |
+| Location | Role |
 | --- | --- |
-| `README.md` | Overview, status, setup, design, and navigation |
-| `goals.md` | Weekly objectives, expectations, and deliverables |
-| `progress.md` | Dated execution notes with evidence and next steps |
-| `setup_lambda_labs.md` | Cloud workflow and measured spending |
-| `models/` | V-JEPA integration, clean target handling, native loss |
-| `scripts/` | Verification, then preparation/training/evaluation/plotting entry points |
-| `notes/` | Literature summaries and dated novelty checks |
-| `report/` | Paper source, curated measurements, figures, and summaries |
-| `assets/` | Small documentation visuals |
-| `data/`, `checkpoints/`, `runs/`, `run_logs/` | Local experiment assets; large outputs ignored |
+| `README.md` | Project overview, experiment design, setup, and quickstart commands |
+| `AGENTS.md` | Concise standing rules and current status for AI coding assistants (< 150 lines) |
+| `goals.md` | Research milestones and completion checklist |
+| `progress.md` | Chronological lab notebook with verified evidence and next steps |
+| `setup_lambda_labs.md` | Cloud GPU setup, benchmarking, and launch workflow |
+| `attacks/` | Raw-pixel FGSM/PGD, sequential EOT, embedding-distance, and probe attacks |
+| `configs/` | Production config (`experiment_v1.yaml`) and historical study proposals |
+| `data/` | Tracked split manifests (`data/manifests/`); ignored raw/processed clips |
+| `datasets/` | UCF-101 split parser, deterministic decoder, and staged clip preparation |
+| `docs/` | Experimental protocol, setup, decisions, and reproducibility guides |
+| `external/` | Pinned Meta V-JEPA 2 checkout (`external/vjepa2/`, gitignored) |
+| `models/` | V-JEPA 2 adapter, production training/eval engine (`experiment.py`), probes, checkpointing |
+| `notes/` | Literature summaries and dated novelty audits |
+| `report/` | Paper LaTeX source (`main.tex`), verified check reports, figures, and tables |
+| `scripts/` | Production runner (`run_experiment.py`), plotting (`plot_results.py`), setup & data prep |
+| `tests/` | Automated CPU/GPU test suite (`pytest`) |
+| `checkpoints/`, `runs/`, `run_logs/` | Local weights, run metrics, checkpoints, and logs (gitignored) |
 
-New locations:
+## Run & Result Organization
 
-| Location | Why it is useful |
-| --- | --- |
-| `configs/` | One readable draft study specification; local paths separated |
-| `attacks/` | Raw-pixel FGSM/PGD and native-loss objectives with fixed mask banks |
-| `datasets/` | Grouped UCF101 manifests and deterministic video preprocessing |
-| `docs/` | Detailed protocol and reproducibility guidance without bloating the README |
-| `data/manifests/` | Reviewable, relative-path split definitions and group membership |
-| `external/` | A separately pinned Meta checkout with its own license |
-| `tests/` | CPU checks for integration, attacks, data separation, decoding, and pilot updates |
-| `.github/` | Lightweight repository checks and experiment/review templates |
-
-Reusable code lives in `models/`, `attacks/`, and `datasets/`; commands live
-in `scripts/`. The CUDA feasibility pilot is implemented, while the full
-training and checkpoint-evaluation runners remain upcoming work.
-
-## Result organization
-
-Replace the old pixel/low-frequency/mixed conditions with `pretrained`,
-`clean-finetune`, and `adversarial-finetune`. The condition/seed and
-`diagnostic/` conventions remain familiar:
+Experiments follow a `<condition>/<run-name>` layout matching [reproducibility conventions](reproducibility.md):
 
 ```text
-report/
-  pretrained/reference/
-  clean-finetune/seed-0/
-  clean-finetune/overall/
-  adversarial-finetune/diagnostic/seed-0/
-  adversarial-finetune/seed-0/
-  adversarial-finetune/overall/
-  checks/
+checkpoints/<condition>/<run-name>/   # latest.pt, best.pt, epoch_XXX.pt
+runs/<condition>/<run-name>/          # config_resolved.json, metrics.jsonl, summary.json
+report/figures/<phase>/               # summary_table.md/csv, training_curves.svg, overfitting_gap.svg
 ```
 
-The run-specific directories above are created by future experiments, not
-prepopulated with pretend outputs. Keep unreviewed/high-volume output in
-`runs/`, and promote small verified CSVs, plots, and summaries to `report/`.
-
-`.gitkeep` files preserve empty directory locations in a fresh clone. They
-do not indicate that data, results, or checkpoints exist.
+Conditions are `pretrained`, `clean-finetune`, and `adversarial-finetune`. Never overwrite an existing run directory; use `--resume` to continue an interrupted run or pick a distinct `--run-name`.

@@ -1,0 +1,95 @@
+# Production experiment configuration for V-JEPA 2 robust overfitting research.
+schema_version: 1
+experiment_name: vjepa2_vitl_ucf101_staged_20x5_v1
+
+model:
+  upstream_dir: external/vjepa2
+  upstream_commit: 204698b45b3712590f06245fbfba32d3be539812
+  checkpoint: checkpoints/vitl.pt
+  checkpoint_sha256: 5346856e9896608aa208b691d74e9a62a00368e4234a9c6984d3965b33d1550c
+  patch_embedding: conv3d
+  activation_checkpointing: true
+
+data:
+  manifests_dir: data/manifests/ucf101-staged-20x5-v1
+  prepared_dir: data/processed/staged-exploration-v1
+  cache_in_ram: true
+
+training:
+  conditions: [clean-finetune, adversarial-finetune]
+  exploration_seeds: [0]
+  confirmation_seeds: [11, 22, 33]
+  epochs: 30
+  effective_batch_size: 8
+  micro_batch_size: 4
+  precision: bfloat16
+  tf32: true
+  optimizer: AdamW
+  encoder_lr: 1.0e-5
+  predictor_lr: 1.0e-4
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  weight_decay: 0.04
+  exclude_1d_and_bias_from_wd: true
+  warmup_epochs: 1
+  lr_decay_after_epochs: [15, 23]
+  lr_decay_factor: 0.1
+  training_attack:
+    steps: 5
+    restarts: 1
+    attack_masks: 1
+    epsilon_255: 4
+    step_size_255: 1
+
+evaluation:
+  mask_seed: 20261020
+  routine_every_epoch: true
+  routine_attack:
+    steps: 5
+    restarts: 1
+    attack_masks: 1
+    scoring_masks: 1
+    epsilon_255: 4
+    step_size_255: 1
+  primary_epochs: [0, 1, 5, 10, 15, 16, 20, 23, 24, 30]
+  primary_attack:
+    steps: 20
+    restarts: 2
+    attack_masks: 4
+    scoring_masks: 4
+    epsilon_255: 4
+    step_size_255: 1
+  final_diagnostics:
+    convergence_attack:
+      steps: 50
+      restarts: 2
+      attack_masks: 8
+      scoring_masks: 4
+      epsilon_255: 4
+      step_size_255: 1
+    fgsm:
+      attack_masks: 4
+      scoring_masks: 4
+      epsilon_255: 4
+    random:
+      attack_masks: 4
+      scoring_masks: 4
+      epsilon_255: 4
+    epsilon_sweep_255: [0, 1, 2, 4, 8]
+    embedding_distance_pgd:
+      steps: 20
+      restarts: 1
+      epsilon_255: 4
+      step_size_255: 1
+      metric: l2
+    linear_probe:
+      ridge_lambda: 1.0
+      direct_attack_steps: 20
+      direct_attack_restarts: 1
+      epsilon_255: 4
+      step_size_255: 1
+
+budget:
+  total_usd: 200.0
+  compute_usd: 160.0
+  noncompute_reserve_usd: 40.0

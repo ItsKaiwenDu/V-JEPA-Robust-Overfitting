@@ -1,85 +1,59 @@
-# Lambda Labs Setup Guide
+# Cloud GPU Setup & Launch Guide (RunPod / Lambda Labs)
 
-This guide retains the role of the same-named file in the previous project.
-The current repository has no full training entry point yet. The Mac pilot
-has passed; university CUDA access is blocked by the reported driver mismatch.
-Use the [evaluation/compute proposal](docs/evaluation_compute_plan.md) and
-[bounded pilot handoff](docs/cloud_pilot_handoff.md) before any rental.
+Use this guide when running V-JEPA 2 fine-tuning on a rented 24–48 GB CUDA GPU (e.g., RunPod RTX A40 / RTX 3090 / RTX 5090 or Lambda Labs) within the **$200 total ($160 compute)** project budget.
 
-## Budget and rental choice
+## 1. Before Launching an Instance
 
-The project cap is **$200 total**: $160 planned compute plus $40 for taxes,
-storage, and contingency. Count idle time and evaluation as well as training.
+- Prefer a 24–48 GB GPU (`A40`, `RTX 3090`, `RTX 4090`, or `RTX 5090`). The university RTX 3070 (8 GB) runs out of memory on full ViT-L/16 AdamW updates.
+- Confirm live hourly pricing and set a spending alert/auto-stop threshold in your provider dashboard.
+- Keep `checkpoints/vitl.pt` (4.8 GB) and `data/processed/staged-exploration-v1/` (1.5 GB) ready to sync to the pod's persistent or local scratch volume.
 
-As rechecked on October 19, 2026, Lambda's [official instance page](https://lambda.ai/instances)
-listed a single RTX A6000 (48 GB) at $1.09/hour and a single A100 (40 GB) at
-$1.99/hour, before applicable taxes. Recheck price and availability at launch.
-The $160 compute allowance would buy about 146.8 or 80.4 hours at those rates;
-these are arithmetic limits, not measured experiment runtimes.
-
-The A6000 remains a candidate, but compare the actual quote with alternatives
-in the compute proposal before choosing a provider. Reserve up to $10 within
-the compute envelope for pilots. The proposed first pilot is at most two
-billed hours on one GPU, then review the measurements. No instance has been
-launched. A lower hourly price alone does not establish lower total cost.
-
-## Prepare before renting
-
-1. Complete local repository checks and prepare code/data access.
-2. Confirm where outputs will be copied and how the instance will be terminated.
-3. Set a planned runtime ceiling and a billing reminder appropriate to the pilot.
-4. Keep SSH keys and account tokens outside the repository.
-5. Review the [protocol feasibility gate](docs/experimental_protocol.md#feasibility-gates).
-
-## Connect and inspect
-
-Create the selected instance through the provider's interface when ready.
-Follow the provider's displayed SSH command; do not put private keys in Git.
-Record the actual GPU, driver, and Python environment:
+## 2. Environment Setup on the Pod
 
 ```bash
-nvidia-smi
-python3 --version
-```
+git clone https://github.com/ItsKaiwenDu/V-JEPA-Robust-Overfitting.git
+cd V-JEPA-Robust-Overfitting
+git clone https://github.com/facebookresearch/vjepa2.git external/vjepa2
+git -C external/vjepa2 checkout 204698b45b3712590f06245fbfba32d3be539812
 
-Transfer the repository using its eventual Git remote or your normal SSH
-file transfer workflow. Configure a compatible CUDA environment following
-[the setup guide](docs/setup.md). Then run:
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-smoke.txt
+# Install CUDA PyTorch wheel if not preinstalled in the base image
 
-```bash
 python scripts/verify_setup.py --require-cuda
 ```
 
-This only confirms the scaffold and visible device. The implemented
-native-loss smoke test must confirm model loading, forward/backward passes,
-and target freezing on CUDA. Use the separate prepared-clip attack check for
-input gradients and bounds. The synthetic smoke test does not decode videos.
+Place `checkpoints/vitl.pt` and `data/processed/staged-exploration-v1/` in their respective folders (via `scp` / `rsync`), or decode clips on the pod from `data/raw/UCF101.rar` using `scripts/prepare_staged_clips.py`.
 
-## Pilot and admission
+## 3. Benchmark Throughput & Cost First (1 Minute)
 
-Measure representative training steps and every required evaluation mode,
-including EOT masks and attack restarts. Include feature preparation,
-checkpoint writes, transfer time, and any startup/idle time in the projection.
-Save the estimate with run provenance and update [progress.md](progress.md).
+Before starting any 30-epoch run, measure actual `bfloat16` throughput and VRAM on your rented GPU and verify the projected cost fits inside the **$160** compute cap:
 
-Admit the six main runs only if training plus required evaluation fits the
-remaining allowance. The first fallback is the predeclared 10-training-videos
-per-class subset. Preserve three seeds and the validation/test protocol.
-If that fails the budget gate, revise scope before further spending.
+```bash
+./scripts/launch_training.sh benchmark 0.60
+```
 
-## Running jobs
+Replace `0.60` with the actual hourly USD rate of your pod. Adjust `--micro-batch-size` (e.g. `4` on 24 GB, `8` on 48 GB) in `configs/experiment_v1.yaml` or via CLI flags if desired.
 
-Use the established scheduler or a persistent terminal session for the future
-training commands. Store console logs in `run_logs/`, raw run records in
-`runs/`, and weights in `checkpoints/`. Track the condition, seed, run name,
-protocol version, elapsed time, and expected cost. No launch or background
-training commands are provided until those scripts actually exist.
+## 4. Launch Training Inside `tmux`
 
-## Export and shut down
+Keep long runs attached inside `tmux` with logs saved to `run_logs/`:
 
-Copy and verify required checkpoints, resolved configs, logs, and measurements
-before terminating the instance; do not assume its local disk survives.
-Promote small reviewed outputs into `report/` and keep large artifacts outside
-Git. Terminate idle rentals through the provider and verify that ongoing
-billing has stopped. Record final billed compute and any other costs in
-[progress.md](progress.md).
+```bash
+tmux new -s vjepa
+./scripts/launch_training.sh explore 0
+```
+
+If interrupted, resume cleanly from the last completed epoch (`checkpoints/<condition>/seed-0/latest.pt`):
+
+```bash
+.venv/bin/python scripts/run_experiment.py \
+  --condition adversarial-finetune --seed 0 --device cuda --resume --run-final-diagnostics
+```
+
+## 5. Export Results & Terminate the Pod
+
+1. Sync `runs/`, `checkpoints/<condition>/<run>/best.pt`, `report/figures/`, and `run_logs/` back to your local machine.
+2. Verify the exported `summary.json` and `metrics.jsonl` locally.
+3. **Terminate (do not merely pause)** the cloud pod immediately once exports are verified, and record the billed amount in `progress.md`.

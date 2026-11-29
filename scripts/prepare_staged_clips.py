@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare the 100 training and 20 exploration clips, with two deterministic decodes."""
+"""Prepare staged UCF-101 clips with two deterministic decodes per video."""
 
 import argparse
 import json
@@ -15,11 +15,23 @@ def main():
     parser.add_argument('--manifests', type=Path, required=True)
     parser.add_argument('--archive', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument(
+        '--panel',
+        choices=('exploration', 'confirmation', 'test'),
+        default='exploration',
+        help='Which staged panel group to decode (default: exploration = train + exploration_validation).',
+    )
     args = parser.parse_args()
     import torch
-    from datasets.staged_preparation import prepare_exploration
+    from datasets.staged_preparation import prepare_exploration, prepare_panels
+
     torch.set_num_threads(4)
-    report = prepare_exploration(ROOT, args.manifests, args.archive, args.output)
+    if args.panel == 'exploration':
+        report = prepare_exploration(ROOT, args.manifests, args.archive, args.output)
+    elif args.panel == 'confirmation':
+        report = prepare_panels(ROOT, args.manifests, args.archive, args.output, panels=('confirmation_validation',))
+    else:
+        report = prepare_panels(ROOT, args.manifests, args.archive, args.output, panels=('test',))
     print(json.dumps(report, indent=2))
 
 

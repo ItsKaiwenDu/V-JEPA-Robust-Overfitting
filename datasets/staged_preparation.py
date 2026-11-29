@@ -21,12 +21,17 @@ def duplicate_hashes(records, field):
     return [values for values in groups.values() if len(values) > 1]
 
 
-def prepare_exploration(root, manifests, archive, output, *, decoder=decode_clip):
-    """Extract only train/exploration members. Decode twice, fail on any mismatch.
+def prepare_panels(root, manifests, archive, output, *, panels=('train', 'exploration_validation'), decoder=decode_clip):
+    """Extract and deterministically decode selected staged panels.
 
-    Completion is marked by preparation.json, written last. Partial output is
-    preserved on failure and must never be used as a completed preparation.
+    Completion is marked by <kind>.json (or preparation.json for exploration),
+    written last. Partial output is preserved on failure and must never be used
+    as a completed preparation.
     """
+    valid_panels = ('train', 'exploration_validation', 'confirmation_validation', 'test')
+    panels = tuple(panels)
+    if not panels or any(panel not in valid_panels for panel in panels):
+        raise ValueError(f'Unsupported panels: {panels}')
     started = time.monotonic()
     rows, metadata = verify_manifests(root, manifests)
     provenance = json.loads((Path(root) / 'report/checks/2026-10-17-data-preparation.json').read_text())
@@ -35,10 +40,9 @@ def prepare_exploration(root, manifests, archive, output, *, decoder=decode_clip
     if archive.stat().st_size != expected['bytes'] or sha256(archive) != expected['sha256']:
         raise ValueError('Dataset archive checksum differs from the original preparation record.')
     output = Path(output).resolve()
-    output.mkdir(parents=True, exist_ok=False)
+    output.mkdir(parents=True, exist_ok=True)
     source_root = output / 'sources'
-    source_root.mkdir()
-    panels = ('train', 'exploration_validation')
+    source_root.mkdir(exist_ok=True)
     members = ['UCF-101/' + row['relative_path'] for panel in panels for row in rows[panel]]
     listing = output / 'extracted-members.txt'
     listing.write_text('\n'.join(members) + '\n')
@@ -47,7 +51,7 @@ def prepare_exploration(root, manifests, archive, output, *, decoder=decode_clip
     records, indices, index_hashes = [], {}, {}
     for panel in panels:
         directory = output / panel
-        directory.mkdir()
+        directory.mkdir(exist_ok=False)
         entries = []
         for row in rows[panel]:
             path = (source_root / 'UCF-101' / row['relative_path']).resolve(strict=True)
@@ -76,16 +80,36 @@ def prepare_exploration(root, manifests, archive, output, *, decoder=decode_clip
     if any(duplicates.values()):
         (output / 'duplicate-failure.json').write_text(json.dumps(duplicates, indent=2) + '\n')
         raise ValueError('Duplicate source bytes or prepared pixels; review before admitting this subset.')
-    record = {'schema_version': 1, 'kind': 'exploration_preparation',
+    is_exploration = panels == ('train', 'exploration_validation')
+    record = {'schema_version': 1,
+              'kind': 'exploration_preparation' if is_exploration else 'staged_panel_preparation',
+              'panels': list(panels),
               'manifest_sha256': metadata['manifest_sha256'], 'archive_sha256': expected['sha256'],
               'clip_indices_sha256': index_hashes, 'counts': {p: len(indices[p]['clips']) for p in panels},
               'identical_redecodes': len(records), 'exact_duplicates': duplicates,
               'recipe': RECIPE, 'wall_seconds': time.monotonic() - started,
               'source_and_pixel_identity_checked': True, 'near_duplicate_content_checked': False,
-              'confirmation_and_test_pixels_opened': False, 'protocol_frozen': False,
-              'budget_approved': False, 'research_result': False}
-    (output / 'preparation.json').write_text(json.dumps(record, indent=2) + '\n')
+              'confirmation_and_test_pixels_opened': any(p in ('confirmation_validation', 'test') for p in panels)}
+    if is_exploration:
+        record.update(protocol_frozen=False, budget_approved=False, research_result=False)
+        (output / 'preparation.json').write_text(json.dumps(record, indent=2) + '\n')
+    else:
+        for panel in panels:
+            (output / f'preparation-{panel}.json').write_text(json.dumps(record, indent=2) + '\n')
     return record
+
+
+def prepare_exploration(root, manifests, archive, output, *, decoder=decode_clip):
+    """Extract only train/exploration members. Decode twice, fail on any mismatch.
+
+    Completion is marked by preparation.json, written last. Partial output is
+    preserved on failure and must never be used as a completed preparation.
+    """
+    output_path = Path(output).resolve()
+    if output_path.exists():
+        raise FileExistsError(f'Preparation output directory already exists: {output_path}')
+    return prepare_panels(root, manifests, archive, output_path,
+                          panels=('train', 'exploration_validation'), decoder=decoder)
 
 
 class PreparedStagedPanel:
