@@ -869,7 +869,7 @@ class ExperimentRunner:
             if device == "cuda":
                 torch.cuda.manual_seed_all(seed)
 
-    def _save_checkpoint(self, path: Path, epoch: int) -> None:
+    def _save_checkpoint(self, path: Path, epoch: int, *, include_optimizer: bool = False) -> None:
         payload = {
             "epoch": epoch,
             "step": self.step,
@@ -880,9 +880,10 @@ class ExperimentRunner:
             "best_val_adv_loss": self.best_val_adv_loss,
             "encoder": {k: v.detach().cpu() for k, v in self.model.encoder.state_dict().items()},
             "predictor": {k: v.detach().cpu() for k, v in self.model.predictor.state_dict().items()},
-            "optimizer": self.optimizer.state_dict(),
-            "rng": rng_state(self.device),
         }
+        if include_optimizer:
+            payload["optimizer"] = self.optimizer.state_dict()
+            payload["rng"] = rng_state(self.device)
         _atomic_torch_save(path, payload)
 
     def _restore(self) -> None:
@@ -1012,7 +1013,7 @@ class ExperimentRunner:
                 self.records.append(rec0)
                 with self.metrics_path.open("a", encoding="utf-8") as handle:
                     handle.write(json.dumps(rec0, sort_keys=True) + "\n")
-                self._save_checkpoint(self.latest_ckpt, 0)
+                self._save_checkpoint(self.latest_ckpt, 0, include_optimizer=True)
                 self._write_summary(complete=False)
                 if on_epoch is not None:
                     on_epoch(rec0)
@@ -1039,7 +1040,7 @@ class ExperimentRunner:
                 self.records.append(rec)
                 with self.metrics_path.open("a", encoding="utf-8") as handle:
                     handle.write(json.dumps(rec, sort_keys=True) + "\n")
-                self._save_checkpoint(self.latest_ckpt, self.current_epoch)
+                self._save_checkpoint(self.latest_ckpt, self.current_epoch, include_optimizer=True)
                 self._write_summary(complete=False)
                 if on_epoch is not None:
                     on_epoch(rec)

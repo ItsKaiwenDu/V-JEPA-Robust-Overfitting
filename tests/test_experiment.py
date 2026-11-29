@@ -203,6 +203,15 @@ def test_experiment_runner_end_to_end_and_resume(tmp_path, condition, precision)
     assert (full_ckpt / "latest.pt").is_file()
     assert state_digest(runner_full.model.target_encoder) == target_before
 
+    latest_state = torch.load(full_ckpt / "latest.pt", map_location="cpu", weights_only=False)
+    best_state = torch.load(full_ckpt / "best.pt", map_location="cpu", weights_only=False)
+    anchor_state = torch.load(full_ckpt / "epoch_000.pt", map_location="cpu", weights_only=False)
+    assert "optimizer" in latest_state and "rng" in latest_state
+    assert "optimizer" not in best_state and "rng" not in best_state
+    assert "encoder" in best_state and "predictor" in best_state
+    assert "optimizer" not in anchor_state and "rng" not in anchor_state
+    assert "encoder" in anchor_state and "predictor" in anchor_state
+
     records_full = [json.loads(ln) for ln in (full_run / "metrics.jsonl").read_text().splitlines()]
     assert [r["epoch"] for r in records_full] == [0, 1, 2]
     best_rec = min(records_full, key=lambda r: (r["val_primary"]["adversarial_loss"], r["epoch"]))
