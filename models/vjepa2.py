@@ -191,20 +191,27 @@ def canonical_state(state: Mapping[str, Tensor]) -> dict[str, Tensor]:
     return cleaned
 
 
+def _audit_component_state(module: nn.Module, raw_state: Mapping[str, Tensor], name: str) -> dict[str, Tensor]:
+    """Audit a single module state dict before loading; reject missing, extra, or misshapen tensors."""
+    state = canonical_state(raw_state)
+    expected = module.state_dict()
+    missing, unexpected = set(expected) - set(state), set(state) - set(expected)
+    mismatched = [k for k in set(expected) & set(state) if expected[k].shape != state[k].shape]
+    if missing or unexpected or mismatched:
+        raise ValueError(
+            f"{name} audit failed: missing={sorted(missing)}, "
+            f"unexpected={sorted(unexpected)}, wrong_shape={sorted(mismatched)}"
+        )
+    return state
+
+
 def load_components(model: FixedTargetVJEPA, checkpoint: Mapping) -> dict:
     """Audit all three states before loading any; never reinitialize missing layers."""
     audited = {}
     for key in ("encoder", "target_encoder", "predictor"):
         if key not in checkpoint or not isinstance(checkpoint[key], Mapping):
             raise ValueError(f"Checkpoint is missing the required {key} state.")
-        state = canonical_state(checkpoint[key])
-        expected = getattr(model, key).state_dict()
-        missing, unexpected = set(expected) - set(state), set(state) - set(expected)
-        mismatched = [k for k in set(expected) & set(state) if expected[k].shape != state[k].shape]
-        if missing or unexpected or mismatched:
-            raise ValueError(f"{key} audit failed: missing={sorted(missing)}, "
-                             f"unexpected={sorted(unexpected)}, wrong_shape={sorted(mismatched)}")
-        audited[key] = state
+        audited[key] = _audit_component_state(getattr(model, key), checkpoint[key], key)
     for key, state in audited.items():
         getattr(model, key).load_state_dict(state, strict=True)
     model.target_encoder.requires_grad_(False).eval()
@@ -223,6 +230,87 @@ def load_checkpoint(model: FixedTargetVJEPA, path: str | Path, expected_sha256: 
     components = load_components(model, checkpoint)
     return {"sha256": digest, "bytes": path.stat().st_size,
             "epoch": checkpoint.get("epoch"), "components": components}
+
+
+def _load_safetensors_with_metadata(path: Path) -> tuple[dict[str, Tensor], dict[str, str]]:
+    from safetensors import safe_open
+
+    tensors: dict[str, Tensor] = {}
+    with safe_open(str(path), framework="pt", device="cpu") as handle:
+        metadata = dict(handle.metadata() or {})
+        for key in handle.keys():
+            tensors[key] = handle.get_tensor(key)
+    return tensors, metadata
+
+
+def load_finetuned_weights(
+    model: FixedTargetVJEPA,
+    source: str | Path,
+    *,
+    expected_target_sha256: str | None = None,
+) -> dict:
+    """Overlay fine-tuned encoder and predictor weights onto an initialized FixedTargetVJEPA."""
+    src = Path(source).expanduser().resolve()
+    raw_states: dict[str, Mapping[str, Tensor]] = {}
+    target_sha256: str | None = None
+    epoch = None
+    fmt: str
+
+    if src.is_dir():
+        enc_st = src / "encoder.safetensors"
+        pred_st = src / "predictor.safetensors"
+        pt_file = src / "best.pt"
+        if enc_st.is_file() and pred_st.is_file():
+            raw_states["encoder"], enc_meta = _load_safetensors_with_metadata(enc_st)
+            raw_states["predictor"], pred_meta = _load_safetensors_with_metadata(pred_st)
+            target_sha256 = enc_meta.get("target_sha256") or pred_meta.get("target_sha256")
+            raw_epoch = enc_meta.get("epoch") or pred_meta.get("epoch")
+            epoch = int(raw_epoch) if raw_epoch is not None else None
+            fmt = "safetensors"
+        elif pt_file.is_file():
+            src = pt_file
+        else:
+            raise FileNotFoundError(
+                f"Expected encoder.safetensors + predictor.safetensors or best.pt in {src}"
+            )
+
+    if not raw_states:
+        if not src.is_file():
+            raise FileNotFoundError(f"Fine-tuned weights not found: {src}")
+        if src.suffix == ".safetensors":
+            raise ValueError("Pass the directory containing both encoder.safetensors and predictor.safetensors.")
+        ckpt = torch.load(src, map_location="cpu", weights_only=True, mmap=True)
+        for key in ("encoder", "predictor"):
+            if key not in ckpt or not isinstance(ckpt[key], Mapping):
+                raise ValueError(f"Fine-tuned checkpoint is missing required {key} state.")
+            raw_states[key] = ckpt[key]
+        target_sha256 = ckpt.get("target_sha256")
+        epoch = ckpt.get("epoch")
+        fmt = "pt"
+
+    if expected_target_sha256 is not None:
+        if not target_sha256 or target_sha256.lower() != expected_target_sha256.lower():
+            raise ValueError(
+                f"Target encoder SHA-256 mismatch: expected {expected_target_sha256}, got {target_sha256}."
+            )
+
+    audited = {
+        key: _audit_component_state(getattr(model, key), raw_states[key], key)
+        for key in ("encoder", "predictor")
+    }
+    for key, state in audited.items():
+        getattr(model, key).load_state_dict(state, strict=True)
+    model.target_encoder.requires_grad_(False).eval()
+    return {
+        "source": str(src),
+        "format": fmt,
+        "epoch": epoch,
+        "target_sha256": target_sha256,
+        "components": {
+            key: {"state_tensors": len(state), "elements": sum(v.numel() for v in state.values())}
+            for key, state in audited.items()
+        },
+    }
 
 
 def sample_masks(upstream: str | Path, *, batch_size: int, seed: int,
