@@ -79,6 +79,7 @@ def main() -> int:
     parser.add_argument("--gpu-hourly-usd", type=float, default=0.60)
     parser.add_argument("--run-final-diagnostics", action="store_true")
     parser.add_argument("--output-root", type=Path, default=ROOT, help="Base repo/output root for runs/ and checkpoints/.")
+    parser.add_argument("--no-intermediate-anchors", action="store_true", help="Save only latest.pt, best.pt, and final.pt instead of intermediate epoch_XXX.pt files.")
     parser.add_argument("--tiny-smoke", action="store_true", help="Run on a tiny in-memory 2-layer V-JEPA model (for local verification).")
     args = parser.parse_args()
 
@@ -170,6 +171,7 @@ def main() -> int:
         checkpoint_dir=ckpt_dir,
         device=args.device,
         resume=args.resume,
+        save_intermediate_anchors=not args.no_intermediate_anchors,
     )
     summary = runner.run(
         run_final_diag=args.run_final_diagnostics,

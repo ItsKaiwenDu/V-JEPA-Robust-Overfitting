@@ -355,6 +355,52 @@ def test_training_mask_sampler_supports_batched_microbatches():
             assert not torch.isin(pair.context[row_idx], pair.target[row_idx]).any()
 
 
+def test_experiment_runner_no_intermediate_anchors(tmp_path):
+    base_model, masks_for, train_ds, val_ds = build_tiny_vjepa(UPSTREAM)
+    settings = ExperimentSettings(
+        epochs=2,
+        effective_batch_size=4,
+        micro_batch_size=2,
+        warmup_epochs=1,
+        decay_after_epochs=(1,),
+        decay_factor=0.1,
+        precision="float32",
+        attack_steps=2,
+    )
+    eval_cfg = {
+        "mask_seed": 20261020,
+        "routine_every_epoch": False,
+        "primary_epochs": [0, 1, 2],
+        "primary_attack": {"steps": 2, "restarts": 1, "attack_masks": 1, "scoring_masks": 1, "epsilon_255": 4, "step_size_255": 1},
+    }
+    ckpt_dir = tmp_path / "ckpt"
+    runner = ExperimentRunner(
+        copy.deepcopy(base_model),
+        train_ds,
+        val_ds,
+        masks_for,
+        settings,
+        eval_cfg,
+        condition="clean-finetune",
+        seed=11,
+        run_dir=tmp_path / "run",
+        checkpoint_dir=ckpt_dir,
+        device="cpu",
+        save_intermediate_anchors=False,
+    )
+    summary = runner.run()
+    assert summary["complete"] is True
+    assert (ckpt_dir / "latest.pt").is_file()
+    assert (ckpt_dir / "best.pt").is_file()
+    assert (ckpt_dir / "final.pt").is_file()
+    assert not (ckpt_dir / "epoch_000.pt").exists()
+    assert not (ckpt_dir / "epoch_001.pt").exists()
+    assert not (ckpt_dir / "epoch_002.pt").exists()
+    final_state = torch.load(ckpt_dir / "final.pt", map_location="cpu", weights_only=False)
+    assert "optimizer" not in final_state and "rng" not in final_state
+    assert "encoder" in final_state and "predictor" in final_state
+
+
 def test_staged_panel_gate_blocks_confirmation_and_test_by_default(tmp_path):
     manifests = ROOT / "data/manifests/ucf101-staged-20x5-v1"
     with pytest.raises(ValueError, match="confirmation"):

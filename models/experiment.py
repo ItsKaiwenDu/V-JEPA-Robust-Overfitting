@@ -801,6 +801,7 @@ class ExperimentRunner:
         checkpoint_dir: Path,
         device: str,
         resume: bool = False,
+        save_intermediate_anchors: bool = True,
     ):
         self.model = model
         self.train_dataset = train_dataset
@@ -813,6 +814,7 @@ class ExperimentRunner:
         self.run_dir = Path(run_dir).resolve()
         self.checkpoint_dir = Path(checkpoint_dir).resolve()
         self.device = device
+        self.save_intermediate_anchors = save_intermediate_anchors
         self.autocast_dtype = resolve_autocast_dtype(settings.precision, device)
 
         self.model.to(device)
@@ -834,6 +836,7 @@ class ExperimentRunner:
         self.summary_path = self.run_dir / "summary.json"
         self.latest_ckpt = self.checkpoint_dir / "latest.pt"
         self.best_ckpt = self.checkpoint_dir / "best.pt"
+        self.final_ckpt = self.checkpoint_dir / "final.pt"
 
         self.train_targets = precompute_clean_targets(
             self.model, self.train_dataset, device, autocast_dtype=self.autocast_dtype
@@ -998,7 +1001,10 @@ class ExperimentRunner:
                 self.best_val_adv_loss = adv_loss
                 self.best_epoch = epoch
                 self._save_checkpoint(self.best_ckpt, epoch)
-            self._save_checkpoint(self.checkpoint_dir / f"epoch_{epoch:03d}.pt", epoch)
+            if self.save_intermediate_anchors:
+                self._save_checkpoint(self.checkpoint_dir / f"epoch_{epoch:03d}.pt", epoch)
+            if epoch == self.settings.epochs:
+                self._save_checkpoint(self.final_ckpt, epoch)
 
         return record
 
