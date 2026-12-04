@@ -25,6 +25,9 @@ from models.experiment import (
     InMemoryClipDataset,
     build_param_groups,
     build_tiny_vjepa,
+    evaluate_checkpoint_on_split,
+    evaluate_split,
+    load_finetuned_weights,
     precompute_clean_targets,
     run_benchmark,
     run_final_diagnostics,
@@ -399,6 +402,153 @@ def test_experiment_runner_no_intermediate_anchors(tmp_path):
     final_state = torch.load(ckpt_dir / "final.pt", map_location="cpu", weights_only=False)
     assert "optimizer" not in final_state and "rng" not in final_state
     assert "encoder" in final_state and "predictor" in final_state
+
+
+def test_evaluate_split_collect_adversarial_and_per_clip():
+    tiny_model, masks_for, _, val_ds = build_tiny_vjepa(UPSTREAM)
+    targets = precompute_clean_targets(tiny_model, val_ds, "cpu")
+    adv_list: list[torch.Tensor] = []
+    res = evaluate_split(
+        tiny_model,
+        val_ds,
+        targets,
+        masks_for,
+        method="primary",
+        steps=2,
+        restarts=1,
+        attack_masks=2,
+        scoring_masks=2,
+        epsilon_255=4.0,
+        step_size_255=1.0,
+        base_seed=20261020,
+        device="cpu",
+        autocast_dtype=None,
+        collect_adversarial=adv_list,
+        return_per_clip=True,
+    )
+    assert len(adv_list) == len(val_ds)
+    for idx, adv in enumerate(adv_list):
+        clean = val_ds.clip(idx)
+        assert adv.shape == clean.shape and adv.device.type == "cpu"
+        assert (adv - clean).abs().max() <= (4.0 / 255.0) + 1e-6
+    assert len(res["per_clip"]) == len(val_ds)
+    assert sum(row["clean_loss"] for row in res["per_clip"]) / len(val_ds) == pytest.approx(res["clean_loss"])
+    assert sum(row["adversarial_loss"] for row in res["per_clip"]) / len(val_ds) == pytest.approx(res["adversarial_loss"])
+
+
+def test_evaluate_checkpoint_on_split_reuses_primary_adversarial():
+    tiny_model, masks_for, train_ds, val_ds = build_tiny_vjepa(UPSTREAM)
+    targets = precompute_clean_targets(tiny_model, val_ds, "cpu")
+    eval_cfg = {
+        "primary_attack": {"steps": 2, "restarts": 1, "attack_masks": 2, "scoring_masks": 2, "epsilon_255": 4, "step_size_255": 1},
+        "final_diagnostics": {
+            "convergence_attack": {"steps": 3, "restarts": 1, "attack_masks": 2, "scoring_masks": 2, "epsilon_255": 4, "step_size_255": 1},
+            "fgsm": {"attack_masks": 2, "scoring_masks": 2, "epsilon_255": 4},
+            "random": {"attack_masks": 2, "scoring_masks": 2, "epsilon_255": 4},
+            "epsilon_sweep_255": [0, 1, 2, 4, 8],
+            "embedding_distance_pgd": {"steps": 2, "restarts": 1, "epsilon_255": 4, "step_size_255": 1, "metric": "l2"},
+            "linear_probe": {"ridge_lambda": 1.0, "direct_attack_steps": 2, "direct_attack_restarts": 1, "epsilon_255": 4, "step_size_255": 1},
+        },
+    }
+    base_res = evaluate_checkpoint_on_split(
+        tiny_model,
+        train_ds,
+        val_ds,
+        targets,
+        masks_for,
+        eval_cfg,
+        base_seed=20261020,
+        device="cpu",
+        autocast_dtype=None,
+        include_convergence=False,
+        include_eps_sweep=False,
+    )
+    assert "per_clip" in base_res["primary"]
+    assert "fgsm" in base_res["diagnostics"] and "linear_probe" in base_res["diagnostics"]
+    assert "convergence" not in base_res["diagnostics"]
+    assert "epsilon_sweep" not in base_res["diagnostics"]
+
+    full_res = evaluate_checkpoint_on_split(
+        tiny_model,
+        train_ds,
+        val_ds,
+        targets,
+        masks_for,
+        eval_cfg,
+        base_seed=20261020,
+        device="cpu",
+        autocast_dtype=None,
+        include_convergence=True,
+        include_eps_sweep=True,
+    )
+    assert "convergence" in full_res["diagnostics"]
+    assert len(full_res["diagnostics"]["epsilon_sweep"]) == 5
+
+
+def test_evaluate_test_cli_tiny_smoke_and_resume(tmp_path):
+    tiny_model, _, _, _ = build_tiny_vjepa(UPSTREAM, seed=0)
+    custom_ckpt = tmp_path / "custom_best.pt"
+    torch.save(
+        {
+            "epoch": 2,
+            "step": 4,
+            "condition": "adversarial-finetune",
+            "seed": 11,
+            "target_sha256": state_digest(tiny_model.target_encoder),
+            "encoder": tiny_model.encoder.state_dict(),
+            "predictor": tiny_model.predictor.state_dict(),
+        },
+        custom_ckpt,
+    )
+    # Also exercise load_finetuned_weights directly
+    meta = load_finetuned_weights(copy.deepcopy(tiny_model), custom_ckpt)
+    assert meta["epoch"] == 2 and meta["seed"] == 11
+
+    out_dir = tmp_path / "eval"
+    rep_dir = tmp_path / "report"
+    cmd = [
+        sys.executable,
+        str(ROOT / "scripts/evaluate_test.py"),
+        "--tiny-smoke",
+        "--device",
+        "cpu",
+        "--precision",
+        "float32",
+        "--checkpoint",
+        f"pretrained_copy={custom_ckpt}",
+        "--convergence-labels",
+        "pretrained_copy",
+        "--output-dir",
+        str(out_dir),
+        "--report-dir",
+        str(rep_dir),
+    ]
+    proc1 = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    assert "[EVAL] pretrained_copy" in proc1.stdout
+    assert (out_dir / "test_summary.json").is_file()
+    assert (out_dir / "per_checkpoint/pretrained_copy.json").is_file()
+    assert (rep_dir / "test_summary.csv").is_file()
+    assert (rep_dir / "test_summary.md").is_file()
+
+    proc2 = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    assert "[SKIP] pretrained_copy" in proc2.stdout
+
+
+def test_evaluate_test_cli_requires_allow_test_gate():
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts/evaluate_test.py"),
+            "--eval-panel",
+            "test",
+            "--device",
+            "cpu",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert proc.returncode != 0
+    assert "--allow-test" in proc.stderr
 
 
 def test_staged_panel_gate_blocks_confirmation_and_test_by_default(tmp_path):

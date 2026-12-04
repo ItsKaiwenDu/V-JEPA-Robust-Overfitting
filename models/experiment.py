@@ -417,6 +417,8 @@ def evaluate_split(
     base_seed: int,
     device: str,
     autocast_dtype: torch.dtype | None,
+    collect_adversarial: list[Tensor] | None = None,
+    return_per_clip: bool = False,
 ) -> dict:
     """Evaluate clean and adversarial masked prediction loss on a split."""
     if any(p.grad is not None for p in model.parameters()):
@@ -431,6 +433,7 @@ def evaluate_split(
     adv_losses: list[float] = []
     attack_losses: list[float] = []
     max_deltas: list[float] = []
+    per_clip: list[dict] = []
 
     try:
         model.eval()
@@ -489,18 +492,29 @@ def evaluate_split(
                 adv, atk_val = res.adversarial, res.losses.item()
             with torch.no_grad():
                 adv_val = scr_obj(adv).item()
+            if collect_adversarial is not None:
+                collect_adversarial.append(adv.detach().cpu())
             delta = (adv - clean).abs().max().item()
             clean_losses.append(clean_val)
             adv_losses.append(adv_val)
             attack_losses.append(atk_val)
             max_deltas.append(delta)
+            if return_per_clip:
+                per_clip.append(
+                    {
+                        "video_id": vid,
+                        "clean_loss": clean_val,
+                        "adversarial_loss": adv_val,
+                        "attack_loss": atk_val,
+                    }
+                )
     finally:
         model.train(was_training)
         restore_rng(saved_rng, device)
 
     synchronize(device)
     n = len(dataset)
-    return {
+    result = {
         "panel": dataset.panel,
         "method": method,
         "epsilon_255": epsilon_255,
@@ -515,6 +529,9 @@ def evaluate_split(
         "max_pixel_delta": max(max_deltas),
         "seconds": time.perf_counter() - started,
     }
+    if return_per_clip:
+        result["per_clip"] = per_clip
+    return result
 
 
 def _extract_in_memory_features(
@@ -568,8 +585,11 @@ def run_final_diagnostics(
     base_seed: int,
     device: str,
     autocast_dtype: torch.dtype | None,
+    primary_adversarial: Sequence[Tensor] | None = None,
 ) -> dict:
     """Run convergence, FGSM, random, epsilon sweep, embedding PGD, and probe diagnostics."""
+    if primary_adversarial is not None and len(primary_adversarial) != len(val_dataset):
+        raise ValueError("primary_adversarial length must match val_dataset length.")
     results: dict = {}
 
     if "convergence_attack" in diag_cfg:
@@ -727,27 +747,30 @@ def run_final_diagnostics(
                         restarts=int(lc["direct_attack_restarts"]),
                         seed=evaluation_seed(base_seed, "direct_probe_attack", row["video_id"]),
                     ).adversarial
-                    # Native attack transfer to probe
-                    targets = val_targets[idx].to(device)
-                    atk_seeds = [
-                        evaluation_seed(base_seed, "primary_attack", row["video_id"], draw=d) % (2**31 - 1)
-                        for d in range(4)
-                    ]
-                    n_obj = native_objective(
-                        model,
-                        targets,
-                        _seed_bank(masks_for, atk_seeds, device),
-                        autocast_dtype=autocast_dtype,
-                    )
-                    n_adv = pgd_linf(
-                        n_obj,
-                        clean,
-                        epsilon=float(lc["epsilon_255"]) / 255.0,
-                        step_size=float(lc["step_size_255"]) / 255.0,
-                        steps=20,
-                        restarts=2,
-                        seed=evaluation_seed(base_seed, "primary_start", row["video_id"]),
-                    ).adversarial
+                    # Native attack transfer to probe (reuse primary PGD-20 clips when provided)
+                    if primary_adversarial is not None:
+                        n_adv = primary_adversarial[idx].to(device)
+                    else:
+                        targets = val_targets[idx].to(device)
+                        atk_seeds = [
+                            evaluation_seed(base_seed, "primary_attack", row["video_id"], draw=d) % (2**31 - 1)
+                            for d in range(4)
+                        ]
+                        n_obj = native_objective(
+                            model,
+                            targets,
+                            _seed_bank(masks_for, atk_seeds, device),
+                            autocast_dtype=autocast_dtype,
+                        )
+                        n_adv = pgd_linf(
+                            n_obj,
+                            clean,
+                            epsilon=float(lc["epsilon_255"]) / 255.0,
+                            step_size=float(lc["step_size_255"]) / 255.0,
+                            steps=20,
+                            restarts=2,
+                            seed=evaluation_seed(base_seed, "primary_start", row["video_id"]),
+                        ).adversarial
                     with torch.no_grad():
                         for adv_tensor, is_direct in ((p_adv, True), (n_adv, False)):
                             with _autocast_ctx(device, autocast_dtype):
@@ -781,6 +804,95 @@ def _score_probe_safe(probe: dict, bundle: dict) -> dict | None:
         return score_ridge_probe(probe, bundle)
     except ValueError:
         return None
+
+
+def load_finetuned_weights(model: FixedTargetVJEPA, checkpoint_path: Path) -> dict:
+    """Load encoder/predictor weights saved by ExperimentRunner into an initialized model."""
+    state = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+    expected_target = state_digest(model.target_encoder)
+    if state.get("target_sha256") != expected_target:
+        raise ValueError(
+            f"Target encoder SHA-256 mismatch loading {checkpoint_path}: "
+            f"checkpoint={state.get('target_sha256')}, model={expected_target}."
+        )
+    model.encoder.load_state_dict(state["encoder"], strict=True)
+    model.predictor.load_state_dict(state["predictor"], strict=True)
+    model.target_encoder.requires_grad_(False).eval()
+    return {
+        "epoch": state.get("epoch"),
+        "step": state.get("step"),
+        "condition": state.get("condition"),
+        "seed": state.get("seed"),
+        "best_epoch": state.get("best_epoch"),
+        "best_val_adv_loss": state.get("best_val_adv_loss"),
+        "target_sha256": expected_target,
+    }
+
+
+def evaluate_checkpoint_on_split(
+    model: FixedTargetVJEPA,
+    train_dataset: InMemoryClipDataset,
+    eval_dataset: InMemoryClipDataset,
+    eval_targets: Sequence[Tensor],
+    masks_for: Callable[[int], list[MaskPair]],
+    eval_cfg: dict,
+    *,
+    base_seed: int,
+    device: str,
+    autocast_dtype: torch.dtype | None,
+    include_convergence: bool = False,
+    include_eps_sweep: bool = False,
+) -> dict:
+    """Evaluate one checkpoint with PGD-20 primary + diagnostics, reusing primary adv clips."""
+    pc = eval_cfg["primary_attack"]
+    adv_clips: list[Tensor] = []
+    primary = evaluate_split(
+        model,
+        eval_dataset,
+        eval_targets,
+        masks_for,
+        method="primary",
+        steps=int(pc["steps"]),
+        restarts=int(pc["restarts"]),
+        attack_masks=int(pc["attack_masks"]),
+        scoring_masks=int(pc["scoring_masks"]),
+        epsilon_255=float(pc["epsilon_255"]),
+        step_size_255=float(pc["step_size_255"]),
+        base_seed=base_seed,
+        device=device,
+        autocast_dtype=autocast_dtype,
+        collect_adversarial=adv_clips,
+        return_per_clip=True,
+    )
+
+    full_diag = eval_cfg.get("final_diagnostics", {})
+    filtered_diag: dict = {}
+    for key in ("fgsm", "random", "embedding_distance_pgd", "linear_probe"):
+        if key in full_diag:
+            filtered_diag[key] = full_diag[key]
+    if include_convergence and "convergence_attack" in full_diag:
+        filtered_diag["convergence_attack"] = full_diag["convergence_attack"]
+    if include_eps_sweep and "epsilon_sweep_255" in full_diag:
+        filtered_diag["epsilon_sweep_255"] = full_diag["epsilon_sweep_255"]
+
+    diagnostics = run_final_diagnostics(
+        model,
+        train_dataset,
+        eval_dataset,
+        eval_targets,
+        masks_for,
+        filtered_diag,
+        base_seed=base_seed,
+        device=device,
+        autocast_dtype=autocast_dtype,
+        primary_adversarial=adv_clips,
+    )
+    return {
+        "primary": primary,
+        "diagnostics": diagnostics,
+        "encoder_sha256": state_digest(model.encoder),
+        "target_sha256": state_digest(model.target_encoder),
+    }
 
 
 class ExperimentRunner:
