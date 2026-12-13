@@ -6,6 +6,8 @@ Follow the same reading-note approach as the previous project. Use
 ## Current notes
 
 - [October 16, 2026 novelty audit](2026-10-16_novelty-audit.md): overlap and the remaining focused question.
+- [October 22, 2026 novelty refresh](2026-10-22_novelty-refresh.md): pre-confirmation search update.
+- [December 12, 2026 novelty refresh](2026-12-12_novelty-refresh.md): pre-paper literature audit and positioning.
 
 ## Reading queue
 
