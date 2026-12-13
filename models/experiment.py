@@ -541,15 +541,18 @@ def _extract_in_memory_features(
     *,
     autocast_dtype: torch.dtype | None,
     provenance: dict,
+    batch_size: int = 1,
 ) -> dict:
     was_training = model.training
     model.eval()
     feats = []
     started = time.perf_counter()
+    step = max(1, batch_size)
     try:
         with torch.no_grad():
-            for idx in range(len(dataset)):
-                pixels = dataset.clip(idx).to(device)
+            for start in range(0, len(dataset), step):
+                end = min(len(dataset), start + step)
+                pixels = torch.cat([dataset.clip(i) for i in range(start, end)], dim=0).to(device)
                 with _autocast_ctx(device, autocast_dtype):
                     tokens = model.encoder(model.normalize(pixels))
                 feats.append(tokens.float().mean(dim=1).cpu())
@@ -801,7 +804,7 @@ def run_final_diagnostics(
 
 def _score_probe_safe(probe: dict, bundle: dict) -> dict | None:
     try:
-        return score_ridge_probe(probe, bundle)
+        return score_ridge_probe(probe, bundle, allow_confirmation=True, allow_test=True)
     except ValueError:
         return None
 

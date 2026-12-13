@@ -77,6 +77,23 @@ def test_scoring_rejects_leakage_and_incompatible_representations(defect):
         score_ridge_probe(probe, evaluation)
 
 
+@pytest.mark.parametrize('panel,kwargs', [
+    ('confirmation_validation', {'allow_confirmation': True}),
+    ('test', {'allow_test': True}),
+])
+def test_scoring_allows_explicitly_unlocked_heldout_panels_and_checks_overlap(panel, kwargs):
+    probe = fit_ridge_probe(bundle())
+    evaluation = bundle(panel, prefix='new', groups='heldout', x=bundle()['features'] + 50)
+    result = score_ridge_probe(probe, evaluation, **kwargs)
+    assert result['panel'] == panel
+    assert result['examples'] == 4
+
+    overlapping = bundle(panel, prefix='new', groups='heldout')
+    overlapping['rows'][0]['source_group_id'] = 'g0'
+    with pytest.raises(ValueError, match='overlaps'):
+        score_ridge_probe(probe, overlapping, **kwargs)
+
+
 def test_raw_variance_and_rank_measurements_precede_standardization():
     constant = raw_feature_diagnostics(torch.ones((4, 8)))
     assert constant['population_variance_mean'] == 0

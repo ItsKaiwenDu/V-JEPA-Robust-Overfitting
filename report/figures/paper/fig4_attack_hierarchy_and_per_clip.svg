@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="415" viewBox="0 0 960 415">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #111827; }
+  .title { font-size: 16px; font-weight: 700; }
+  .subtitle { font-size: 11.5px; fill: #4b5563; }
+  .panel-title { font-size: 13px; font-weight: 700; }
+  .axis-label { font-size: 11.5px; font-weight: 600; fill: #374151; }
+  .tick { font-size: 10px; fill: #4b5563; }
+  .legend { font-size: 10.8px; fill: #1f2937; }
+  .val-label { font-size: 9.5px; font-weight: 600; }
+  .note { font-size: 10px; fill: #374151; }
+</style>
+<rect width="960" height="415" fill="#ffffff"/>
+<text x="480.0" y="26" text-anchor="middle" class="title">Attack Validity &amp; Per-Clip Mechanism on Held-Out Test (N = 60 Clips)</text>
+<text x="480.0" y="44" text-anchor="middle" class="subtitle">Left: Strict Attack Ordering Through PGD-50/EOT-8 | Right: Adv 5e-5 Per-Clip Clean Drift vs. Adversarial Loss Delta (Final - Best)</text>
+<text x="266.5" y="70" text-anchor="middle" class="panel-title">Attack-Strength Hierarchy (Test Loss)</text>
+<line x1="68" y1="332.0" x2="465" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="61" y="335.5" text-anchor="end" class="tick">0.54</text>
+<line x1="68" y1="282.0" x2="465" y2="282.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="61" y="285.5" text-anchor="end" class="tick">0.58</text>
+<line x1="68" y1="232.0" x2="465" y2="232.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="61" y="235.5" text-anchor="end" class="tick">0.62</text>
+<line x1="68" y1="182.0" x2="465" y2="182.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="61" y="185.5" text-anchor="end" class="tick">0.66</text>
+<line x1="68" y1="132.0" x2="465" y2="132.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="61" y="135.5" text-anchor="end" class="tick">0.70</text>
+<line x1="68" y1="82.0" x2="465" y2="82.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="61" y="85.5" text-anchor="end" class="tick">0.74</text>
+<line x1="68" y1="332" x2="465" y2="332" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="68" y1="82" x2="68" y2="332" stroke="#6b7280" stroke-width="1.2"/>
+<text x="20" y="207" text-anchor="middle" transform="rotate(-90 20 207)" class="axis-label">Held-Out Test L1 Loss</text>
+<text x="100" y="348" text-anchor="middle" class="tick">Clean</text>
+<text x="180" y="348" text-anchor="middle" class="tick">Random</text>
+<text x="260" y="348" text-anchor="middle" class="tick">FGSM</text>
+<text x="340" y="348" text-anchor="middle" class="tick">PGD-20</text>
+<text x="430" y="348" text-anchor="middle" class="tick">PGD-50/EOT-8</text>
+<polyline fill="none" stroke="#64748b" stroke-width="2.3" points="100,282.3 180,269.5 260,251.9 340,160.2 430,104.2"/>
+<circle cx="100" cy="282.3" r="3.8" fill="#64748b"/>
+<circle cx="180" cy="269.5" r="3.8" fill="#64748b"/>
+<circle cx="260" cy="251.9" r="3.8" fill="#64748b"/>
+<circle cx="340" cy="160.2" r="3.8" fill="#64748b"/>
+<circle cx="430" cy="104.2" r="3.8" fill="#64748b"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.3" points="100,279.5 180,279.4 260,272.6 340,259.1 430,247.3"/>
+<circle cx="100" cy="279.5" r="3.8" fill="#2563eb"/>
+<circle cx="180" cy="279.4" r="3.8" fill="#2563eb"/>
+<circle cx="260" cy="272.6" r="3.8" fill="#2563eb"/>
+<circle cx="340" cy="259.1" r="3.8" fill="#2563eb"/>
+<circle cx="430" cy="247.3" r="3.8" fill="#2563eb"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.3" points="100,262.3 180,262.3 260,258.0 340,250.0 430,245.0"/>
+<circle cx="100" cy="262.3" r="3.8" fill="#dc2626"/>
+<circle cx="180" cy="262.3" r="3.8" fill="#dc2626"/>
+<circle cx="260" cy="258.0" r="3.8" fill="#dc2626"/>
+<circle cx="340" cy="250.0" r="3.8" fill="#dc2626"/>
+<circle cx="430" cy="245.0" r="3.8" fill="#dc2626"/>
+<text x="735.0" y="70" text-anchor="middle" class="panel-title">Adv 5e-5 Per-Clip Delta Clean vs. Delta Adv (N=60)</text>
+<line x1="576.7" y1="82" x2="576.7" y2="332" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="560" y1="320.1" x2="910" y2="320.1" stroke="#e5e7eb" stroke-width="1"/>
+<text x="576.7" y="348" text-anchor="middle" class="tick">-0.01</text>
+<text x="553" y="323.6" text-anchor="end" class="tick">-0.01</text>
+<line x1="660.0" y1="82" x2="660.0" y2="332" stroke="#9ca3af" stroke-width="1"/>
+<line x1="560" y1="260.6" x2="910" y2="260.6" stroke="#9ca3af" stroke-width="1"/>
+<text x="660.0" y="348" text-anchor="middle" class="tick">+0.00</text>
+<text x="553" y="264.1" text-anchor="end" class="tick">+0.00</text>
+<line x1="743.3" y1="82" x2="743.3" y2="332" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="560" y1="201.0" x2="910" y2="201.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="743.3" y="348" text-anchor="middle" class="tick">+0.01</text>
+<text x="553" y="204.5" text-anchor="end" class="tick">+0.01</text>
+<line x1="826.7" y1="82" x2="826.7" y2="332" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="560" y1="141.5" x2="910" y2="141.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="826.7" y="348" text-anchor="middle" class="tick">+0.02</text>
+<text x="553" y="145.0" text-anchor="end" class="tick">+0.02</text>
+<line x1="910.0" y1="82" x2="910.0" y2="332" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="560" y1="82.0" x2="910" y2="82.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="910.0" y="348" text-anchor="middle" class="tick">+0.03</text>
+<text x="553" y="85.5" text-anchor="end" class="tick">+0.03</text>
+<line x1="560.0" y1="332.0" x2="910.0" y2="82.0" stroke="#374151" stroke-width="1.3" stroke-dasharray="5,4"/>
+<text x="868.3" y="132.6" class="note">y = x</text>
+<line x1="560" y1="332" x2="910" y2="332" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="560" y1="82" x2="560" y2="332" stroke="#6b7280" stroke-width="1.2"/>
+<text x="735.0" y="366" text-anchor="middle" class="axis-label">Delta Clean Loss (Final - Best)</text>
+<text x="506" y="207" text-anchor="middle" transform="rotate(-90 506 207)" class="axis-label">Delta PGD-20 Adv Loss</text>
+<circle cx="804.1" cy="161.1" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="786.6" cy="176.3" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="746.4" cy="101.0" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="781.0" cy="188.4" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="777.5" cy="193.9" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="731.7" cy="224.2" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="755.8" cy="189.1" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="738.7" cy="226.2" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="698.7" cy="250.2" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="795.6" cy="166.8" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="843.7" cy="134.0" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="816.4" cy="163.3" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="703.4" cy="233.1" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="770.3" cy="106.7" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="793.7" cy="267.0" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="747.9" cy="227.7" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="716.2" cy="227.7" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="730.2" cy="226.7" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="776.1" cy="199.8" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="747.7" cy="202.3" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="740.4" cy="182.4" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="728.5" cy="206.9" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="732.7" cy="210.2" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="735.8" cy="205.0" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="738.4" cy="206.2" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="729.5" cy="210.0" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="728.8" cy="212.9" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="709.5" cy="209.4" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="724.4" cy="245.7" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="698.5" cy="235.0" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="683.5" cy="248.3" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="723.6" cy="204.5" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="696.1" cy="224.7" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="688.9" cy="241.2" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="731.4" cy="206.5" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="721.1" cy="222.0" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="750.5" cy="180.9" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="697.8" cy="232.3" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="717.1" cy="232.6" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="720.8" cy="218.9" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="780.4" cy="197.8" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="823.5" cy="139.5" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="703.1" cy="236.6" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="710.3" cy="227.0" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="685.4" cy="249.9" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="740.4" cy="221.3" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="715.5" cy="219.5" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="786.5" cy="196.8" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="777.4" cy="178.5" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="787.9" cy="167.8" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="729.3" cy="211.8" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="756.9" cy="192.5" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="768.5" cy="188.0" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="812.9" cy="161.3" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="802.1" cy="183.9" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="752.1" cy="188.2" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="744.4" cy="207.7" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<circle cx="764.9" cy="184.1" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="820.4" cy="129.3" r="3.4" fill="#dc2626" fill-opacity="0.72"/>
+<circle cx="752.2" cy="316.2" r="3.4" fill="#2563eb" fill-opacity="0.72"/>
+<text x="570" y="100" text-anchor="start" class="val-label" fill="#2563eb">41/60 below y=x (gap shrinks)</text>
+<text x="570" y="115" text-anchor="start" class="val-label" fill="#374151">60/60 Clean rises; 58/60 Adv rises</text>
+<line x1="72" y1="388" x2="94" y2="388" stroke="#64748b" stroke-width="2.3"/><text x="100" y="392" class="legend">Pretrained</text>
+<line x1="185" y1="388" x2="207" y2="388" stroke="#2563eb" stroke-width="2.3"/><text x="213" y="392" class="legend">Adv 1e-5 Best (s11)</text>
+<line x1="350" y1="388" x2="372" y2="388" stroke="#dc2626" stroke-width="2.3"/><text x="378" y="392" class="legend">Adv 5e-5 Final (s11)</text>
+<circle cx="570" cy="388" r="4" fill="#2563eb" fill-opacity="0.75"/><text x="580" y="392" class="legend">Perturbation gap shrinks (41/60)</text>
+<circle cx="790" cy="388" r="4" fill="#dc2626" fill-opacity="0.75"/><text x="800" y="392" class="legend">Gap widens (19/60)</text>
+</svg>

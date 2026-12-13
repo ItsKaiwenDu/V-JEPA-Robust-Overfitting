@@ -35,10 +35,9 @@
 
 ## Current status
 
-- **Updated:** 2026-11-29
-- **Stage 1 Exploration (`seed-0` on `exploration_validation`) complete:**
-  - Baseline `lr=1e-5`/30ep (`configs/experiment_v1.yaml`): zero robust overfitting (`clean`: `0.6859 -> 0.6584`, `adv`: `0.6910 -> 0.5951`, both `best_epoch=30`, gap `0.0000`); full final diagnostics pass (PGD-50/EOT-8 `0.6040` adv vs `0.7082` clean, ridge probe `85%` adv transfer vs `65%`).
-  - Stress `lr=5e-5`/50ep (`configs/experiment_v1_stress_lr5e5.yaml`): `adv` deteriorates post-Ep 20 (`0.5914 -> 0.6001`, `+0.0086`) while paired `clean` also overfits `val_clean` (`0.5669 -> 0.5834`, `val_adv` `+0.0043`), keeping `val_adv - val_clean` flat (`+0.0098 -> +0.0093`).
-  - Exported all `runs/`, `run_logs/`, `report/figures/exploration/`, and all 4 SHA-256-verified `best.pt` weights locally; RunPod RTX 4090 pod terminated (settled bill pending invoice).
-- **Data gate:** `confirmation_validation` and `test` remain **unopened**.
-- **Immediate next step:** Lock the Stage 2 Confirmation regime (`lr=1e-5` vs `lr=5e-5` or both across `seeds 11, 22, 33`), decode `confirmation_validation`, and run Stage 2 before final held-out `test`.
+- **Updated:** 2026-12-12
+- **All 3 experimental stages complete & backed up locally** (`seeds 0, 11, 22, 33`; cloud pods terminated, exact final RunPod invoice pending):
+  - **Stage 2 Confirmation (`seeds 11, 22, 33`, `confirmation_validation` 20 clips):** Baseline `1e-5`/30ep replicates zero robust overfitting (`val_p20`: `0.5933 ± 0.0002 -> 0.5937 ± 0.0001`, gap `+0.0004 ± 0.0002`); Stress `5e-5`/50ep replicates post-peak `val_p20` deterioration (`0.5895 ± 0.0012 -> 0.5998 ± 0.0007`, gap `+0.0103 ± 0.0016`) driven by clean drift (`+0.0164 ± 0.0004`) while perturbation gap `val_adv - val_clean` stays flat (`+0.0111 -> +0.0106`).
+  - **Stage 3 Held-Out `test` (`25/25` checkpoints, 60 clips) + MPS Clean Probe + Paired Stats:** Replicates the exact two-regime mechanism (`adv 1e-5` final-best: `Δ_adv = -0.0000 ± 0.0001`, `p = 0.61`; `adv 5e-5` final-best: `Δ_adv = +0.0096` [95% CI `+0.0081, +0.0112`, `p < 0.0001`], `Δ_clean = +0.0105` [`60/60` clips, `p < 0.0001`], `Δ_gap = -0.0009` [`p = 0.14`], direct probe `46.7% -> 54.4%`, clean probe `87.2% -> 88.3%`, embed L2 `0.408 -> 0.317`).
+  - **Publication artifacts ready:** [paper_summary.md](report/tables/test_eval/paper_summary.md), [paired_stats.md](report/tables/test_eval/paired_stats.md), and 4 SVG figures in `report/figures/paper/`.
+- **Immediate next step:** Refresh literature/novelty notes under `notes/`, draft the complete academic paper in `report/main.tex` + `report/references.bib`, and verify build/checks.

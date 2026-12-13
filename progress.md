@@ -66,6 +66,20 @@
 - **Exports & pod status:** Exported `runs/`, `report/figures/exploration/` (4-run tables/SVGs), `run_logs/`, and all 4 SHA-256-verified `best.pt` weights locally; RunPod RTX 4090 pod stopped & terminated (`confirmation_validation` and `test` remain unopened; final settled RunPod bill pending invoice).
 - **Next:** Lock Stage 2 confirmation design (`seeds 11, 22, 33`) before unlocking `confirmation_validation`.
 
+## 2026-12-01 to 2026-12-04 — Stage 2 Confirmation Complete Across Seeds 11, 22, 33
+
+- **Scope:** Decoded `confirmation_validation` (20 clips, 0 duplicates), implemented `scripts/launch_confirmation.sh` (`65c7c04`), and completed all 12 confirmation runs (`clean-finetune` and `adversarial-finetune` × `1e-5`/30ep and `5e-5`/50ep across `seeds 11, 22, 33`) across RunPod RTX 4090 pods (`70.38` GPU-hours at `\$0.92/hr` = `\$64.75`).
+- **Evidence:** Exported `runs/`, `run_logs/confirm-*`, and `report/figures/confirmation/` locally (`summary_table.md`, `training_curves.svg`, `overfitting_gap.svg`).
+  - Baseline `1e-5`/30ep: `adversarial-finetune` showed near-zero robust overfitting (`0.5933 ± 0.0002 -> 0.5937 ± 0.0001`, gap `+0.0004 ± 0.0002`).
+  - Stress `5e-5`/50ep: all 3 adversarial seeds reproduced post-peak `val_p20` deterioration (`0.5895 ± 0.0012 -> 0.5998 ± 0.0007`, gap `+0.0103 ± 0.0016`) while training loss dropped steeply (`0.5662 -> 0.5309`), driven by clean drift (`val_clean`: `0.5783 -> 0.5892`) with flat perturbation gap (`+0.0111 -> +0.0106`).
+
+## 2026-12-04 to 2026-12-12 — Stage 3 Held-Out Test, Clean Probe Backfill, Paired Stats & Paper Figures
+
+- **Held-out `test` evaluation (`scripts/evaluate_test.py`, `d44441a`):** Unlocked and double-decoded all 60 `test` clips (`60/60` `source_sha256` match, 0 duplicates) and evaluated all 25 checkpoints (`pretrained` + 22 unique deduplicated Stage 2 `best`/`final` checkpoints) on RunPod RTX 4090 (`EXIT=0`), including PGD-50/EOT-8 convergence audits. Exported all Stage 3 JSONs, tables, and all 24 SHA-256-verified Stage 2 `best.pt`/`final.pt` checkpoints (`29.15 GiB`) locally, then terminated the pod (final invoice pending).
+- **MPS clean probe backfill (`scripts/score_clean_probe.py`):** Enabled opt-in `allow_confirmation`/`allow_test` flags on `models/features.py:score_ridge_probe` and evaluated all 23 unique checkpoints on local Apple M4 Max MPS (`runs/test_eval/clean_probe_mps.json`), confirming `adversarial-finetune` (`1e-5`) lifts clean probe accuracy to `91.7 ± 0.0%` (`best`) / `91.1 ± 1.0%` (`final`) vs `86.7%` pretrained and `87.2%` clean-finetuned.
+- **Paired statistics & publication figures (`scripts/analyze_paper_results.py`):** Computed 10,000-resample bootstrap CIs and sign-flip permutation tests across all `N = 60` test clips (`report/tables/test_eval/paired_stats.{json,md}`, `paper_summary.{csv,md}`), confirming strict attack monotonicity on `25/25` checkpoints and clean-drift mechanism on `adv 5e-5` (`Δ_adv = +0.0096`, `Δ_clean = +0.0105`, `Δ_gap = -0.0009` [`p = 0.1373`], direct probe `46.7% -> 54.4%`, embed L2 `0.408 -> 0.317`). Generated 4 inspected SVG figures in `report/figures/paper/`.
+- **Next:** Refresh novelty audit under `notes/`, draft and build the complete paper in `report/main.tex` and `report/references.bib`.
+
 ## Progress entry template
 
 ```text

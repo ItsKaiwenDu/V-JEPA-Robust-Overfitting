@@ -145,17 +145,22 @@ def fit_ridge_probe(training):
             'standardization_std_floor': STD_FLOOR, 'validation_used_for_fit': False}
 
 
-def score_ridge_probe(probe, evaluation):
+def score_ridge_probe(probe, evaluation, *, allow_confirmation=False, allow_test=False):
     validate_features(evaluation)
     if probe['recipe'] != PROBE_RECIPE or probe['lambda'] != 1 or probe['loss_reduction'] != 'sum':
         raise ValueError('Probe configuration differs from the fixed recipe.')
+    allowed = {'train', 'train_monitor', 'exploration_validation'}
+    if allow_confirmation:
+        allowed.add('confirmation_validation')
+    if allow_test:
+        allowed.add('test')
     panel = evaluation['contract']['panel']
-    if panel not in ('train', 'train_monitor', 'exploration_validation'):
+    if panel not in allowed:
         raise ValueError('Confirmation/test probe scoring remains closed.')
     if any(evaluation['contract'][k] != v for k, v in probe['representation'].items()):
         raise ValueError('Refit a separate probe for each representation checkpoint.')
     training_ids = {r['video_id'] for r in probe['training_rows']}
-    if panel == 'exploration_validation':
+    if panel in ('exploration_validation', 'confirmation_validation', 'test'):
         training_groups = {r['source_group_id'] for r in probe['training_rows']}
         if (training_ids & {r['video_id'] for r in evaluation['rows']}
                 or training_groups & {r['source_group_id'] for r in evaluation['rows']}):
