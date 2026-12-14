@@ -63,7 +63,7 @@
 - **High-LR stress pair (`configs/experiment_v1_stress_lr5e5.yaml`, `lr=5e-5`, 50 epochs, Ep-30 decay, `d6cc3ea`):**
   - `adversarial-finetune/seed-0-stress-lr5e5` (`11,129.3s`): `val_p20` `0.6857 -> 0.5914` (`best_epoch=20`) `-> 0.6001` (Ep 50, gap `+0.0086`), while `val_clean` rose `0.5816 -> 0.5907` (`+0.0091`) and perturbation penalty `val_adv - val_clean` stayed flat (`+0.0098 -> +0.0093`).
   - `clean-finetune/seed-0-stress-lr5e5` (`9,257.1s`): `val_p20` `0.6878 -> 0.6470` (`best_epoch=30`) `-> 0.6513` (Ep 50, gap `+0.0043`), while `val_clean` overfit from `0.5669` (Ep 10) to `0.5834` (Ep 50, `+0.0165`).
-- **Exports & pod status:** Exported `runs/`, `report/figures/exploration/` (4-run tables/SVGs), `run_logs/`, and all 4 SHA-256-verified `best.pt` weights locally; RunPod RTX 4090 pod stopped & terminated (`confirmation_validation` and `test` remain unopened; final settled RunPod bill pending invoice).
+- **Exports & pod status:** Exported `runs/`, `report/figures/exploration/` (4-run tables/SVGs), `run_logs/`, and all 4 SHA-256-verified `best.pt` weights locally; RunPod RTX 4090 pods terminated (settled November RunPod debit: `$20.25` = `$20.0062` `vjepa-training-02` + `$0.2409` `vjepa-training-01`; `confirmation_validation` and `test` remained unopened).
 - **Next:** Lock Stage 2 confirmation design (`seeds 11, 22, 33`) before unlocking `confirmation_validation`.
 
 ## 2026-12-01 to 2026-12-04 — Stage 2 Confirmation Complete Across Seeds 11, 22, 33
@@ -75,10 +75,18 @@
 
 ## 2026-12-04 to 2026-12-12 — Stage 3 Held-Out Test, Clean Probe Backfill, Paired Stats & Paper Figures
 
-- **Held-out `test` evaluation (`scripts/evaluate_test.py`, `d44441a`):** Unlocked and double-decoded all 60 `test` clips (`60/60` `source_sha256` match, 0 duplicates) and evaluated all 25 checkpoints (`pretrained` + 22 unique deduplicated Stage 2 `best`/`final` checkpoints) on RunPod RTX 4090 (`EXIT=0`), including PGD-50/EOT-8 convergence audits. Exported all Stage 3 JSONs, tables, and all 24 SHA-256-verified Stage 2 `best.pt`/`final.pt` checkpoints (`29.15 GiB`) locally, then terminated the pod (final invoice pending).
+- **Held-out `test` evaluation (`scripts/evaluate_test.py`, `d44441a`):** Unlocked and double-decoded all 60 `test` clips (`60/60` `source_sha256` match, 0 duplicates) and evaluated all 25 checkpoints (`pretrained` + 22 unique deduplicated Stage 2 `best`/`final` checkpoints) on RunPod RTX 4090 (`EXIT=0`), including PGD-50/EOT-8 convergence audits. Exported all Stage 3 JSONs, tables, and all 24 SHA-256-verified Stage 2 `best.pt`/`final.pt` checkpoints (`29.15 GiB`) locally, then terminated all pods.
 - **MPS clean probe backfill (`scripts/score_clean_probe.py`):** Enabled opt-in `allow_confirmation`/`allow_test` flags on `models/features.py:score_ridge_probe` and evaluated all 23 unique checkpoints on local Apple M4 Max MPS (`runs/test_eval/clean_probe_mps.json`), confirming `adversarial-finetune` (`1e-5`) lifts clean probe accuracy to `91.7 ± 0.0%` (`best`) / `91.1 ± 1.0%` (`final`) vs `86.7%` pretrained and `87.2%` clean-finetuned.
-- **Paired statistics & publication figures (`scripts/analyze_paper_results.py`):** Computed 10,000-resample bootstrap CIs and sign-flip permutation tests across all `N = 60` test clips (`report/tables/test_eval/paired_stats.{json,md}`, `paper_summary.{csv,md}`), confirming strict attack monotonicity on `25/25` checkpoints and clean-drift mechanism on `adv 5e-5` (`Δ_adv = +0.0096`, `Δ_clean = +0.0105`, `Δ_gap = -0.0009` [`p = 0.1373`], direct probe `46.7% -> 54.4%`, embed L2 `0.408 -> 0.317`). Generated 4 inspected SVG figures in `report/figures/paper/`.
-- **Next:** Refresh novelty audit under `notes/`, draft and build the complete paper in `report/main.tex` and `report/references.bib`.
+- **Paired statistics, publication figures & paper (`scripts/analyze_paper_results.py`, `report/main.tex`):** Computed 10,000-resample bootstrap CIs and sign-flip permutation tests across all `N = 60` test clips (`report/tables/test_eval/paired_stats.{json,md}`, `paper_summary.{csv,md}`), confirming strict attack monotonicity on `25/25` checkpoints and clean-drift mechanism on `adv 5e-5` (`Δ_adv = +0.0096`, `Δ_clean = +0.0105`, `Δ_gap = -0.0009` [`p = 0.1373`], direct probe `46.7% -> 54.4%`, embed L2 `0.408 -> 0.317`). Generated 4 visually inspected SVG + 3× PNG figures (`report/figures/paper/`), completed the pre-paper novelty refresh (`notes/2026-12-12_novelty-refresh.md`), and drafted `report/main.tex` + `report/references.bib` (`816d146`).
+
+## 2026-12-14 — Final Settled RunPod Spend Reconciled Under Budget
+
+- **Settled cloud compute totals (13 RunPod pods across Oct–Dec 2026, all deleted):**
+  - **October 2026 feasibility pilots & cost screens (9 pods — RTX 5090, A40, RTX PRO 4500 SE, RTX 3090):** `$8.44` (`$8.4371` raw sum).
+  - **November 2026 Stage 1 exploration (2 RTX 4090 pods — `vjepa-training-01` `$0.2409`, `vjepa-training-02` `$20.0062`):** `$20.25` (`$20.2471` raw sum).
+  - **December 2026 Stage 2 confirmation + Stage 3 held-out test (2 RTX 4090 pods — `vjepa_evaluation_01` `$36.3674`, `vjepa_evaluation_01-migration` `$90.2789`):** `$126.65` (`$126.6463` raw sum).
+  - **Grand total settled compute:** **`$155.34`** (sum of monthly RunPod debits; `$155.3305` raw sum) — **`$4.66` under the `$160.00` compute cap** (`97.1%`) and **`$44.66` under the `$200.00` total budget** (`$0.00` non-compute reserve spent; local Apple M4 Max MPS used at `$0` cloud cost for clean-probe backfill and analysis).
+- **Next:** Compile `report/main.tex` to PDF (e.g., Overleaf / `pdflatex` + `bibtex`) for final layout proofread and optionally publish Stage 2 weights to Hugging Face via `scripts/publish_hf.py`.
 
 ## Progress entry template
 

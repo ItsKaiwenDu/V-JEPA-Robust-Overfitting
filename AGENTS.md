@@ -35,9 +35,9 @@
 
 ## Current status
 
-- **Updated:** 2026-12-12
-- **All 3 experimental stages complete & backed up locally** (`seeds 0, 11, 22, 33`; cloud pods terminated, exact final RunPod invoice pending):
+- **Updated:** 2026-12-14
+- **Research study complete & reconciled under budget** (`seeds 0, 11, 22, 33`; all 13 RunPod pods deleted; **total settled cloud compute: `$155.34`** [`$8.44` Oct pilots + `$20.25` Nov Stage 1 + `$126.65` Dec Stage 2 & 3], `$4.66` under the `$160` compute cap / `$44.66` under the `$200` total budget):
   - **Stage 2 Confirmation (`seeds 11, 22, 33`, `confirmation_validation` 20 clips):** Baseline `1e-5`/30ep replicates zero robust overfitting (`val_p20`: `0.5933 ± 0.0002 -> 0.5937 ± 0.0001`, gap `+0.0004 ± 0.0002`); Stress `5e-5`/50ep replicates post-peak `val_p20` deterioration (`0.5895 ± 0.0012 -> 0.5998 ± 0.0007`, gap `+0.0103 ± 0.0016`) driven by clean drift (`+0.0164 ± 0.0004`) while perturbation gap `val_adv - val_clean` stays flat (`+0.0111 -> +0.0106`).
   - **Stage 3 Held-Out `test` (`25/25` checkpoints, 60 clips) + MPS Clean Probe + Paired Stats:** Replicates the exact two-regime mechanism (`adv 1e-5` final-best: `Δ_adv = -0.0000 ± 0.0001`, `p = 0.61`; `adv 5e-5` final-best: `Δ_adv = +0.0096` [95% CI `+0.0081, +0.0112`, `p < 0.0001`], `Δ_clean = +0.0105` [`60/60` clips, `p < 0.0001`], `Δ_gap = -0.0009` [`p = 0.14`], direct probe `46.7% -> 54.4%`, clean probe `87.2% -> 88.3%`, embed L2 `0.408 -> 0.317`).
-  - **Publication artifacts ready:** [paper_summary.md](report/tables/test_eval/paper_summary.md), [paired_stats.md](report/tables/test_eval/paired_stats.md), and 4 SVG figures in `report/figures/paper/`.
-- **Immediate next step:** Refresh literature/novelty notes under `notes/`, draft the complete academic paper in `report/main.tex` + `report/references.bib`, and verify build/checks.
+  - **Publication artifacts complete:** [main.tex](report/main.tex), [references.bib](report/references.bib), [2026-12-12_novelty-refresh.md](notes/2026-12-12_novelty-refresh.md), [paper_summary.md](report/tables/test_eval/paper_summary.md), [paired_stats.md](report/tables/test_eval/paired_stats.md), and 4 SVG + 3× PNG figures in `report/figures/paper/`.
+- **Immediate next step:** Compile `report/main.tex` to PDF (Overleaf / TeX Live) for layout proofread and optionally release Stage 2 weights via `scripts/publish_hf.py`.
