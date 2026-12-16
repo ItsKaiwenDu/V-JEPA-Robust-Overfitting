@@ -145,7 +145,7 @@ def _render_fig1_trajectories(curves: dict, out_path: Path) -> None:
         w,
         h,
         "Stage 2 Confirmation: Two-Regime Training & Validation Trajectories (3 Seeds, Mean +/- SD)",
-        "UCF-101 Confirmation Split (20 clips, seeds 11/22/33) — Validation PGD-20 & Clean Losses vs. Adversarial Training Loss",
+        "UCF-101 Confirmation Split (20 clips, seeds 11/22/33): Validation PGD-20 & Clean Losses vs. Adversarial Training Loss",
     )
 
     panels = [
@@ -256,7 +256,7 @@ def _render_fig2_decomposition(per_ckpt_dir: Path, paired_stats: dict, out_path:
         w,
         h,
         "Held-Out Test Decomposition: Clean Drift vs. Adversarial Perturbation Gap",
-        "60 Unseen Test Clips (3 Seeds) — Left: Total PGD-20 Loss = Clean + Gap | Right: Paired Final - Best Deltas (95% Bootstrap CI)",
+        "60 Unseen Test Clips (3 Seeds): Left = Total PGD-20 Loss (Clean + Gap) | Right = Paired Final - Best Deltas (95% Bootstrap CI)",
     )
 
     # Left panel: Stacked bars

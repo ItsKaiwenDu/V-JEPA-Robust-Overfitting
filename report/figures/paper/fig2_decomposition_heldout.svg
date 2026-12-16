@@ -12,7 +12,7 @@
 </style>
 <rect width="980" height="425" fill="#ffffff"/>
 <text x="490.0" y="26" text-anchor="middle" class="title">Held-Out Test Decomposition: Clean Drift vs. Adversarial Perturbation Gap</text>
-<text x="490.0" y="44" text-anchor="middle" class="subtitle">60 Unseen Test Clips (3 Seeds) — Left: Total PGD-20 Loss = Clean + Gap | Right: Paired Final - Best Deltas (95% Bootstrap CI)</text>
+<text x="490.0" y="44" text-anchor="middle" class="subtitle">60 Unseen Test Clips (3 Seeds): Left = Total PGD-20 Loss (Clean + Gap) | Right = Paired Final - Best Deltas (95% Bootstrap CI)</text>
 <text x="294.0" y="70" text-anchor="middle" class="panel-title">Held-Out Loss Decomposition</text>
 <line x1="68" y1="336.0" x2="520" y2="336.0" stroke="#e5e7eb" stroke-width="1"/>
 <text x="60" y="339.5" text-anchor="end" class="tick">0.50</text>
