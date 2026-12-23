@@ -205,6 +205,9 @@ class _StubHfApi:
         self.calls.append(("upload_folder", kwargs))
         return SimpleNamespace(commit_url=f"https://huggingface.co/{kwargs['repo_id']}/commit/abc")
 
+    def update_repo_settings(self, **kwargs):
+        self.calls.append(("update_repo_settings", kwargs))
+
 
 def test_publish_to_hub_dry_run_and_mocked_upload(tmp_path: Path, tiny_model):
     repo = tmp_path / "repo"
@@ -216,27 +219,106 @@ def test_publish_to_hub_dry_run_and_mocked_upload(tmp_path: Path, tiny_model):
     assert dry["repo_id"] == "local-preview/vjepa2-ucf101-robust-overfitting"
     assert stub.calls == []
 
-    live = publish_to_hub(repo, private=True, api=stub)
+    live = publish_to_hub(repo, private=False, api=stub)
     assert live["dry_run"] is False
     assert live["repo_id"] == "kaiwendu/vjepa2-ucf101-robust-overfitting"
-    assert live["private"] is True
+    assert live["private"] is False
     assert live["repo_url"] == "https://huggingface.co/kaiwendu/vjepa2-ucf101-robust-overfitting"
 
     call_names = [name for name, _ in stub.calls]
-    assert call_names == ["whoami", "create_repo", "upload_folder", "upload_folder"]
+    assert call_names == ["whoami", "create_repo", "upload_folder", "upload_folder", "update_repo_settings"]
 
     create_kwargs = stub.calls[1][1]
-    assert create_kwargs["private"] is True
+    assert create_kwargs["private"] is False
     assert create_kwargs["exist_ok"] is True
 
-    root_upload = stub.calls[2][1]
+    run_upload = stub.calls[2][1]
+    assert run_upload["path_in_repo"] == "runs/adversarial-finetune/seed-0"
+    assert run_upload["commit_message"].startswith("Commit: Upload ")
+    assert len(run_upload["commit_message"]) < 70
+    assert "1. " in run_upload["commit_description"]
+
+    root_upload = stub.calls[3][1]
     assert root_upload["ignore_patterns"] == ["runs/**"]
     assert root_upload["commit_message"].startswith("Commit: ")
     assert len(root_upload["commit_message"]) < 70
     assert "1. " in root_upload["commit_description"]
 
-    run_upload = stub.calls[3][1]
-    assert run_upload["path_in_repo"] == "runs/adversarial-finetune/seed-0"
-    assert run_upload["commit_message"].startswith("Commit: Upload ")
-    assert len(run_upload["commit_message"]) < 70
-    assert "1. " in run_upload["commit_description"]
+    vis_kwargs = stub.calls[4][1]
+    assert vis_kwargs["private"] is False
+
+
+def test_stage_bundle_exports_final_checkpoint_and_dedup_note(tmp_path: Path, tiny_model):
+    repo = tmp_path / "repo"
+    stage = tmp_path / "stage"
+    _create_synthetic_repo(repo, tiny_model)
+
+    # Create a Stage 2 run with identical best and final weights (e.g. clean/seed-33)
+    ckpt_dir = repo / "checkpoints" / "clean-finetune" / "seed-33"
+    run_dir = repo / "runs" / "clean-finetune" / "seed-33"
+    ckpt_dir.mkdir(parents=True)
+    run_dir.mkdir(parents=True)
+
+    payload = {
+        "epoch": 30,
+        "step": 390,
+        "condition": "clean-finetune",
+        "seed": 33,
+        "target_sha256": "abc123",
+        "best_epoch": 30,
+        "best_val_adv_loss": 0.6530,
+        "encoder": {k: v.clone() for k, v in tiny_model.encoder.state_dict().items()},
+        "predictor": {k: v.clone() for k, v in tiny_model.predictor.state_dict().items()},
+    }
+    torch.save(payload, ckpt_dir / "best.pt")
+    torch.save(payload, ckpt_dir / "final.pt")
+    (run_dir / "config_resolved.json").write_text(
+        json.dumps({"condition": "clean-finetune", "seed": 33, "settings": {"encoder_lr": 1e-5}, "target_sha256": "abc123"}),
+        encoding="utf-8",
+    )
+    (run_dir / "metrics.jsonl").write_text(
+        json.dumps({"epoch": 0, "val_primary": {"adversarial_loss": 0.6798}}) + "\n",
+        encoding="utf-8",
+    )
+    (run_dir / "summary.json").write_text(
+        json.dumps(
+            {
+                "condition": "clean-finetune",
+                "seed": 33,
+                "epochs_target": 30,
+                "best_epoch": 30,
+                "best_val_adv_loss": 0.6530,
+                "final_val_adv_loss": 0.6530,
+                "best_vs_final_gap": 0.0,
+                "complete": True,
+                "target_sha256": "abc123",
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    manifest = stage_hub_bundle(
+        repo,
+        stage,
+        repo_id="alice/vjepa2-ucf101-robust-overfitting",
+    )
+    rel_paths = {item["path"] for item in manifest["files"]}
+    assert "runs/clean-finetune/seed-33/best.pt" in rel_paths
+    assert "runs/clean-finetune/seed-33/final.pt" in rel_paths
+    assert "runs/clean-finetune/seed-33/encoder.safetensors" in rel_paths
+    assert "runs/clean-finetune/seed-33/final/encoder.safetensors" in rel_paths
+    assert "runs/clean-finetune/seed-33/final/predictor.safetensors" in rel_paths
+
+    card = (stage / "README.md").read_text(encoding="utf-8")
+    assert "Stage 2 Confirmation Results" in card
+    assert "Deduplication note:" in card
+    assert "`clean-finetune/seed-33` (epoch 30)" in card
+
+    # Verify loading directly from final/ subdirectory works
+    m_final = copy.deepcopy(tiny_model)
+    info = load_finetuned_weights(
+        m_final,
+        stage / "runs" / "clean-finetune" / "seed-33" / "final",
+        expected_target_sha256="abc123",
+    )
+    assert info["format"] == "safetensors"

@@ -6,9 +6,16 @@ This project extends our [previous robust-overfitting study](https://github.com/
 
 ## Current Status
 
-- **Code & data ready:** Official V-JEPA 2 ViT-L/16 weights, pinned upstream source, 100 training clips + 20 exploration validation clips (UCF-101, 20 classes, source-group-disjoint), `bfloat16`/FP32 training & evaluation runner, and plotting tools are implemented and verified by CPU tests.
-- **Completed diagnostics:** Pretrained smoke/attack sanity checks (CPU, Apple MPS, RTX 3070, RTX 5090), Mac/RunPod throughput pilots, and a 20-case university GPU attack-sensitivity panel ([panel analysis](report/checks/2026-10-28-complete-panel-analysis.md)) showing EOT-8 increases independent-scoring L1 loss by +3.54–4.15% over EOT-4.
-- **Training trajectories:** Not yet started on CUDA (`runs/clean-finetune/` and `runs/adversarial-finetune/` pending GPU launch). See [progress.md](progress.md) for chronological history (and git tag `archive/nov28-pre-reset` for archived Oct 29–Nov 28 diagnostic logs).
+- **Study complete & reconciled under budget (2026-12-14):** All three experimental stages (`seeds 0, 11, 22, 33`) are finished, all 13 RunPod instances are deleted, and total settled cloud compute spend is **`$155.34`** (`$4.66` under the `$160` compute cap / `$44.66` under the `$200` total budget; no post-Dec 14 charges).
+- **Key finding (held-out `test`, 60 clips, 3 seeds):**
+  - Under standard fine-tuning (`lr=1e-5`, 30 epochs), **no robust overfitting occurs** (`Δ_adv = -0.0000`, 95% CI `[-0.0002, +0.0001]`, `p = 0.6119`), cutting PGD-20 loss from `0.6774` to `0.5980` and lifting clean ridge-probe accuracy from `86.7%` to `91.7%` (transfer `61.7% → 86.7%`).
+  - Under aggressive stress optimization (`lr=5e-5`, 50 epochs), post-peak adversarial loss increases (`Δ_adv = +0.0096`, `p < 0.0001`), **driven entirely by clean target-alignment drift** (`Δ_clean = +0.0105`, `60/60` clips, `p < 0.0001`), while the perturbation gap `val_adv - val_clean` stays flat/slightly contracting (`Δ_gap = -0.0009`, `p = 0.1373`), direct PGD-20 linear-probe accuracy improves (`46.7% → 54.4%`), and embedding L2 drift tightens (`0.408 → 0.317`).
+- **Artifacts & weights:**
+  - **Paper source:** [`report/main.tex`](report/main.tex) + [`report/references.bib`](report/references.bib)
+  - **Tables & stats:** [`paper_summary.md`](report/tables/test_eval/paper_summary.md), [`paired_stats.md`](report/tables/test_eval/paired_stats.md)
+  - **Figures:** [`report/figures/paper/`](report/figures/paper/), [`report/figures/confirmation/`](report/figures/confirmation/), [`report/figures/exploration/`](report/figures/exploration/)
+  - **Checkpoints (`.pt` + `.safetensors`, public):** [`KaiwenDu/vjepa2-ucf101-robust-overfitting`](https://huggingface.co/KaiwenDu/vjepa2-ucf101-robust-overfitting) (all Stage 1 `seed-0` `best` and Stage 2 `seed-{11,22,33}` `best` + `final` weights, with `SHA256SUMS.txt`).
+  - See [progress.md](progress.md) for the full chronological log.
 
 ## Project Overview
 
@@ -100,6 +107,11 @@ python scripts/plot_results.py \
 | [`scripts/verify_setup.py`](scripts/verify_setup.py) | Verify repository scaffold, YAML syntax, and optional PyTorch device |
 | [`scripts/run_experiment.py`](scripts/run_experiment.py) | Production training, periodic PGD evaluation, checkpointing, final diagnostics, and GPU cost benchmark |
 | [`scripts/launch_training.sh`](scripts/launch_training.sh) | Turnkey CUDA benchmark and exploration launch helper |
+| [`scripts/launch_confirmation.sh`](scripts/launch_confirmation.sh) | Run Stage 2 confirmation across `seeds 11, 22, 33` (`1e-5`/30ep & `5e-5`/50ep) |
+| [`scripts/evaluate_test.py`](scripts/evaluate_test.py) | Stage 3 locked held-out `test` evaluation with deduplication & convergence audits |
+| [`scripts/score_clean_probe.py`](scripts/score_clean_probe.py) | Local Apple MPS clean ridge-probe backfill across unique checkpoints |
+| [`scripts/analyze_paper_results.py`](scripts/analyze_paper_results.py) | Bootstrap CIs, sign-flip permutation tests, summary tables, and paper figures |
+| [`scripts/publish_hf.py`](scripts/publish_hf.py) | Stage, verify, checksum, and publish `.pt` + `.safetensors` weights to Hugging Face Hub |
 | [`scripts/plot_results.py`](scripts/plot_results.py) | Generate Markdown/CSV summary tables and SVG loss/gap curves |
 | [`scripts/prepare_staged_clips.py`](scripts/prepare_staged_clips.py) | Deterministic two-decode clip preparation (`exploration`, `confirmation`, `test`) |
 | [`scripts/smoke_test.py`](scripts/smoke_test.py) | Pretrained checkpoint loading and native-loss parity check |
@@ -140,12 +152,13 @@ V-JEPA-Robust-Overfitting/
 └── setup_lambda_labs.md     # Cloud GPU rental and execution guide
 ```
 
-## Diagnostic Results So Far
+## Results & Diagnostics Summary
 
 - **Correctness & parity:** Pretrained checkpoint loading, native masked L1 parity, target freezing, and FGSM/PGD sanity checks pass on CPU, MPS, and CUDA ([smoke check](report/checks/2026-10-17-pretrained-smoke.json), [attack check](report/checks/2026-10-17-real-clip-attacks.json)).
 - **Hardware feasibility:** Batch-8 FP32 pilots ran on M4 Max MPS ([Mac report](report/checks/2026-10-19-mac-feasibility.md)) and RunPod RTX 5090 ([5090 report](report/checks/2026-10-19-runpod-5090-feasibility.md)); university RTX 3070 (8 GB) OOM'd on full-model AdamW at 7.30 GiB, confirming 24–48 GB GPUs are needed for full fine-tuning.
 - **Attack sensitivity:** On the pretrained 10-clip/2-bank university diagnostic panel ([panel analysis](report/checks/2026-10-28-complete-panel-analysis.md)), increasing EOT draws from 4 to 8 raised independent-scoring L1 loss by +3.54–4.15%, and increasing steps from 20 to 50 raised loss by +1.53–2.49%.
-- **Main training results:** Pending GPU launch of `configs/experiment_v1.yaml`.
+- **Completed study results:** Strict monotonic attack-strength ordering held on `25/25` held-out test checkpoints. See [`report/tables/test_eval/paper_summary.md`](report/tables/test_eval/paper_summary.md), [`report/tables/test_eval/paired_stats.md`](report/tables/test_eval/paired_stats.md), and [`report/main.tex`](report/main.tex) for complete numbers, confidence intervals, and compute accounting (`$155.34` settled RunPod spend).
+- **Pretrained & fine-tuned weights:** Publicly available on Hugging Face at [`KaiwenDu/vjepa2-ucf101-robust-overfitting`](https://huggingface.co/KaiwenDu/vjepa2-ucf101-robust-overfitting) (Stage 1 & Stage 2 `best` and `final` checkpoints in both `.pt` and `.safetensors` formats).
 
 ## Documentation & Tracking
 

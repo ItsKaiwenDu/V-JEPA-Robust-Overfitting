@@ -29,7 +29,9 @@ def main() -> int:
         default=None,
         help="Optional list of <condition>/<run_name> pairs (default: all completed runs in checkpoints/).",
     )
-    parser.add_argument("--skip-safetensors", action="store_true", help="Upload best.pt without .safetensors export.")
+    parser.add_argument("--skip-safetensors", action="store_true", help="Upload .pt checkpoints without .safetensors export.")
+    parser.add_argument("--skip-final", action="store_true", help="Upload only best.pt (omit final.pt).")
+    parser.add_argument("--skip-existing-runs", action="store_true", help="Skip runs already completely uploaded and checksummed on Hub.")
     parser.add_argument("--staging-dir", type=Path, default=None, help="Optional directory to keep staged files.")
     parser.add_argument("--dry-run", action="store_true", help="Stage files and print manifest without uploading.")
     args = parser.parse_args()
@@ -43,6 +45,8 @@ def main() -> int:
         private=private,
         run_specs=args.runs,
         export_safetensors=not args.skip_safetensors,
+        include_final=not args.skip_final,
+        skip_existing_runs=args.skip_existing_runs,
         staging_dir=args.staging_dir,
         dry_run=args.dry_run,
     )
