@@ -4,7 +4,7 @@ set -euo pipefail
 phase=${1:-}
 case "$phase" in setup|smoke) ;; *) echo 'Usage: bash university_check.sh setup|smoke' >&2; exit 2 ;; esac
 base=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-repo="$base/V-JEPA-Robust-Overfitting"
+repo="$base/vjepa2-robust-overfitting"
 py="$HOME/.venvs/vjepa/bin/python"
 uv="$HOME/.local/bin/uv"
 pin=204698b45b3712590f06245fbfba32d3be539812

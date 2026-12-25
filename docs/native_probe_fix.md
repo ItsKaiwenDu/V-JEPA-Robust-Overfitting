@@ -58,11 +58,11 @@ full-model optimizer steps or paid cloud provisioning.
 First, on the Mac, preserve the failed export and copy the new source archive:
 
 ```bash
-cd /Users/kaiwendu/Documents/GitHub/V-JEPA-Robust-Overfitting
-scp -r kdu@linux10609.dc.engr.scu.edu:Desktop/VJEPA-Robust-Overfitting/cuda-native-model-20261021/runs/native.kq8WhI \
+cd /Users/kaiwendu/Documents/GitHub/vjepa2-robust-overfitting
+scp -r kdu@linux10609.dc.engr.scu.edu:Desktop/vjepa2-robust-overfitting/cuda-native-model-20261021/runs/native.kq8WhI \
   runs/pretrained/diagnostic/native-model-failure-20261021/
 scp runs/pretrained/diagnostic/cuda-native-model-fix-handoff-20261021/vjepa-native-model-fix.tar.gz \
-  kdu@linux10609.dc.engr.scu.edu:Desktop/VJEPA-Robust-Overfitting/
+  kdu@linux10609.dc.engr.scu.edu:Desktop/vjepa2-robust-overfitting/
 ```
 
 The local receiving directory is prepared. Then, inside university SSH:
@@ -70,7 +70,7 @@ The local receiving directory is prepared. Then, inside university SSH:
 ```bash
 (
   set -e
-  cd "$HOME/Desktop/VJEPA-Robust-Overfitting"
+  cd "$HOME/Desktop/vjepa2-robust-overfitting"
   test ! -e cuda-native-model-fix-20261021
   tar -xzf vjepa-native-model-fix.tar.gz
   bash cuda-native-model-fix-20261021/scripts/university_native.sh

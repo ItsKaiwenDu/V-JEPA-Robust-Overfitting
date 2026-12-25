@@ -19,7 +19,7 @@ if [[ ${1:-} == --worker ]]; then
 fi
 [[ $# -le 1 ]] || { echo 'Usage: bash scripts/university_native.sh [existing-university-repository]' >&2; exit 2; }
 [[ -x "$py" ]] || { echo "Missing existing environment: $py" >&2; exit 1; }
-existing=${1:-"$(dirname "$base")/V-JEPA-Robust-Overfitting"}
+existing=${1:-"$(dirname "$base")/vjepa2-robust-overfitting"}
 for path in external/vjepa2/.git checkpoints/vitl.pt data/processed/pilot-train-v1/index.json; do
   [[ -e "$existing/$path" ]] || { echo "Missing existing input: $existing/$path" >&2; exit 1; }
 done

@@ -7,6 +7,7 @@ import argparse
 import csv
 import html
 import json
+import math
 from pathlib import Path
 
 
@@ -53,9 +54,21 @@ def _render_svg_chart(
     width: int = 760,
     height: int = 420,
 ) -> str:
-    pad_l, pad_r, pad_t, pad_b = 70, 220, 48, 56
-    plot_w = width - pad_l - pad_r
-    plot_h = height - pad_t - pad_b
+    pad_l, base_pad_r, pad_t, pad_b = 70, 220, 48, 56
+    legend_gap = 16
+    swatch_w = 24
+    legend_font_size = 11
+    legend_row_h = 22 if len(series) <= 16 else 18
+    legend_y = pad_t + 10
+    max_label_len = max((len(label) for label, _, pts in series if pts), default=0)
+    # Use a conservative per-character width (6.2 px at 11px sans-serif) so wide fallback fonts never clip.
+    est_label_w = math.ceil(max_label_len * 6.2)
+    pad_r = max(base_pad_r, legend_gap + swatch_w + est_label_w + 16)
+    plot_w = width - pad_l - base_pad_r
+    svg_width = pad_l + plot_w + pad_r
+    needed_height = legend_y + max(0, len(series) - 1) * legend_row_h + 24
+    svg_height = max(height, needed_height)
+    plot_h = svg_height - pad_t - pad_b
     all_pts = [pt for _, _, pts in series for pt in pts]
     if not all_pts:
         return f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"><text x="20" y="40">No data</text></svg>'
@@ -79,7 +92,7 @@ def _render_svg_chart(
         return pad_t + (1.0 - (y - min_y) / (max_y - min_y)) * plot_h
 
     lines = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{svg_width}" height="{svg_height}" viewBox="0 0 {svg_width} {svg_height}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         f'<text x="{pad_l}" y="28" font-family="sans-serif" font-size="16" font-weight="bold" fill="#111827">{html.escape(title)}</text>',
         f'<line x1="{pad_l}" y1="{pad_t}" x2="{pad_l}" y2="{pad_t + plot_h}" stroke="#374151" stroke-width="1.5"/>',
@@ -97,11 +110,10 @@ def _render_svg_chart(
         xp = sx(tick_x)
         lines.append(f'<text x="{xp:.1f}" y="{pad_t + plot_h + 20}" text-anchor="middle" font-family="monospace" font-size="11" fill="#4b5563">{tick_x}</text>')
 
-    lines.append(f'<text x="{pad_l + plot_w / 2:.1f}" y="{height - 12}" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#374151">Epoch</text>')
+    lines.append(f'<text x="{pad_l + plot_w / 2:.1f}" y="{svg_height - 12}" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#374151">Epoch</text>')
     lines.append(f'<text x="18" y="{pad_t + plot_h / 2:.1f}" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#374151" transform="rotate(-90 18 {pad_t + plot_h / 2:.1f})">{html.escape(y_label)}</text>')
 
-    legend_x = pad_l + plot_w + 16
-    legend_y = pad_t + 10
+    legend_x = pad_l + plot_w + legend_gap
     for idx, (label, color, pts) in enumerate(series):
         if not pts:
             continue
@@ -109,9 +121,9 @@ def _render_svg_chart(
         lines.append(f'<polyline fill="none" stroke="{color}" stroke-width="2.2" points="{coords}"/>')
         for x, y in pts:
             lines.append(f'<circle cx="{sx(x):.1f}" cy="{sy(y):.1f}" r="3" fill="{color}"/>')
-        ly = legend_y + idx * 22
+        ly = legend_y + idx * legend_row_h
         lines.append(f'<line x1="{legend_x}" y1="{ly}" x2="{legend_x + 18}" y2="{ly}" stroke="{color}" stroke-width="2.5"/>')
-        lines.append(f'<text x="{legend_x + 24}" y="{ly + 4}" font-family="sans-serif" font-size="11" fill="#1f2937">{html.escape(label)}</text>')
+        lines.append(f'<text x="{legend_x + swatch_w}" y="{ly + 4}" font-family="sans-serif" font-size="{legend_font_size}" fill="#1f2937">{html.escape(label)}</text>')
 
     lines.append("</svg>")
     return "\n".join(lines) + "\n"

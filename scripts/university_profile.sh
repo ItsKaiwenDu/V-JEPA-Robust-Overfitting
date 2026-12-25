@@ -20,7 +20,7 @@ if [[ ${1:-} == --worker ]]; then
 fi
 [[ $# -le 1 ]] || { echo 'Usage: bash scripts/university_profile.sh [existing-upstream-path]' >&2; exit 2; }
 [[ -x "$py" ]] || { echo "Missing existing environment: $py" >&2; exit 1; }
-upstream=${1:-"$(dirname "$base")/V-JEPA-Robust-Overfitting/external/vjepa2"}
+upstream=${1:-"$(dirname "$base")/vjepa2-robust-overfitting/external/vjepa2"}
 [[ -d "$upstream/.git" ]] || { echo "Cannot find existing upstream: $upstream" >&2; exit 1; }
 for tool in timeout nohup; do command -v "$tool" >/dev/null; done
 "$py" - "$base" <<'PY'

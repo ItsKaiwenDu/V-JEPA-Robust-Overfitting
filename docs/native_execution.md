@@ -115,9 +115,9 @@ steady-state throughput or a study cost estimate.
 On the Mac, copy the archive:
 
 ```bash
-cd /Users/kaiwendu/Documents/GitHub/V-JEPA-Robust-Overfitting
+cd /Users/kaiwendu/Documents/GitHub/vjepa2-robust-overfitting
 scp runs/pretrained/diagnostic/cuda-native-model-handoff-20261021/vjepa-native-model.tar.gz \
-  kdu@linux10609.dc.engr.scu.edu:Desktop/VJEPA-Robust-Overfitting/
+  kdu@linux10609.dc.engr.scu.edu:Desktop/vjepa2-robust-overfitting/
 ```
 
 On the university SSH connection:
@@ -125,7 +125,7 @@ On the university SSH connection:
 ```bash
 (
   set -e
-  cd "$HOME/Desktop/VJEPA-Robust-Overfitting"
+  cd "$HOME/Desktop/vjepa2-robust-overfitting"
   test ! -e cuda-native-model-20261021
   tar -xzf vjepa-native-model.tar.gz
   bash cuda-native-model-20261021/scripts/university_native.sh

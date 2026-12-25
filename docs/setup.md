@@ -80,7 +80,7 @@ not copy the old CIFAR-10 automatic-download behavior into the UCF101 setup.
 ## Git and GitHub
 
 The local repository uses branch `main` and is connected to
-`https://github.com/ItsKaiwenDu/V-JEPA-Robust-Overfitting.git`. Before committing, inspect:
+`https://github.com/ItsKaiwenDu/vjepa2-robust-overfitting.git`. Before committing, inspect:
 
 ```bash
 git status --short

@@ -1,4 +1,4 @@
-# V-JEPA Robust Overfitting
+# V-JEPA 2 Robust Overfitting
 
 **Research question:** During adversarial fine-tuning of V-JEPA 2's native masked prediction loss, does performance on unseen videos deteriorate after initially improving, even while adversarial training loss continues to decrease?
 
@@ -121,7 +121,7 @@ python scripts/plot_results.py \
 ## Project Directory Structure
 
 ```text
-V-JEPA-Robust-Overfitting/
+vjepa2-robust-overfitting/
 ├── .github/                 # CI checks and PR/issue templates
 ├── assets/                  # Documentation visuals
 ├── attacks/                 # PGD/FGSM, sequential EOT, embedding & probe attacks

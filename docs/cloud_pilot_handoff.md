@@ -42,9 +42,9 @@ After transferring the two archives, extract into an empty directory:
 
 ```bash
 tar -xzf /path/to/vjepa-pilot-source.tar.gz
-git clone vjepa-pilot-source/repository.bundle V-JEPA-Robust-Overfitting
-cp -R vjepa-pilot-source/working-tree/. V-JEPA-Robust-Overfitting/
-cd V-JEPA-Robust-Overfitting
+git clone vjepa-pilot-source/repository.bundle vjepa2-robust-overfitting
+cp -R vjepa-pilot-source/working-tree/. vjepa2-robust-overfitting/
+cd vjepa2-robust-overfitting
 tar -xzf /path/to/vjepa-pilot-clips.tar.gz
 git clone https://github.com/facebookresearch/vjepa2.git external/vjepa2
 git -C external/vjepa2 checkout --detach 204698b45b3712590f06245fbfba32d3be539812

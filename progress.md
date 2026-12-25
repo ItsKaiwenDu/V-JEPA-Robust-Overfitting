@@ -5,7 +5,7 @@
 
 ## 2026-10-16 — Repository Initialization & Literature Audit
 
-- Initialized `V-JEPA-Robust-Overfitting` with `main` branch, `models/`, `scripts/`, `attacks/`, `datasets/`, `configs/`, `notes/`, `report/`, and `tests/`.
+- Initialized `vjepa2-robust-overfitting` with `main` branch, `models/`, `scripts/`, `attacks/`, `datasets/`, `configs/`, `notes/`, `report/`, and `tests/`.
 - Recorded initial scope (`docs/decisions.md`): V-JEPA 2 ViT-L/16, fixed clean target encoder, native masked latent L1 loss, UCF-101 split 1, 3 seeds, and $200 total budget ($160 compute / $40 reserve).
 - Completed initial literature and novelty audit (`notes/2026-10-16_novelty-audit.md`): no exact prior study of robust overfitting under native V-JEPA masked prediction fine-tuning.
 

@@ -11,8 +11,8 @@ Use this guide when running V-JEPA 2 fine-tuning on a rented 24–48 GB CUDA GPU
 ## 2. Environment Setup on the Pod
 
 ```bash
-git clone https://github.com/ItsKaiwenDu/V-JEPA-Robust-Overfitting.git
-cd V-JEPA-Robust-Overfitting
+git clone https://github.com/ItsKaiwenDu/vjepa2-robust-overfitting.git
+cd vjepa2-robust-overfitting
 git clone https://github.com/facebookresearch/vjepa2.git external/vjepa2
 git -C external/vjepa2 checkout 204698b45b3712590f06245fbfba32d3be539812
 

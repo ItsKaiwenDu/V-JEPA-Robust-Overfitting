@@ -120,9 +120,9 @@ Fresh extracted folder: `cuda-shared-forward-20261021`.
 On the **Mac**:
 
 ```bash
-cd /Users/kaiwendu/Documents/GitHub/V-JEPA-Robust-Overfitting
+cd /Users/kaiwendu/Documents/GitHub/vjepa2-robust-overfitting
 scp runs/pretrained/diagnostic/cuda-shared-forward-handoff-20261021/vjepa-shared-forward.tar.gz \
-  kdu@linux10609.dc.engr.scu.edu:Desktop/VJEPA-Robust-Overfitting/
+  kdu@linux10609.dc.engr.scu.edu:Desktop/vjepa2-robust-overfitting/
 ```
 
 Inside **university SSH on linux10609**:
@@ -130,7 +130,7 @@ Inside **university SSH on linux10609**:
 ```bash
 (
   set -e
-  cd "$HOME/Desktop/VJEPA-Robust-Overfitting"
+  cd "$HOME/Desktop/vjepa2-robust-overfitting"
   test ! -e cuda-shared-forward-20261021
   tar -xzf vjepa-shared-forward.tar.gz
   bash cuda-shared-forward-20261021/scripts/university_precision.sh

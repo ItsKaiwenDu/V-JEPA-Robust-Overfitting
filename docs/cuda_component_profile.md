@@ -95,13 +95,13 @@ From the Mac repository directory:
 
 ```bash
 scp runs/pretrained/diagnostic/cuda-profiler-handoff-20261021/vjepa-cuda-profiler.tar.gz \
-  kdu@linux10609.dc.engr.scu.edu:Desktop/VJEPA-Robust-Overfitting/
+  kdu@linux10609.dc.engr.scu.edu:Desktop/vjepa2-robust-overfitting/
 ```
 
 Then in university SSH, on the host with the working RTX 3070:
 
 ```bash
-cd "$HOME/Desktop/VJEPA-Robust-Overfitting"
+cd "$HOME/Desktop/vjepa2-robust-overfitting"
 test ! -e cuda-profiler-20261021
 tar -xzf vjepa-cuda-profiler.tar.gz
 bash cuda-profiler-20261021/scripts/university_profile.sh
@@ -109,7 +109,7 @@ bash cuda-profiler-20261021/scripts/university_profile.sh
 
 The launcher verifies every packaged source against `MANIFEST.json`. Its default
 upstream path is the existing neighboring
-`V-JEPA-Robust-Overfitting/external/vjepa2` checkout. If it is elsewhere, pass that
+`vjepa2-robust-overfitting/external/vjepa2` checkout. If it is elsewhere, pass that
 actual path as the launcher's one argument. Preserve existing folders; a rerun
 uses a new run directory, not overwritten results.
 

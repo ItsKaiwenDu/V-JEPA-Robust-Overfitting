@@ -19,7 +19,7 @@ The new launcher is transferred separately; it does not modify that snapshot.
 Run in a **Mac terminal**, with university network/VPN access:
 
 ```bash
-cd /Users/kaiwendu/Documents/GitHub/V-JEPA-Robust-Overfitting
+cd /Users/kaiwendu/Documents/GitHub/vjepa2-robust-overfitting
 ssh kdu@linux10609.dc.engr.scu.edu 'mkdir -p "$HOME/Desktop/vjepa-university-20261019"'
 scp scripts/university_check.sh \
   runs/pretrained/diagnostic/cloud-pilot-handoff-20261019/vjepa-pilot-source.tar.gz \

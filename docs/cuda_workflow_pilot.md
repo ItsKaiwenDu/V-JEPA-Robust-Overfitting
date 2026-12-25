@@ -147,8 +147,8 @@ Pod's current connection details; old terminated-Pod addresses are obsolete.
 ```bash
 cd /workspace/workflow-handoff-20261021
 sha256sum manifest.json
-python3 restore.py --package . --destination /workspace/V-JEPA-Robust-Overfitting
-cd /workspace/V-JEPA-Robust-Overfitting
+python3 restore.py --package . --destination /workspace/vjepa2-robust-overfitting
+cd /workspace/vjepa2-robust-overfitting
 bash scripts/setup_workflow_pilot.sh
 ```
 

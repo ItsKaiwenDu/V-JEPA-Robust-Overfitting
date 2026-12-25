@@ -96,8 +96,8 @@ Check the local manifest SHA-256 against the remote copy before restoration:
 ```bash
 cd /workspace/shared-workflow-handoff-20261022
 sha256sum manifest.json
-python3 restore.py --package . --destination /workspace/V-JEPA-Robust-Overfitting
-cd /workspace/V-JEPA-Robust-Overfitting
+python3 restore.py --package . --destination /workspace/vjepa2-robust-overfitting
+cd /workspace/vjepa2-robust-overfitting
 ```
 
 Run `scripts/start_shared_workflow.sh` with an absolute UTC epoch deadline

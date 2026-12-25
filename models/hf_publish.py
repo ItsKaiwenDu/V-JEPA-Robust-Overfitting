@@ -450,7 +450,7 @@ tags:
 # V-JEPA 2 Robust Overfitting Checkpoints (`{repo_id}`)
 
 Fine-tuned **V-JEPA 2 ViT-L/16** context `encoder` and `predictor` checkpoints from the
-[V-JEPA-Robust-Overfitting](https://github.com/ItsKaiwenDu/V-JEPA-Robust-Overfitting) study.
+[vjepa2-robust-overfitting](https://github.com/ItsKaiwenDu/vjepa2-robust-overfitting) study.
 
 ## Research Scope & Fixed-Target Protocol
 

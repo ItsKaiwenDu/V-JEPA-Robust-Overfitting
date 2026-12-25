@@ -134,7 +134,7 @@ In **Mac Terminal**, from the repository root:
 
 ```bash
 scp runs/pretrained/diagnostic/cuda-convolution-precision-handoff-20261021/vjepa-cuda-convolution-precision.tar.gz \
-  kdu@linux10609.dc.engr.scu.edu:Desktop/VJEPA-Robust-Overfitting/
+  kdu@linux10609.dc.engr.scu.edu:Desktop/vjepa2-robust-overfitting/
 ```
 
 Then in **university SSH on linux10609**:
@@ -142,7 +142,7 @@ Then in **university SSH on linux10609**:
 ```bash
 (
   set -e
-  cd "$HOME/Desktop/VJEPA-Robust-Overfitting"
+  cd "$HOME/Desktop/vjepa2-robust-overfitting"
   test ! -e cuda-convolution-precision-20261021
   tar -xzf vjepa-cuda-convolution-precision.tar.gz
   bash cuda-convolution-precision-20261021/scripts/university_convolution.sh --cudnn-tf32 off

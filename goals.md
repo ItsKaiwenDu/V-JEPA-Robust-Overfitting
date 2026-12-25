@@ -10,7 +10,7 @@ After an October 29–November 28 hiatus spent in diagnostic/provenance/document
 
 ## Repository setup
 
-- [x] Initialize the `main` branch, research scaffold, and GitHub remote (`ItsKaiwenDu/V-JEPA-Robust-Overfitting`).
+- [x] Initialize the `main` branch, research scaffold, and GitHub remote (`ItsKaiwenDu/vjepa2-robust-overfitting`).
 - [x] Record the research scope, literature map, novelty audit, and budget limits.
 - [x] Reset repository out of Nov diagnostic/governance bloat while archiving history (`archive/nov28-pre-reset`).
 
