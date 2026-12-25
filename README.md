@@ -3,6 +3,7 @@
 # V-JEPA 2 Robust Overfitting
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](report/paper.pdf)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25620540.svg)](https://doi.org/10.5281/zenodo.25620540)
 [![Hugging Face Checkpoints](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Checkpoints-yellow.svg)](https://huggingface.co/KaiwenDu/vjepa2-ucf101-robust-overfitting)
 [![Repository Checks](https://github.com/ItsKaiwenDu/vjepa2-robust-overfitting/actions/workflows/repository-checks.yml/badge.svg)](https://github.com/ItsKaiwenDu/vjepa2-robust-overfitting/actions/workflows/repository-checks.yml)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab.svg)](https://www.python.org/downloads/)
@@ -154,7 +155,8 @@ If you build on this study, code, or checkpoints, please cite:
   title        = {Robust Overfitting in Adversarial Fine-Tuning of V-JEPA 2},
   author       = {Kaiwen Du},
   year         = {2026},
-  howpublished = {\url{https://github.com/ItsKaiwenDu/vjepa2-robust-overfitting}}
+  doi          = {10.5281/zenodo.25620540},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25620540}}
 }
 ```
 

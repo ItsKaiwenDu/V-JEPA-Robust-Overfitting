@@ -8,6 +8,7 @@ authors:
 repository-code: "https://github.com/ItsKaiwenDu/vjepa2-robust-overfitting"
 url: "https://huggingface.co/KaiwenDu/vjepa2-ucf101-robust-overfitting"
 license: MIT
+doi: "10.5281/zenodo.25620540"
 version: "1.0.0"
 date-released: "2026-12-24"
 keywords:
