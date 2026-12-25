@@ -1,95 +1,67 @@
-# Development and GPU setup
+# Development and GPU Setup
 
-## What works now
+## Python Environment
 
-The repository verifier needs Python 3.11 or newer and PyYAML. The V-JEPA
-adapter, CPU fixture tests, and full-checkpoint smoke-test command are also
-implemented; use the separate [model-check guide](smoke_test.md) for those
-dependencies. Python 3.11 is the initial target for the research environment;
-actual CUDA compatibility must be checked during the pilot.
+Python 3.11 is the target environment for verification, tests, and GPU execution.
 
-Run from the repository root:
+From the repository root:
 
 ```bash
+make setup
+# Or manually:
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-python scripts/verify_setup.py
+python -m pip install -r requirements-smoke.txt
 ```
 
-If `python3.11` is unavailable, use an existing compatible interpreter for
-scaffold work and record its version. Do not assume a newer local Python
-version supports the eventual GPU dependency stack.
+Next, install a PyTorch + torchvision build matching your hardware (CUDA on Linux/cloud GPUs or Apple Silicon MPS on macOS) from the [official PyTorch installation selector](https://pytorch.org/get-started/locally/).
 
-The checker resolves the repository from its own location, so it also works
-when invoked from another working directory. Optional `--check-torch`
-inspects an installed PyTorch runtime; `--require-cuda` or `--require-mps`
-additionally requires the selected backend. These checks do not install
-packages or load weights.
-
-## Local MacBook
-
-The M4 Max with 36 GiB unified memory can run the pretrained model on MPS.
-GPU access works outside the restricted execution environment. Follow the
-[Mac pilot guide](mac_pilot.md) for CPU/MPS correctness comparison and
-device-specific timing; shared memory is not equivalent to dedicated VRAM.
-
-## University RTX 3070
-
-The user's output identifies an RTX 3070 on `linux10604`, with standard 8 GB
-GPU memory. `nvidia-smi` fails with a driver/library mismatch; university IT
-must resolve that before CUDA testing. Python 3.9.25 also needs a separate
-3.11-compatible environment. Use established SSH and scheduling instructions,
-including an allocated GPU node when a scheduler is provided.
-
-On the assigned GPU machine, inspect:
+Verify the repository scaffold, syntax, and PyTorch runtime:
 
 ```bash
-python3 --version
-nvidia-smi
+make verify
+make check-torch
+make test
+make smoke
 ```
 
-Install a PyTorch build compatible with the machine's driver using the
-[official installation selector](https://pytorch.org/get-started/locally/).
-Resolve Meta's dependencies against the pinned upstream revision. Keep that
-environment separate from the small scaffold environment, and record it
-with the pilot results. No CUDA package version has been validated here yet.
-
-Then run:
+For CUDA servers, you can require CUDA explicitly:
 
 ```bash
-python scripts/verify_setup.py --require-cuda
+.venv/bin/python scripts/verify_setup.py --require-cuda
 ```
 
-The full-checkpoint model/loss smoke test and small local CPU checks have
-passed. The [CUDA pilot guide](gpu_pilot.md) describes the next human action.
-A CUDA availability check alone does not test forward passes, backpropagation, masking, decoding,
-or checkpoint compatibility.
+## Upstream Model and Dataset
 
-## Upstream model and dataset
-
-Follow [external/README.md](../external/README.md) for the upstream source
-location and provenance. Store downloaded weights under `checkpoints/` and
-videos under `data/raw/`; both are ignored. Follow [data conventions](../data/README.md)
-before preparing clips or features.
-
-No automated downloader exists yet. Inspect checkpoint contents safely,
-verify the official source, and record the hash before loading weights. Do
-not copy the old CIFAR-10 automatic-download behavior into the UCF101 setup.
-
-## Git and GitHub
-
-The local repository uses branch `main` and is connected to
-`https://github.com/ItsKaiwenDu/vjepa2-robust-overfitting.git`. Before committing, inspect:
+1. **Meta V-JEPA 2 source:** Clone Meta's repository at the pinned commit `204698b45b3712590f06245fbfba32d3be539812` into `external/vjepa2/` (see [`external/README.md`](../external/README.md)).
+2. **Pretrained weights:** Place the official V-JEPA 2 ViT-L/16 checkpoint at `checkpoints/vitl.pt` (`checkpoints/` is gitignored). Fine-tuned Stage 1 and Stage 2 checkpoints are also hosted on Hugging Face at [`KaiwenDu/vjepa2-ucf101-robust-overfitting`](https://huggingface.co/KaiwenDu/vjepa2-ucf101-robust-overfitting).
+3. **UCF-101 archive:** Place `UCF101.rar` at `data/raw/UCF101.rar` (see [`data/README.md`](../data/README.md)), then decode deterministic 16-frame 256×256 clips with:
 
 ```bash
-git status --short
-git diff --check
+make prepare-data PANEL=exploration
+make prepare-data PANEL=confirmation
+make prepare-data PANEL=test
 ```
 
-Review both new files and the diff before staging. Once staged, also run
-`git diff --cached --check`. Publish with the normal Git push workflow when
-ready; implementing a change does not automatically commit or push it.
+4. **Pretrained sanity checks:** Confirm strict checkpoint loading, native masked L1 parity, target freezing, and FGSM/PGD bounds:
 
-GitHub Actions checks scaffold integrity and Python syntax. It does not run
-scientific tests, use a GPU, fetch data, or claim the research is validated.
+```bash
+.venv/bin/python scripts/smoke_test.py --device cuda
+.venv/bin/python scripts/check_attacks.py --device cuda
+```
+
+## GPU Requirements & Benchmarking
+
+Full fine-tuning of ViT-L/16 (`bfloat16` autocast + TF32, microbatch 4, effective batch 8) was executed on 24 GB NVIDIA RTX 4090 GPUs. Before launching multi-epoch runs on a rented GPU, measure throughput and projected cost with:
+
+```bash
+make benchmark GPU_HOURLY_USD=0.60
+```
+
+## Paper Compilation (Optional)
+
+A TeX installation is optional for running code or tests. To recompile [`report/paper.pdf`](../report/paper.pdf) from [`report/main.tex`](../report/main.tex), install [Tectonic](https://tectonic-typesetting.github.io/) (`brew install tectonic`) or TeX Live (`latexmk`) and run:
+
+```bash
+make paper
+```

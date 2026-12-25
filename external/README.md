@@ -1,22 +1,14 @@
-# Upstream source
+# Upstream Source
 
-The intended upstream is [facebookresearch/vjepa2](https://github.com/facebookresearch/vjepa2).
-The local working copy has an ignored checkout at `external/vjepa2/`.
-It is not vendored, committed, or configured as a submodule; a fresh clone
-of this research repository must fetch the upstream source separately.
+This project builds on Meta's official [facebookresearch/vjepa2](https://github.com/facebookresearch/vjepa2) repository, pinned to commit `204698b45b3712590f06245fbfba32d3be539812`.
 
-The model integration pins commit `204698b45b3712590f06245fbfba32d3be539812`.
-Place a checkout at `external/vjepa2/` using the commands in
-[the smoke-test guide](../docs/smoke_test.md). The code checks the revision
-and rejects modified model/training files. Content beneath `external/`
-other than this file is ignored by our Git repository. The same pinned
-checkout used for the local checks is available in that directory.
+It is not vendored, committed, or configured as a submodule; fetch it separately into `external/vjepa2/` (gitignored):
 
-Use the official V-JEPA 2 ViT-L checkpoint advertised by the upstream project.
-Store weights under `checkpoints/` and record their SHA-256. Verify the
-context/target/predictor keys and shapes before claiming that the native
-prediction objective is available.
+```bash
+git clone https://github.com/facebookresearch/vjepa2.git external/vjepa2
+git -C external/vjepa2 checkout 204698b45b3712590f06245fbfba32d3be539812
+```
 
-Preserve upstream notices. Our MIT license does not apply to upstream files,
-weights, or datasets. If local upstream changes become necessary, save a
-reviewable patch or fork reference and include it in run provenance.
+The model adapter (`models/vjepa2.py`) verifies the pinned revision and rejects modified upstream model/training files.
+
+Download the official V-JEPA 2 ViT-L/16 checkpoint advertised by Meta and store it at `checkpoints/vitl.pt` (`checkpoints/` is gitignored). Preserve upstream notices; our MIT license does not apply to upstream Meta code, weights, or UCF-101 data.

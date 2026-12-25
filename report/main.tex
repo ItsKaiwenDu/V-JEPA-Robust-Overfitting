@@ -5,7 +5,7 @@
 \usepackage{booktabs}
 \usepackage{microtype}
 \usepackage[section]{placeins}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=black,linkcolor=black]{hyperref}
 
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.8}
@@ -28,17 +28,17 @@ In supervised image classifiers, adversarial training often suffers from robust 
 
 \section{Introduction}
 
-In adversarially trained supervised classifiers, prolonged optimization routinely induces \emph{robust overfitting}: after reaching a peak on held-out adversarial inputs, test robustness steadily degrades even while adversarial training loss approaches zero~\cite{rice2020overfitting}. Early stopping on a held-out validation curve is therefore standard practice in supervised robust learning. Self-supervised joint-embedding predictive architectures such as V-JEPA~2~\cite{assran2025vjepa2}, however, optimize a fundamentally different objective: rather than matching discrete class labels, a context encoder and predictor forecast masked spatiotemporal latent representations produced by a teacher encoder.
+In adversarially trained supervised classifiers, prolonged optimization routinely induces \emph{robust overfitting}: after reaching a peak on held-out adversarial inputs, test robustness steadily degrades even while adversarial training loss approaches zero~\cite{rice2020overfitting}. Early stopping on a held-out validation curve is therefore standard practice in supervised robust learning. Self-supervised joint-embedding predictive architectures such as V-JEPA~2~\cite{assran2025vjepa2} optimize a fundamentally different objective: a context encoder and predictor forecast masked spatiotemporal latent representations produced by a teacher encoder, without discrete class labels.
 
 This structural difference raises an open empirical question: \emph{When V-JEPA~2 is adversarially fine-tuned under its own native masked latent prediction objective, does unseen-video adversarial performance deteriorate after peaking, and if so, why?} Specifically, if post-peak degradation occurs, does the model become more vulnerable to adversarial perturbations (as in supervised classifiers), or does a self-supervised predictive loss allow clean prediction drift and adversarial invariance to decouple?
 
-To isolate training dynamics without confounding teacher movement, we freeze the pretrained clean target encoder $f_{\bar{\theta}}$ and adversarially adapt only the context encoder $f_{\theta}$ and predictor $g_{\phi}$ against white-box $\ell_\infty$ pixel attacks ($\epsilon = 4/255$). We enforce a pre-registered, three-stage experimental gate on source-group-disjoint UCF-101 subsets~\cite{soomro2012ucf101}: Stage~1 exploration on a single seed ($s=0$) and 20 validation clips to lock protocols and surface an aggressive optimization stress regime; Stage~2 confirmation across three independent seeds ($s \in \{11, 22, 33\}$) and both regimes ($\mathrm{lr}_{\mathrm{enc}} = 10^{-5}$ for 30 epochs vs.\ $\mathrm{lr}_{\mathrm{enc}} = 5 \times 10^{-5}$ for 50 epochs) on an unopened 20-clip confirmation split; and Stage~3 locked evaluation across all 25 checkpoints on an unopened 60-clip held-out test split, verified with PGD-50/EOT-8 convergence audits, independent attack/scoring mask banks, embedding-shift measurements, and fixed-recipe linear probes.
+To isolate training dynamics without confounding teacher movement, we freeze the pretrained clean target encoder $f_{\bar{\theta}}$ and adversarially adapt only the context encoder $f_{\theta}$ and predictor $g_{\phi}$ against white-box $\ell_\infty$ pixel attacks ($\epsilon = 4/255$). We follow a three-stage split protocol on UCF-101~\cite{soomro2012ucf101}, partitioned by source video so clips from the same recording never appear in more than one split. Stage~1 explores one seed ($s=0$) on 20 validation clips to set hyperparameters and identify a high-learning-rate stress regime. Stage~2 tests both regimes ($\mathrm{lr}_{\mathrm{enc}} = 10^{-5}$ for 30 epochs vs.\ $\mathrm{lr}_{\mathrm{enc}} = 5 \times 10^{-5}$ for 50 epochs) across three independent seeds ($s \in \{11, 22, 33\}$) on a separate 20-clip confirmation split. Stage~3 evaluates all 25 saved checkpoints once on a held-out 60-clip test set using multi-step attacks, embedding-shift measurements, and linear probes.
 
 Our measurements establish three findings:
 \begin{enumerate}
-  \item \textbf{Absence of robust overfitting under standard fine-tuning.} At $\mathrm{lr}_{\mathrm{enc}} = 10^{-5}$ (30 epochs), all three confirmation seeds converge smoothly without post-peak degradation: Stage~2 validation gap is $+0.0004 \pm 0.0002$ and held-out test paired change between best and final checkpoints is $\Delta_{\mathrm{adv}} = -0.0000$ ($95\%$ bootstrap CI $[-0.0002, +0.0001]$, $p = 0.6119$), cutting PGD-20 loss from $0.6774$ to $0.5980$ and lifting downstream clean linear-probe accuracy from $86.7\%$ to $91.7\%$ (transfer $61.7\% \to 86.7\%$).
-  \item \textbf{Post-peak adversarial loss rise under high-LR extended optimization.} Increasing the encoder learning rate to $5 \times 10^{-5}$ over 50 epochs reproduces post-peak validation deterioration in $3/3$ seeds ($0.5895 \pm 0.0012 \to 0.5998 \pm 0.0007$, gap $+0.0103 \pm 0.0016$) and on held-out test ($\Delta_{\mathrm{adv}} = +0.0096$, $95\%$ CI $[+0.0081, +0.0112]$, $p < 0.0001$, $58/60$ clips) while adversarial training loss continues falling ($0.5662 \to 0.5309$).
-  \item \textbf{Clean target-alignment drift rather than eroding adversarial invariance.} Decomposing adversarial loss into clean loss plus the perturbation gap shows that clean loss increases across $60/60$ test clips ($\Delta_{\mathrm{clean}} = +0.0105$, $p < 0.0001$) in lockstep with paired clean fine-tuning ($\Delta_{\mathrm{clean}} = +0.0081$, $60/60$ clips), whereas the perturbation penalty $\mathcal{L}_{\mathrm{adv}} - \mathcal{L}_{\mathrm{clean}}$ contracts slightly ($+0.0110 \to +0.0101$; $\Delta_{\mathrm{gap}} = -0.0009$, $p = 0.1373$, shrinking on $41/60$ clips), direct embedding PGD-20 $L_2$ shift drops from $0.408$ to $0.317$, and direct PGD-20 linear-probe accuracy improves from $46.7\%$ to $54.4\%$.
+  \item \textbf{No robust overfitting under standard fine-tuning.} At $\mathrm{lr}_{\mathrm{enc}} = 10^{-5}$ (30 epochs), all three confirmation seeds converge smoothly with negligible post-peak change: Stage~2 validation gap is $+0.0004 \pm 0.0002$ and held-out test paired change between best and final checkpoints is $\Delta_{\mathrm{adv}} = 0.0000$ ($p = 0.6119$). Adversarial fine-tuning cuts PGD-20 test loss from $0.6774$ to $0.5980$ and raises downstream linear-probe accuracy from $86.7\%$ to $91.7\%$ on clean videos and from $61.7\%$ to $86.7\%$ under attacks transferred from V-JEPA loss.
+  \item \textbf{Post-peak adversarial loss rise under high-LR extended optimization.} Increasing the encoder learning rate to $5 \times 10^{-5}$ over 50 epochs produces post-peak validation deterioration in $3/3$ seeds ($0.5895 \pm 0.0012 \to 0.5998 \pm 0.0007$, gap $+0.0103 \pm 0.0016$) and on held-out test ($\Delta_{\mathrm{adv}} = +0.0096$, $p < 0.0001$, $58/60$ clips) while adversarial training loss keeps falling ($0.5662 \to 0.5309$).
+  \item \textbf{Post-peak loss rise comes from clean drift while adversarial invariance improves.} Splitting adversarial loss into clean loss plus the perturbation gap shows that clean loss increases across all $60/60$ test clips ($\Delta_{\mathrm{clean}} = +0.0105$, $p < 0.0001$), closely matching paired clean fine-tuning ($\Delta_{\mathrm{clean}} = +0.0081$, $60/60$ clips). Meanwhile, the perturbation gap $\mathcal{L}_{\mathrm{adv}} - \mathcal{L}_{\mathrm{clean}}$ narrows slightly ($+0.0110 \to +0.0101$; $\Delta_{\mathrm{gap}} = -0.0009$, $p = 0.1373$), embedding $L_2$ shift under direct attack drops from $0.408$ to $0.317$, and linear-probe accuracy under direct PGD-20 attacks targeting the classifier improves from $46.7\%$ to $54.4\%$.
 \end{enumerate}
 
 \noindent Code, configurations, statistical tables, and plotting scripts are publicly available at \url{https://github.com/ItsKaiwenDu/vjepa2-robust-overfitting}, and all fine-tuned Stage~1 and Stage~2 model checkpoints (\texttt{.pt} and \texttt{.safetensors}) are released at \url{https://huggingface.co/KaiwenDu/vjepa2-ucf101-robust-overfitting}.
@@ -46,60 +46,61 @@ Our measurements establish three findings:
 \section{Related Work}
 
 \paragraph{Joint-Embedding Predictive Architectures.}
-Unlike pixel-reconstructive masked autoencoders, I-JEPA~\cite{assran2023ijepa} and V-JEPA~\cite{bardes2024vjepa} predict masked semantic embeddings in an abstract latent space using an exponential moving average (EMA) target encoder, avoiding capacity expenditure on unpredictable high-frequency pixel detail. V-JEPA~2~\cite{assran2025vjepa2} scales this framework to large spatiotemporal Vision Transformers for video understanding, prediction, and planning. Whereas standard V-JEPA pretraining co-evolves the target encoder via EMA, our fine-tuning protocol explicitly holds the pretrained teacher fixed so prediction loss drift can be attributed unambiguously to the context encoder and predictor.
+Pixel-reconstructive masked autoencoders spend model capacity reconstructing unpredictable high-frequency pixel details. In contrast, I-JEPA~\cite{assran2023ijepa} and V-JEPA~\cite{bardes2024vjepa} predict masked semantic embeddings in an abstract latent space produced by an exponential moving average (EMA) target encoder. V-JEPA~2~\cite{assran2025vjepa2} scales this framework to large spatiotemporal Vision Transformers for video understanding, prediction, and planning. Standard V-JEPA pretraining co-evolves the target encoder via EMA; our fine-tuning protocol keeps the pretrained teacher fixed so prediction loss drift can be attributed unambiguously to the context encoder and predictor.
 
 \paragraph{Adversarial Training, Robust Overfitting, and Attack Verification.}
-Multi-step projected gradient descent (PGD)~\cite{madry2018towards} remains a standard workhorse for min-max adversarial optimization. Rice et al.~\cite{rice2020overfitting} demonstrated that supervised PGD adversarial training suffers severe post-peak test degradation unless interrupted by early stopping, motivating sharpness- and weight-space regularizers such as Adversarial Weight Perturbation~\cite{wu2020awp}. Critically, apparent robustness gains must rule out gradient obfuscation or weak adversaries~\cite{athalye2018obfuscated,carlini2019evaluating}. Following those evaluation standards, we verify strict loss monotonicity across clean, random noise, FGSM, multi-restart EOT PGD-20, and PGD-50/EOT-8, while separating attack and scoring mask draws.
+Multi-step projected gradient descent (PGD)~\cite{madry2018towards} is the standard method for min-max adversarial training. Rice et al.~\cite{rice2020overfitting} showed that supervised PGD adversarial training suffers severe post-peak test degradation unless interrupted by early stopping, motivating sharpness- and weight-space regularizers such as Adversarial Weight Perturbation~\cite{wu2020awp}. Critically, apparent robustness gains must rule out gradient obfuscation or weak adversaries~\cite{athalye2018obfuscated,carlini2019evaluating}. Following those evaluation standards, we verify strict loss monotonicity across clean inputs, random noise, Fast Gradient Sign Method (FGSM), multi-restart Expectation over Transformation (EOT) PGD-20, and PGD-50/EOT-8, while separating attack and scoring mask draws.
 
 \paragraph{Self-Supervised Adversarial Adaptation and Foundation-Model Attacks.}
-Adversarial self-supervised learning has been explored in contrastive frameworks via RoCL~\cite{kim2020rocl}, unsupervised embedding fine-tuning of CLIP in Robust CLIP~\cite{schlarmann2024robustclip}, and adaptive-attack contrastive dynamics in ASTrA~\cite{chhipa2025astra}, which reported mitigated robust overfitting in contrastive image pretraining. Separately, recent studies demonstrate that frozen vision and video foundation models, including I-JEPA and V-JEPA variants, are vulnerable to task-agnostic representation attacks~\cite{pulfer2025taskagnostic,lu2025pretraintopain}. None of these works, however, evaluates longitudinal robust overfitting under V-JEPA~2's native masked latent prediction objective or uncovers clean target-alignment drift masquerading as adversarial overfitting.
+Adversarial self-supervised learning has been explored in contrastive frameworks via RoCL~\cite{kim2020rocl}, unsupervised embedding fine-tuning of CLIP in Robust CLIP~\cite{schlarmann2024robustclip}, and adaptive-attack contrastive dynamics in ASTrA~\cite{chhipa2025astra}, which reported mitigated robust overfitting in contrastive image pretraining. Separately, recent studies show that frozen vision and video foundation models, including I-JEPA and V-JEPA variants, are vulnerable to task-agnostic representation attacks~\cite{pulfer2025taskagnostic,lu2025pretraintopain}. None of these studies, however, tracks post-peak robust overfitting under V-JEPA~2's native masked latent prediction loss or tests whether clean target-alignment drift can look like adversarial overfitting.
 
 \section{Method and Experimental Protocol}
 
 \subsection{Native Masked Latent Prediction Objective and Loss Decomposition}
-Let $f_{\theta}$ denote the trainable ViT-L/16 context encoder, $g_{\phi}$ the trainable 12-layer predictor, and $f_{\bar{\theta}}$ the frozen clean target encoder from V-JEPA~2~\cite{assran2025vjepa2}. For a clean video clip $x \in [0,1]^{3 \times 16 \times 256 \times 256}$ and context/target mask pair $M = (M_c, M_t)$, the target features are standardized across token channels and stopped from gradient flow:
+Let $f_{\theta}$ denote the trainable ViT-L/16 context encoder, $g_{\phi}$ the trainable 12-layer predictor, and $f_{\bar{\theta}}$ the frozen clean target encoder from V-JEPA~2~\cite{assran2025vjepa2}. Following V-JEPA~2's multi-block spatiotemporal masking, each clean video clip $x \in [0,1]^{3 \times 16 \times 256 \times 256}$ is paired with context and target masks $M = (M_c, M_t)$. Target features are standardized across token channels and detached from gradient flow:
 \begin{equation}
   y(x, M) = \operatorname{sg}\!\left[T_{M_t}\!\left(f_{\bar{\theta}}(\operatorname{norm}(x))\right)\right],
 \end{equation}
-where $\operatorname{norm}(\cdot)$ applies ImageNet channel mean/standard deviation and $T_{M_t}$ applies layer normalization and target index selection matching upstream V-JEPA~2. Given an additive perturbation $\delta$ bounded by $\|\delta\|_\infty \le \epsilon$ and $x + \delta \in [0,1]$, the native masked prediction loss is the token-wise $L_1$ error:
+where $\operatorname{sg}[\cdot]$ is the stop-gradient operator, $\operatorname{norm}(\cdot)$ applies ImageNet channel mean/standard deviation, and $T_{M_t}$ applies layer normalization and target index selection matching V-JEPA~2. Given an additive perturbation $\delta$ bounded by $\|\delta\|_\infty \le \epsilon$ and $x + \delta \in [0,1]$, the native masked prediction loss is the token-wise $L_1$ error:
 \begin{equation}
   \mathcal{L}(x, \delta, M; \theta, \phi) =
   \operatorname{mean}\!\left| g_{\phi}\!\left(f_{\theta}(\operatorname{norm}(x+\delta; M_c)); M\right) - y(x, M) \right|.
 \end{equation}
-For adversarial fine-tuning, the inner adversary maximizes $\mathcal{L}(x, \delta, M_a; \theta, \phi)$ over $\delta$ and the outer optimizer updates $(\theta, \phi)$ with $\bar{\theta}$ strictly frozen (\texttt{requires\_grad=False}, \texttt{eval()}). For clean fine-tuning, $\delta = 0$.
+For adversarial fine-tuning, the inner adversary maximizes $\mathcal{L}(x, \delta, M_a; \theta, \phi)$ over $\delta$ using attack mask $M_a$, and the outer optimizer updates $(\theta, \phi)$ while $\bar{\theta}$ stays strictly frozen in evaluation mode with gradients disabled. For clean fine-tuning, $\delta = 0$.
 
-Across held-out evaluation clips, let $\mathcal{L}_{\mathrm{clean}}(x) = \mathbb{E}_{M_s}[\mathcal{L}(x, 0, M_s)]$ and $\mathcal{L}_{\mathrm{adv}}(x) = \mathbb{E}_{M_s}[\mathcal{L}(x, \delta^\star(x), M_s)]$ denote the clean and attacked losses scored on independent scoring masks $M_s$. This yields an exact additive decomposition:
+Across held-out evaluation clips, define the clean loss $\mathcal{L}_{\mathrm{clean}}(x) = \mathbb{E}_{M_s}[\mathcal{L}(x, 0, M_s)]$ and attacked loss $\mathcal{L}_{\mathrm{adv}}(x) = \mathbb{E}_{M_s}[\mathcal{L}(x, \delta^\star(x), M_s)]$ over independent scoring masks $M_s$. This yields an exact additive decomposition:
 \begin{equation}
-  \mathcal{L}_{\mathrm{adv}}(x) = \mathcal{L}_{\mathrm{clean}}(x) + \Delta_{\mathrm{pert}}(x),
+  \mathcal{L}_{\mathrm{adv}}(x) = \mathcal{L}_{\mathrm{clean}}(x) + G(x),
   \qquad
-  \Delta_{\mathrm{pert}}(x) := \mathcal{L}_{\mathrm{adv}}(x) - \mathcal{L}_{\mathrm{clean}}(x),
+  G(x) := \mathcal{L}_{\mathrm{adv}}(x) - \mathcal{L}_{\mathrm{clean}}(x),
+  \label{eq:decomp}
 \end{equation}
-separating baseline clean target-alignment error $\mathcal{L}_{\mathrm{clean}}(x)$ from the marginal damage caused by the pixel adversary $\Delta_{\mathrm{pert}}(x)$. Comparing a final checkpoint against the best validation checkpoint therefore decomposes $\Delta_{\mathrm{adv}} = \Delta_{\mathrm{clean}} + \Delta_{\mathrm{gap}}$.
+separating baseline clean target-alignment error $\mathcal{L}_{\mathrm{clean}}(x)$ from the perturbation gap $G(x)$ caused by the pixel adversary. Throughout the paper, $\Delta$ denotes a paired \texttt{Final - Best} change across checkpoints, giving $\Delta_{\mathrm{adv}} = \Delta_{\mathrm{clean}} + \Delta_{\mathrm{gap}}$.
 
-\subsection{Dataset Hygiene and Staged Gate}
-We construct a balanced 20-class subset of UCF-101 Split~1~\cite{soomro2012ucf101} partitioned strictly by source group (\texttt{source\_group\_id}) so no two clips from the same source recording ever cross splits: 100 training clips (5 per class), 20 exploration validation clips (1 per class), 20 confirmation validation clips (1 per class), and 60 held-out test clips (3 per class). Clips are decoded deterministically to $16$ center-sampled $4\text{ fps}$ frames at $256 \times 256$ in $[0,1]$ \texttt{float32}, verified by two identical decodes per video and duplicate checks on both raw source SHA-256 and decoded pixel SHA-256. Every source file on the cloud GPU matched local source SHA-256 digests ($60/60$ on test). Confirmation validation remained sealed throughout Stage~1, and held-out test remained sealed until Stage~2 completed and checkpoints were locked.
+\subsection{Dataset Splits and Evaluation Protocol}
+We construct a balanced 20-class subset of UCF-101 Split~1~\cite{soomro2012ucf101}, partitioned strictly by source video group so clips from the same recording never cross splits: 100 training clips (5 per class), 20 exploration validation clips (1 per class), 20 confirmation validation clips (1 per class), and 60 held-out test clips (3 per class). Clips are decoded deterministically to $16$ center-sampled $4\text{ fps}$ frames at $256 \times 256$ resolution in $[0,1]$ RGB, with checksum verification confirming identical inputs across machines and no cross-split duplicates. The confirmation validation split stayed unused throughout Stage~1, and the held-out test split stayed unused until Stage~2 finished and all checkpoints were selected.
 
 \subsection{Training Regimes and Optimization}
-All training runs start from the released V-JEPA~2 ViT-L/16 checkpoint (\texttt{vitl.pt}) in \texttt{bfloat16} autocast with TF32 enabled on NVIDIA RTX~4090 GPUs, using effective batch size 8 (micro-batch size 4 with gradient accumulation and shared batch mask geometry via upstream \texttt{MaskCollator}) and AdamW ($\beta_1=0.9, \beta_2=0.999$, weight decay $0.04$ with zero decay on biases, 1D norms, and \texttt{mask\_tokens}). Training uses $\ell_\infty$ PGD-5 ($\epsilon = 4/255$, step size $\alpha = 1/255$, 1 random restart, 1 attack mask draw). We evaluate two pre-specified optimization regimes across both clean and adversarial fine-tuning ($2 \times 2$ factorial design) for seeds $s \in \{11, 22, 33\}$ after exploration on $s=0$:
+All training runs start from the released V-JEPA~2 ViT-L/16 checkpoint in \texttt{bfloat16} autocast with TF32 enabled on NVIDIA RTX~4090 GPUs, using effective batch size 8 (micro-batch size 4 with gradient accumulation and shared batch masking following V-JEPA~2) and AdamW ($\beta_1=0.9, \beta_2=0.999$, weight decay $0.04$ with zero decay on biases, 1D norms, and mask tokens). Training uses $\ell_\infty$ PGD-5 ($\epsilon = 4/255$, step size $\alpha = 1/255$, 1 random restart, 1 attack mask draw). Because a large ViT-L/16 encoder and 12-layer predictor are adapted on 100 clips, learning rate and training horizon strongly govern overfitting behavior. We test two pre-specified regimes across both clean and adversarial fine-tuning ($2 \times 2$ factorial design) for seeds $s \in \{11, 22, 33\}$ after Stage~1 exploration on $s=0$:
 \begin{itemize}
-  \item \textbf{Baseline Regime (\texttt{lr1e5}):} $\mathrm{lr}_{\mathrm{enc}} = 10^{-5}$, $\mathrm{lr}_{\mathrm{pred}} = 10^{-4}$, 30 epochs, 1 warmup epoch, and $0.1\times$ step decays after epochs 15 and 23, with primary validation at epochs $\{0,1,5,10,15,16,20,23,24,30\}$ plus the best-routine epoch.
-  \item \textbf{High-LR Stress Regime (\texttt{lr5e5}):} $\mathrm{lr}_{\mathrm{enc}} = 5 \times 10^{-5}$, $\mathrm{lr}_{\mathrm{pred}} = 5 \times 10^{-4}$, 50 epochs, 2 warmup epochs, and a $0.1\times$ decay after epoch 30, with primary validation at epochs $\{0,10,20,30,50\}$.
+  \item \textbf{Baseline Regime ($10^{-5}$):} $\mathrm{lr}_{\mathrm{enc}} = 10^{-5}$, $\mathrm{lr}_{\mathrm{pred}} = 10^{-4}$, 30 epochs, 1 warmup epoch, and $0.1\times$ step decays after epochs 15 and 23, with primary validation at epochs $\{0,\allowbreak 1,\allowbreak 5,\allowbreak 10,\allowbreak 15,\allowbreak 16,\allowbreak 20,\allowbreak 23,\allowbreak 24,\allowbreak 30\}$ plus the epoch with lowest per-epoch PGD-5 validation loss.
+  \item \textbf{High-LR Stress Regime ($5 \times 10^{-5}$):} $\mathrm{lr}_{\mathrm{enc}} = 5 \times 10^{-5}$, $\mathrm{lr}_{\mathrm{pred}} = 5 \times 10^{-4}$, 50 epochs, 2 warmup epochs, and a $0.1\times$ decay after epoch 30, with primary validation at epochs $\{0,10,20,30,50\}$.
 \end{itemize}
-For each Stage~2 run, \texttt{best.pt} is selected by minimum validation PGD-20 adversarial loss and \texttt{final.pt} is saved at the final epoch. Across the 12 confirmation runs, clean fine-tuning on seed~33 had identical best and final weights in both regimes (epoch~30 for \texttt{lr1e5} and epoch~50 for \texttt{lr5e5}) and was deduplicated automatically during Stage~3 evaluation ($23$ unique evaluations covering $25$ checkpoint specs).
+For each Stage~2 run, we save both the best checkpoint (minimum validation PGD-20 adversarial loss, using the same criterion for clean and adversarial runs) and the final-epoch checkpoint. Stage~3 evaluates all 25 checkpoints (the pretrained model plus best and final checkpoints from all 12 Stage~2 runs). On seed~33 clean fine-tuning, the final epoch achieved the lowest validation PGD-20 loss in both regimes, so its best and final checkpoints are identical.
 
 \subsection{Attack Validation, Downstream Probes, and Statistical Testing}
-Primary adversarial evaluation generates fresh adversaries per checkpoint using PGD-20 with 2 random starts and EOT over $K_a = 4$ attack masks, then scores losses on $K_s = 4$ \emph{independent} scoring masks ($\epsilon = 4/255$, $\alpha = 1/255$). To guard against gradient obfuscation~\cite{athalye2018obfuscated}, we verify strict ordering across clean ($0$ steps), random uniform perturbation, FGSM (1 step, $4/255$), PGD-20, and a stronger PGD-50/EOT-8 ($K_a=8$, 2 restarts, $K_s=4$) convergence audit on representative checkpoints.
+Primary adversarial evaluation generates fresh adversaries per checkpoint using PGD-20 with 2 random starts and EOT over $K_a = 4$ attack masks, averaging attack gradients across masks so perturbations cannot overfit to a single mask, and then scores loss on $K_s = 4$ fresh, unseen scoring masks ($\epsilon = 4/255$, $\alpha = 1/255$). To guard against gradient obfuscation~\cite{athalye2018obfuscated}, we verify strict loss ordering across clean inputs ($0$ steps), random uniform noise, FGSM (1 step, $4/255$), PGD-20, and a stronger PGD-50/EOT-8 ($K_a=8$, 2 restarts, $K_s=4$) evaluation on representative checkpoints.
 
-We also measure geometric sensitivity via direct embedding PGD-20 ($L_2$ drift of normalized context representations from clean embeddings, plus native-loss transfer) and downstream utility via a fixed-recipe ridge classifier ($\lambda = 1$ sum-loss convention with training-only feature standardization) fit on mean-pooled clean training features ($100$ clips, 20 classes) and evaluated on held-out clips under clean inputs, native PGD-20 transfer attacks, and direct PGD-20 attacks against probe logits. Because CUDA Stage~3 JSON logs recorded transfer and direct probe accuracies alongside covariance effective rank while leaving clean probe accuracy unset, we executed a dedicated backfill script (\texttt{score\_clean\_probe.py}) locally on Apple M4 Max MPS in \texttt{float32} (\texttt{LinearPatchEmbed3D}, activation checkpointing disabled) after verifying exact encoder weight parity against the CUDA checkpoints, without altering any Stage~3 CUDA outputs. For held-out test ($N=60$ clips), paired per-clip differences averaged across seeds $11,22,33$ are tested via $10{,}000$-resample $95\%$ percentile bootstrap confidence intervals, paired $t$-statistics, Cohen's $d_z$, and two-sided sign-flip permutation $p$-values (fixed RNG seed $20261212$).
+We also measure geometric sensitivity via direct embedding PGD-20 ($L_2$ drift of normalized context representations from clean embeddings) and feature diversity via covariance effective rank (the exponential of the Shannon entropy of normalized feature-covariance eigenvalues, which drops sharply if representations collapse). Downstream utility is measured with a ridge linear classifier (sum of squared errors with $L_2$ penalty $\lambda = 1$ and training-only feature standardization) fit on mean-pooled clean training features ($100$ clips, 20 classes) and evaluated on held-out clips under clean inputs, PGD-20 transfer attacks from V-JEPA loss, and direct PGD-20 attacks targeting probe logits. Clean linear-probe accuracy was evaluated in \texttt{float32} on Apple M4 Max MPS using the same saved encoder weights; all other test metrics were computed on CUDA in \texttt{bfloat16}. For held-out test ($N=60$ clips), paired per-clip differences averaged across seeds $11,22,33$ are tested using $10{,}000$-resample $95\%$ percentile bootstrap confidence intervals, paired $t$-statistics, Cohen's $d_z$ (mean paired difference divided by its standard deviation), and two-sided sign-flip permutation $p$-values (randomly flipping the sign of each clip's paired difference across $10{,}000$ resamples).
 
 \section{Results}
 
 \subsection{Exploration and Multi-Seed Confirmation Trajectories}
-In Stage~1 exploration ($s=0$ on 20 exploration validation clips), baseline adversarial fine-tuning (\texttt{lr1e5}) improved PGD-20 loss monotonically from $0.6910$ to $0.5951$ at epoch 30 (robust overfitting gap $0.0000$; PGD-50/EOT-8 $0.6040$ vs.\ $0.7082$ clean-finetuned), whereas stress fine-tuning (\texttt{lr5e5}) peaked at epoch 20 ($0.5914$) and degraded to $0.6001$ at epoch 50 ($+0.0086$) while clean validation loss climbed from $0.5816$ to $0.5907$ ($+0.0091$).
+In Stage~1 exploration ($s=0$ on 20 exploration validation clips), baseline adversarial fine-tuning ($10^{-5}$) lowered PGD-20 loss monotonically from $0.6910$ to $0.5951$ at epoch 30 (robust overfitting gap $0.0000$; PGD-50/EOT-8 $0.6040$ vs.\ $0.7082$ clean-finetuned). Under high-LR stress ($5 \times 10^{-5}$), validation PGD-20 loss peaked at epoch 20 ($0.5914$) and rose to $0.6001$ at epoch 50 ($+0.0086$) while clean validation loss climbed from $0.5816$ to $0.5907$ ($+0.0091$).
 
 \begin{table}[htbp]
 \centering
-\caption{Stage~2 Confirmation summary on the 20-clip confirmation split (mean $\pm$ SD over seeds $11, 22, 33$). Baseline adversarial fine-tuning (\texttt{lr1e5}) shows virtually zero post-peak gap, whereas high-LR stress (\texttt{lr5e5}) reproduces $+0.0103$ adversarial validation deterioration alongside $+0.0109$ clean drift while training loss continues falling.}
+\caption{Stage~2 confirmation summary on the 20-clip confirmation split (mean $\pm$ SD over seeds $11, 22, 33$). Baseline adversarial fine-tuning ($10^{-5}$) shows virtually zero post-peak gap. High-LR stress ($5 \times 10^{-5}$) reproduces $+0.0103$ adversarial validation deterioration alongside $+0.0109$ clean drift while training loss keeps falling. The \texttt{Train} column reports clean loss for clean runs and adversarial loss for adversarial runs.}
 \label{tab:stage2}
 \setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{%
@@ -107,10 +108,10 @@ In Stage~1 exploration ($s=0$ on 20 exploration validation clips), baseline adve
 \toprule
 Condition & Regime & Best $V_{\mathrm{adv}}$ & Final $V_{\mathrm{adv}}$ & RO Gap ($F{-}B$) & $V_{\mathrm{clean}}$ ($B \to F$) & Pert.\ Gap ($B \to F$) & Train ($B \to F$) \\
 \midrule
-\texttt{clean} & \texttt{lr1e5} (30ep) & $0.6508 \pm 0.0027$ & $0.6559 \pm 0.0033$ & $+0.0050 \pm 0.0060$ & $0.5575 \to 0.5573$ & $+0.0933 \to +0.0985$ & $0.5494 \to 0.5475$ \\
-\texttt{adv}   & \texttt{lr1e5} (30ep) & $\mathbf{0.5933 \pm 0.0002}$ & $\mathbf{0.5937 \pm 0.0001}$ & $\mathbf{+0.0004 \pm 0.0002}$ & $0.5750 \to 0.5750$ & $+0.0183 \to +0.0187$ & $0.5798 \to 0.5780$ \\
-\texttt{clean} & \texttt{lr5e5} (50ep) & $0.6402 \pm 0.0006$ & $0.6436 \pm 0.0041$ & $+0.0034 \pm 0.0035$ & $0.5695 \to 0.5777$ & $+0.0707 \to +0.0659$ & $0.5309 \to 0.5094$ \\
-\texttt{adv}   & \texttt{lr5e5} (50ep) & $0.5895 \pm 0.0012$ & $0.5998 \pm 0.0007$ & $\mathbf{+0.0103 \pm 0.0016}$ & $\mathbf{0.5783 \to 0.5892}$ & $\mathbf{+0.0111 \to +0.0106}$ & $\mathbf{0.5662 \to 0.5309}$ \\
+Clean & $10^{-5}$ (30ep) & $0.6508 \pm 0.0027$ & $0.6559 \pm 0.0033$ & $+0.0050 \pm 0.0060$ & $0.5575 \to 0.5573$ & $+0.0933 \to +0.0985$ & $0.5494 \to 0.5475$ \\
+Adv   & $10^{-5}$ (30ep) & $\mathbf{0.5933 \pm 0.0002}$ & $\mathbf{0.5937 \pm 0.0001}$ & $\mathbf{+0.0004 \pm 0.0002}$ & $0.5750 \to 0.5750$ & $+0.0183 \to +0.0187$ & $0.5798 \to 0.5780$ \\
+Clean & $5\times 10^{-5}$ (50ep) & $0.6402 \pm 0.0006$ & $0.6436 \pm 0.0041$ & $+0.0034 \pm 0.0035$ & $0.5695 \to 0.5777$ & $+0.0707 \to +0.0659$ & $0.5309 \to 0.5094$ \\
+Adv   & $5\times 10^{-5}$ (50ep) & $0.5895 \pm 0.0012$ & $0.5998 \pm 0.0007$ & $\mathbf{+0.0103 \pm 0.0016}$ & $\mathbf{0.5783 \to 0.5892}$ & $\mathbf{+0.0111 \to +0.0106}$ & $\mathbf{0.5662 \to 0.5309}$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -118,23 +119,24 @@ Condition & Regime & Best $V_{\mathrm{adv}}$ & Final $V_{\mathrm{adv}}$ & RO Gap
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/paper/fig1_two_regime_trajectories.png}
-\caption{Stage~2 confirmation validation and training trajectories averaged across seeds $11, 22, 33$ ($\pm 1$ SD shaded). Under baseline optimization (\texttt{lr1e5}, left), adversarial validation loss settles flat near its minimum ($+0.0004$). Under high-LR stress (\texttt{lr5e5}, right), validation adversarial loss climbs after epochs $10$--$20$ ($+0.0103$) while adversarial training loss drops continuously ($0.5662 \to 0.5309$), tracking the steady upward drift of validation clean loss.}
+\caption{Stage~2 confirmation validation and training trajectories averaged across seeds $11, 22, 33$ ($\pm 1$ SD shaded). Under baseline optimization ($10^{-5}$, left), adversarial validation loss settles flat near its minimum ($+0.0004$). Under high-LR stress ($5\times 10^{-5}$, right), validation adversarial loss climbs after epochs $10$--$20$ ($+0.0103$) while adversarial training loss drops continuously ($0.5662 \to 0.5309$), tracking the steady upward drift of validation clean loss.}
 \label{fig:trajectories}
 \end{figure}
 
-Table~\ref{tab:stage2} and Figure~\ref{fig:trajectories} confirm both regimes cleanly across all three confirmation seeds ($11, 22, 33$). At \texttt{lr1e5}, adversarial fine-tuning peaks around epochs $20$--$24$ and remains completely flat through epoch $30$ ($+0.0004 \pm 0.0002$). Under \texttt{lr5e5}, every seed peaks earlier (epochs $20, 10, 20$) and deteriorates by $+0.0092$, $+0.0096$, and $+0.0122$ (mean $+0.0103 \pm 0.0016$) while training loss continues descending by $-0.0353 \pm 0.0079$ ($0.5662 \to 0.5309$). Simultaneously, clean validation loss rises $+0.0109$ from the best checkpoint ($0.5783 \to 0.5892$; $+0.0164 \pm 0.0004$ above epoch~0), closely mirroring paired clean fine-tuning ($0.5623 \pm 0.0005$ at epoch~10 to $0.5777 \pm 0.0003$ at epoch~50), while the perturbation gap $V_{\mathrm{adv}} - V_{\mathrm{clean}}$ stays flat ($+0.0111 \to +0.0106$).
+Table~\ref{tab:stage2} and Figure~\ref{fig:trajectories} reproduce both regimes across all three confirmation seeds ($11, 22, 33$). At $10^{-5}$, adversarial fine-tuning peaks around epochs $20$--$24$ and remains flat through epoch $30$ ($+0.0004 \pm 0.0002$). At $5\times 10^{-5}$, every seed peaks earlier (epochs $20, 10, 20$) and deteriorates by $+0.0092$, $+0.0096$, and $+0.0122$ (mean $+0.0103 \pm 0.0016$) while training loss keeps descending by $-0.0353 \pm 0.0079$ ($0.5662 \to 0.5309$). Over the same interval, clean validation loss rises by $+0.0109$ ($0.5783 \to 0.5892$), mirroring paired clean fine-tuning ($0.5695 \to 0.5777$, up from $0.5623$ at epoch~10), while the perturbation gap $V_{\mathrm{adv}} - V_{\mathrm{clean}}$ stays flat ($+0.0111 \to +0.0106$).
 
 \subsection{Held-Out Test Evaluation and Loss Decomposition}
 
-Held-out test evaluation on all 60 unseen clips (Tables~\ref{tab:heldout}--\ref{tab:paired}, Figure~\ref{fig:decomposition}) decisively confirms the Stage~2 hypothesis:
+Held-out test evaluation on all 60 unseen clips (Tables~\ref{tab:heldout}--\ref{tab:paired}, Figure~\ref{fig:decomposition}) confirms the Stage~2 findings via the additive decomposition in Eq.~\eqref{eq:decomp}:
 \begin{itemize}
-  \item Compared to pretrained V-JEPA~2 ($0.6774$ PGD-20 loss, $+0.0976$ perturbation gap), baseline adversarial fine-tuning (\texttt{lr1e5}) reduces adversarial loss on $60/60$ clips by $-0.0794$ ($t = -22.23, d_z = -2.87, p < 0.0001$) and shrinks the perturbation gap by $83.5\%$ ($+0.0976 \to +0.0161$), at a minimal clean-loss cost ($+0.0021$, $p = 0.0385$). Between best and final checkpoints, $\Delta_{\mathrm{adv}} = -0.0000$ ($t = -0.51, p = 0.6119$), confirming zero overfitting.
-  \item Under \texttt{lr5e5}, \texttt{adv} exhibits a highly significant $+0.0096$ PGD-20 rise from best to final ($58/60$ clips, $t = +11.86, d_z = +1.53, p < 0.0001$), which also replicates individually on every seed (Appendix~\ref{app:perseed}). Yet clean loss rises by $+0.0105$ on $60/60$ clips ($t = +17.70, d_z = +2.29, p < 0.0001$), exceeding the adversarial increase so the perturbation gap decreases slightly ($\Delta_{\mathrm{gap}} = -0.0009$, $41/60$ clips). Paired \texttt{clean\_5e5} suffers an analogous $+0.0081$ clean-loss rise ($60/60$ clips, $p < 0.0001$).
+  \item Compared to pretrained V-JEPA~2 ($0.6774$ PGD-20 loss, $0.0976$ perturbation gap), baseline adversarial fine-tuning ($10^{-5}$) lowers adversarial loss on $60/60$ clips by $-0.0794$ ($t = -22.23, d_z = -2.87, p < 0.0001$) and shrinks the perturbation gap by $83.5\%$ ($0.0976 \to 0.0161$), at a minimal clean-loss cost ($+0.0021$, $p = 0.0385$). Between best and final checkpoints, $\Delta_{\mathrm{adv}} = 0.0000$ ($t = -0.51, p = 0.6119$), confirming zero overfitting.
+  \item Under $5\times 10^{-5}$, adversarial fine-tuning shows a $+0.0096$ PGD-20 rise from best to final ($58/60$ clips, $t = +11.86, d_z = +1.53, p < 0.0001$), replicating individually on every seed (Appendix~\ref{app:perseed}). Clean loss rises by $+0.0105$ on all $60/60$ clips ($t = +17.70, d_z = +2.29, p < 0.0001$), exceeding the adversarial increase so the perturbation gap narrows slightly ($\Delta_{\mathrm{gap}} = -0.0009$, $41/60$ clips).
+  \item Paired clean fine-tuning at $5\times 10^{-5}$ shows an analogous $+0.0081$ clean-loss rise ($60/60$ clips, $p < 0.0001$). Because its attacked loss rises more slowly ($+0.0020$), its raw perturbation gap also compresses ($\Delta_{\mathrm{gap}} = -0.0061$, $p < 0.0001$), even though true robustness never improves (embedding $L_2$ drift remains $6.504$ and direct probe accuracy stays $0.0\%$). This highlights why geometric and probe checks are needed alongside raw loss differences.
 \end{itemize}
 
 \begin{table}[htbp]
 \centering
-\caption{Complete Stage~3 held-out test evaluation ($N = 60$ unseen clips, 3-seed mean $\pm$ SD). Clean linear-probe accuracy was evaluated locally on MPS with verified weight parity; all other metrics come directly from CUDA Stage~3 evaluations.}
+\caption{Complete Stage~3 held-out test evaluation ($N = 60$ unseen clips, 3-seed mean $\pm$ SD). Clean linear-probe accuracy was evaluated in \texttt{float32} on Apple MPS using the identical saved encoder weights; all other metrics come from \texttt{bfloat16} CUDA evaluation.}
 \label{tab:heldout}
 \setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{%
@@ -142,24 +144,24 @@ Held-out test evaluation on all 60 unseen clips (Tables~\ref{tab:heldout}--\ref{
 \toprule
 Condition & Ckpt & Clean Loss & PGD-20 Adv & Adv$-$Clean & Emb $L_2$ & Probe Clean & Probe Xfer & Probe Direct & Eff.\ Rank \\
 \midrule
-Pretrained & \texttt{vitl} & $0.5798$ & $0.6774$ & $+0.0976$ & $6.573$ & $86.7\%$ & $61.7\%$ & $0.0\%$ & $31.57$ \\
+Pretrained & ViT-L/16 & $0.5798$ & $0.6774$ & $0.0976$ & $6.573$ & $86.7\%$ & $61.7\%$ & $0.0\%$ & $31.57$ \\
 \midrule
-\texttt{clean} (\texttt{lr1e5}) & Best  & $0.5643 \pm 0.0002$ & $0.6578 \pm 0.0016$ & $0.0935 \pm 0.0016$ & $6.757 \pm 0.058$ & $87.2 \pm 1.0\%$ & $62.2 \pm 1.0\%$ & $0.0 \pm 0.0\%$ & $30.37 \pm 0.06$ \\
-\texttt{clean} (\texttt{lr1e5}) & Final & $0.5642 \pm 0.0000$ & $0.6594 \pm 0.0028$ & $0.0952 \pm 0.0027$ & $6.779 \pm 0.088$ & $87.2 \pm 1.0\%$ & $61.7 \pm 2.9\%$ & $0.0 \pm 0.0\%$ & $30.37 \pm 0.05$ \\
-\texttt{adv} (\texttt{lr1e5})   & Best  & $0.5819 \pm 0.0001$ & $0.5980 \pm 0.0003$ & $0.0162 \pm 0.0001$ & $0.638 \pm 0.008$ & $\mathbf{91.7 \pm 0.0\%}$ & $86.1 \pm 1.0\%$ & $18.3 \pm 1.7\%$ & $28.11 \pm 0.09$ \\
-\texttt{adv} (\texttt{lr1e5})   & Final & $0.5819 \pm 0.0002$ & $\mathbf{0.5980 \pm 0.0004}$ & $0.0161 \pm 0.0003$ & $0.634 \pm 0.021$ & $91.1 \pm 1.0\%$ & $\mathbf{86.7 \pm 1.7\%}$ & $18.9 \pm 1.0\%$ & $28.11 \pm 0.08$ \\
+Clean ($10^{-5}$) & Best  & $0.5643 \pm 0.0002$ & $0.6578 \pm 0.0016$ & $0.0935 \pm 0.0016$ & $6.757 \pm 0.058$ & $87.2 \pm 1.0\%$ & $62.2 \pm 1.0\%$ & $0.0 \pm 0.0\%$ & $30.37 \pm 0.06$ \\
+Clean ($10^{-5}$) & Final & $0.5642 \pm 0.0000$ & $0.6594 \pm 0.0028$ & $0.0952 \pm 0.0027$ & $6.779 \pm 0.088$ & $87.2 \pm 1.0\%$ & $61.7 \pm 2.9\%$ & $0.0 \pm 0.0\%$ & $30.37 \pm 0.05$ \\
+Adv ($10^{-5}$)   & Best  & $0.5819 \pm 0.0001$ & $0.5980 \pm 0.0003$ & $0.0162 \pm 0.0001$ & $0.638 \pm 0.008$ & $\mathbf{91.7 \pm 0.0\%}$ & $86.1 \pm 1.0\%$ & $18.3 \pm 1.7\%$ & $28.11 \pm 0.09$ \\
+Adv ($10^{-5}$)   & Final & $0.5819 \pm 0.0002$ & $\mathbf{0.5980 \pm 0.0004}$ & $0.0161 \pm 0.0003$ & $0.634 \pm 0.021$ & $91.1 \pm 1.0\%$ & $\mathbf{86.7 \pm 1.7\%}$ & $18.9 \pm 1.0\%$ & $28.11 \pm 0.08$ \\
 \midrule
-\texttt{clean} (\texttt{lr5e5}) & Best  & $0.5766 \pm 0.0069$ & $0.6422 \pm 0.0015$ & $0.0656 \pm 0.0054$ & $6.684 \pm 0.158$ & $89.4 \pm 1.0\%$ & $70.6 \pm 6.7\%$ & $0.0 \pm 0.0\%$ & $30.62 \pm 0.32$ \\
-\texttt{clean} (\texttt{lr5e5}) & Final & $0.5847 \pm 0.0001$ & $0.6443 \pm 0.0016$ & $0.0595 \pm 0.0017$ & $6.504 \pm 0.147$ & $90.0 \pm 0.0\%$ & $76.1 \pm 1.0\%$ & $0.0 \pm 0.0\%$ & $30.29 \pm 0.18$ \\
-\texttt{adv} (\texttt{lr5e5})   & Best  & $0.5850 \pm 0.0002$ & $0.5961 \pm 0.0007$ & $0.0110 \pm 0.0005$ & $0.408 \pm 0.065$ & $87.2 \pm 2.5\%$ & $82.2 \pm 2.5\%$ & $46.7 \pm 4.4\%$ & $29.05 \pm 0.46$ \\
-\texttt{adv} (\texttt{lr5e5})   & Final & $0.5956 \pm 0.0004$ & $0.6057 \pm 0.0004$ & $\mathbf{0.0101 \pm 0.0002}$ & $\mathbf{0.317 \pm 0.026}$ & $88.3 \pm 0.0\%$ & $82.2 \pm 1.0\%$ & $\mathbf{54.4 \pm 2.5\%}$ & $28.50 \pm 0.08$ \\
+Clean ($5\times 10^{-5}$) & Best  & $0.5766 \pm 0.0069$ & $0.6422 \pm 0.0015$ & $0.0656 \pm 0.0054$ & $6.684 \pm 0.158$ & $89.4 \pm 1.0\%$ & $70.6 \pm 6.7\%$ & $0.0 \pm 0.0\%$ & $30.62 \pm 0.32$ \\
+Clean ($5\times 10^{-5}$) & Final & $0.5847 \pm 0.0001$ & $0.6443 \pm 0.0016$ & $0.0595 \pm 0.0017$ & $6.504 \pm 0.147$ & $90.0 \pm 0.0\%$ & $76.1 \pm 1.0\%$ & $0.0 \pm 0.0\%$ & $30.29 \pm 0.18$ \\
+Adv ($5\times 10^{-5}$)   & Best  & $0.5850 \pm 0.0002$ & $0.5961 \pm 0.0007$ & $0.0110 \pm 0.0005$ & $0.408 \pm 0.065$ & $87.2 \pm 2.5\%$ & $82.2 \pm 2.5\%$ & $46.7 \pm 4.4\%$ & $29.05 \pm 0.46$ \\
+Adv ($5\times 10^{-5}$)   & Final & $0.5956 \pm 0.0004$ & $0.6057 \pm 0.0004$ & $\mathbf{0.0101 \pm 0.0002}$ & $\mathbf{0.317 \pm 0.026}$ & $88.3 \pm 0.0\%$ & $82.2 \pm 1.0\%$ & $\mathbf{54.4 \pm 2.5\%}$ & $28.50 \pm 0.08$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Paired per-clip statistical tests across held-out test clips ($N=60$, seed-averaged over $11,22,33$, $10{,}000$ bootstrap/permutation resamples). Under \texttt{adv\_5e5}, $\Delta_{\mathrm{adv}} = +0.0096$ is smaller in magnitude than $\Delta_{\mathrm{clean}} = +0.0105$, while the perturbation gap narrows slightly ($\Delta_{\mathrm{gap}} = -0.0009$, $p=0.1373$).}
+\caption{Paired per-clip statistical tests across held-out test clips ($N=60$, seed-averaged over $11,22,33$, $10{,}000$ bootstrap/permutation resamples). Under Adv ($5\times 10^{-5}$), $\Delta_{\mathrm{adv}} = +0.0096$ is smaller in magnitude than $\Delta_{\mathrm{clean}} = +0.0105$, while the perturbation gap narrows slightly ($\Delta_{\mathrm{gap}} = -0.0009$, $p=0.1373$).}
 \label{tab:paired}
 \setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{%
@@ -167,25 +169,25 @@ Pretrained & \texttt{vitl} & $0.5798$ & $0.6774$ & $+0.0976$ & $6.573$ & $86.7\%
 \toprule
 Comparison ($A \to B$) & Metric & $\Delta\,(B{-}A)$ & $95\%$ Bootstrap CI & Paired $t$ & Cohen's $d_z$ & Perm $p$ & Clips ($B{>}A / B{<}A$) \\
 \midrule
-\texttt{pretrained} $\to$ \texttt{adv\_1e5\_best} & Clean & $+0.0021$ & $[+0.0002, +0.0040]$ & $+2.12$ & $+0.27$ & $0.0385$ & $37/23$ \\
-\texttt{pretrained} $\to$ \texttt{adv\_1e5\_best} & Adv   & $-0.0794$ & $[-0.0864, -0.0724]$ & $-22.23$ & $-2.87$ & $<0.0001$ & $0/60$ \\
-\texttt{pretrained} $\to$ \texttt{adv\_1e5\_best} & Gap   & $-0.0815$ & $[-0.0883, -0.0748]$ & $-23.35$ & $-3.01$ & $<0.0001$ & $0/60$ \\
+Pretrained $\to$ Adv ($10^{-5}$, Best) & Clean & $+0.0021$ & $[+0.0002, +0.0040]$ & $+2.12$ & $+0.27$ & $0.0385$ & $37/23$ \\
+Pretrained $\to$ Adv ($10^{-5}$, Best) & Adv   & $-0.0794$ & $[-0.0864, -0.0724]$ & $-22.23$ & $-2.87$ & $<0.0001$ & $0/60$ \\
+Pretrained $\to$ Adv ($10^{-5}$, Best) & Gap   & $-0.0815$ & $[-0.0883, -0.0748]$ & $-23.35$ & $-3.01$ & $<0.0001$ & $0/60$ \\
 \midrule
-\texttt{adv\_1e5}: Best $\to$ Final & Clean & $+0.0000$ & $[-0.0000, +0.0001]$ & $+1.70$ & $+0.22$ & $0.0964$ & $33/27$ \\
-\texttt{adv\_1e5}: Best $\to$ Final & Adv   & $-0.0000$ & $[-0.0002, +0.0001]$ & $-0.51$ & $-0.07$ & $0.6119$ & $32/28$ \\
-\texttt{adv\_1e5}: Best $\to$ Final & Gap   & $-0.0001$ & $[-0.0002, +0.0001]$ & $-0.90$ & $-0.12$ & $0.3825$ & $28/32$ \\
+Adv ($10^{-5}$): Best $\to$ Final & Clean & $0.0000$ & $[0.0000, +0.0001]$ & $+1.70$ & $+0.22$ & $0.0964$ & $33/27$ \\
+Adv ($10^{-5}$): Best $\to$ Final & Adv   & $0.0000$ & $[-0.0002, +0.0001]$ & $-0.51$ & $-0.07$ & $0.6119$ & $32/28$ \\
+Adv ($10^{-5}$): Best $\to$ Final & Gap   & $-0.0001$ & $[-0.0002, +0.0001]$ & $-0.90$ & $-0.12$ & $0.3825$ & $28/32$ \\
 \midrule
-\texttt{adv\_5e5}: Best $\to$ Final & Clean & $\mathbf{+0.0105}$ & $[+0.0094, +0.0117]$ & $+17.70$ & $+2.29$ & $\mathbf{<0.0001}$ & $\mathbf{60/0}$ \\
-\texttt{adv\_5e5}: Best $\to$ Final & Adv   & $\mathbf{+0.0096}$ & $[+0.0081, +0.0112]$ & $+11.86$ & $+1.53$ & $\mathbf{<0.0001}$ & $\mathbf{58/2}$ \\
-\texttt{adv\_5e5}: Best $\to$ Final & Gap   & $\mathbf{-0.0009}$ & $[-0.0021, +0.0002]$ & $-1.51$ & $-0.19$ & $0.1373$ & $\mathbf{19/41}$ \\
+Adv ($5\times 10^{-5}$): Best $\to$ Final & Clean & $\mathbf{+0.0105}$ & $[+0.0094, +0.0117]$ & $+17.70$ & $+2.29$ & $\mathbf{<0.0001}$ & $\mathbf{60/0}$ \\
+Adv ($5\times 10^{-5}$): Best $\to$ Final & Adv   & $\mathbf{+0.0096}$ & $[+0.0081, +0.0112]$ & $+11.86$ & $+1.53$ & $\mathbf{<0.0001}$ & $\mathbf{58/2}$ \\
+Adv ($5\times 10^{-5}$): Best $\to$ Final & Gap   & $\mathbf{-0.0009}$ & $[-0.0021, +0.0002]$ & $-1.51$ & $-0.19$ & $0.1373$ & $\mathbf{19/41}$ \\
 \midrule
-\texttt{clean\_5e5}: Best $\to$ Final & Clean & $+0.0081$ & $[+0.0075, +0.0088]$ & $+24.01$ & $+3.10$ & $<0.0001$ & $60/0$ \\
-\texttt{clean\_5e5}: Best $\to$ Final & Adv   & $+0.0020$ & $[+0.0002, +0.0040]$ & $+2.08$ & $+0.27$ & $0.0431$ & $40/20$ \\
-\texttt{clean\_5e5}: Best $\to$ Final & Gap   & $-0.0061$ & $[-0.0081, -0.0040]$ & $-5.91$ & $-0.76$ & $<0.0001$ & $9/51$ \\
+Clean ($5\times 10^{-5}$): Best $\to$ Final & Clean & $+0.0081$ & $[+0.0075, +0.0088]$ & $+24.01$ & $+3.10$ & $<0.0001$ & $60/0$ \\
+Clean ($5\times 10^{-5}$): Best $\to$ Final & Adv   & $+0.0020$ & $[+0.0002, +0.0040]$ & $+2.08$ & $+0.27$ & $0.0431$ & $40/20$ \\
+Clean ($5\times 10^{-5}$): Best $\to$ Final & Gap   & $-0.0061$ & $[-0.0081, -0.0040]$ & $-5.91$ & $-0.76$ & $<0.0001$ & $9/51$ \\
 \midrule
-\texttt{adv\_1e5\_final} $\to$ \texttt{adv\_5e5\_final} & Clean & $+0.0137$ & $[+0.0121, +0.0153]$ & $+16.67$ & $+2.15$ & $<0.0001$ & $59/1$ \\
-\texttt{adv\_1e5\_final} $\to$ \texttt{adv\_5e5\_final} & Adv   & $+0.0077$ & $[+0.0051, +0.0103]$ & $+5.79$ & $+0.75$ & $<0.0001$ & $50/10$ \\
-\texttt{adv\_1e5\_final} $\to$ \texttt{adv\_5e5\_final} & Gap   & $-0.0060$ & $[-0.0084, -0.0038]$ & $-4.99$ & $-0.64$ & $<0.0001$ & $8/52$ \\
+Adv ($10^{-5}$, Final) $\to$ Adv ($5\times 10^{-5}$, Final) & Clean & $+0.0137$ & $[+0.0121, +0.0153]$ & $+16.67$ & $+2.15$ & $<0.0001$ & $59/1$ \\
+Adv ($10^{-5}$, Final) $\to$ Adv ($5\times 10^{-5}$, Final) & Adv   & $+0.0077$ & $[+0.0051, +0.0103]$ & $+5.79$ & $+0.75$ & $<0.0001$ & $50/10$ \\
+Adv ($10^{-5}$, Final) $\to$ Adv ($5\times 10^{-5}$, Final) & Gap   & $-0.0060$ & $[-0.0084, -0.0038]$ & $-4.99$ & $-0.64$ & $<0.0001$ & $8/52$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -193,7 +195,7 @@ Comparison ($A \to B$) & Metric & $\Delta\,(B{-}A)$ & $95\%$ Bootstrap CI & Pair
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/paper/fig2_decomposition_heldout.png}
-\caption{Held-out test loss decomposition ($N=60$ unseen clips, 3 seeds). \textbf{Left:} Stacked clean loss (blue) and adversarial perturbation gap $\mathcal{L}_{\mathrm{adv}} - \mathcal{L}_{\mathrm{clean}}$ (red). \textbf{Right:} Paired \texttt{Final - Best} differences with $95\%$ bootstrap CIs. Under \texttt{Adv 1e-5}, all three deltas sit tightly on zero. Under \texttt{Adv 5e-5}, $\Delta_{\mathrm{adv}} = +0.0096$ tracks clean drift ($\Delta_{\mathrm{clean}} = +0.0105$), while $\Delta_{\mathrm{gap}} = -0.0009$ straddles zero.}
+\caption{Held-out test loss decomposition ($N=60$ unseen clips, 3 seeds). \textbf{Left:} Stacked clean loss (blue) and perturbation gap $G = \mathcal{L}_{\mathrm{adv}} - \mathcal{L}_{\mathrm{clean}}$ (orange). \textbf{Right:} Paired \texttt{Final - Best} differences with $95\%$ bootstrap CIs for clean and adversarial runs (blue square: $\Delta_{\mathrm{clean}}$; red circle: $\Delta_{\mathrm{adv}}$; orange diamond: $\Delta_{\mathrm{gap}}$). Under Adv ($10^{-5}$), all three deltas sit on zero. Under Adv ($5\times 10^{-5}$), $\Delta_{\mathrm{adv}} = +0.0096$ tracks clean drift ($\Delta_{\mathrm{clean}} = +0.0105$), while $\Delta_{\mathrm{gap}} = -0.0009$ straddles zero.}
 \label{fig:decomposition}
 \end{figure}
 
@@ -202,14 +204,14 @@ Comparison ($A \to B$) & Metric & $\Delta\,(B{-}A)$ & $95\%$ Bootstrap CI & Pair
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/paper/fig3_probe_and_embedding.png}
-\caption{Downstream ridge linear-probe accuracy and latent embedding stability on held-out test ($60$ clips, 3 seeds $\pm 1$ SD). \textbf{Left:} Under \texttt{Adv 1e-5}, clean probe accuracy improves from $86.7\%$ to $91.7\%$ while transfer accuracy jumps from $61.7\%$ to $86.7\%$. Under \texttt{Adv 5e-5}, direct PGD-20 probe accuracy increases from $46.7\%$ (best) to $54.4\%$ (final) with clean accuracy intact ($87.2\% \to 88.3\%$). \textbf{Right:} Direct embedding PGD-20 $L_2$ drift falls $\sim 21\times$ relative to pretrained/clean models and tightens further from $0.408$ to $0.317$ between best and final stress checkpoints.}
+\caption{Downstream ridge linear-probe accuracy and latent embedding stability on held-out test ($60$ clips, 3 seeds $\pm 1$ SD; selected clean fine-tuning checkpoints are shown for readability, with full values in Table~\ref{tab:heldout}). \textbf{Left:} Under Adv ($10^{-5}$), clean probe accuracy improves from $86.7\%$ to $91.7\%$ while transfer accuracy jumps from $61.7\%$ to $86.7\%$. Under Adv ($5\times 10^{-5}$), direct PGD-20 probe accuracy increases from $46.7\%$ (best) to $54.4\%$ (final) with clean accuracy intact ($87.2\% \to 88.3\%$). \textbf{Right:} Direct embedding PGD-20 $L_2$ drift falls $\sim 21\times$ relative to pretrained/clean models and tightens further from $0.408$ to $0.317$ between best and final stress checkpoints.}
 \label{fig:probe}
 \end{figure}
 
-Downstream and geometric diagnostics (Table~\ref{tab:heldout}, Figure~\ref{fig:probe}) rule out representational collapse or hidden robustness loss during the \texttt{lr5e5} post-peak interval:
+Downstream and geometric diagnostics (Table~\ref{tab:heldout}, Figure~\ref{fig:probe}) rule out representational collapse or hidden robustness loss during the $5\times 10^{-5}$ post-peak interval:
 \begin{itemize}
-  \item \textbf{Improved clean and transfer probe utility:} At \texttt{lr1e5}, adversarial fine-tuning raises clean ridge-probe accuracy on all three seeds from $86.7\%$ ($52/60$) to $91.7 \pm 0.0\%$ ($55/60$ on $3/3$ seeds at best; $91.1 \pm 1.0\%$ final), surpassing clean fine-tuning ($87.2 \pm 1.0\%$), while native PGD-20 transfer probe accuracy jumps from $61.7\%$ to $86.7 \pm 1.7\%$.
-  \item \textbf{Continuing robustness gains under stress (\texttt{lr5e5}):} Even as masked prediction loss climbs from $0.5961$ to $0.6057$, direct PGD-20 linear-probe accuracy \emph{improves} across all three seeds from $46.7 \pm 4.4\%$ to $54.4 \pm 2.5\%$ (vs.\ $0.0\%$ for pretrained and clean-finetuned models), clean probe accuracy stays healthy ($87.2 \pm 2.5\% \to 88.3 \pm 0.0\%$), embedding $L_2$ shift under direct PGD-20 tightens from $0.408 \pm 0.065$ to $0.317 \pm 0.026$ (nearly $21\times$ lower than pretrained $6.573$), and covariance effective rank remains non-collapsed at $28.50 \pm 0.08$.
+  \item \textbf{Improved clean and transfer probe utility:} At $10^{-5}$, adversarial fine-tuning raises clean ridge-probe accuracy on all three seeds from $86.7\%$ ($52/60$) to $91.7 \pm 0.0\%$ ($55/60$ at best; $91.1 \pm 1.0\%$ final), surpassing clean fine-tuning ($87.2 \pm 1.0\%$). Transfer probe accuracy under native PGD-20 jumps from $61.7\%$ to $86.7 \pm 1.7\%$.
+  \item \textbf{Continuing robustness gains under high-LR stress ($5\times 10^{-5}$):} Even as masked prediction loss climbs from $0.5961$ to $0.6057$, direct PGD-20 linear-probe accuracy \emph{improves} across all three seeds from $46.7 \pm 4.4\%$ to $54.4 \pm 2.5\%$ (vs.\ $0.0\%$ for pretrained and clean-finetuned models), while clean probe accuracy remains stable ($87.2 \pm 2.5\%$ to $88.3 \pm 0.0\%$). At the same time, embedding $L_2$ shift under direct PGD-20 tightens from $0.408 \pm 0.065$ to $0.317 \pm 0.026$, nearly $21\times$ lower than the pretrained value of $6.573$. Covariance effective rank stays high at $28.50 \pm 0.08$ (near pretrained $31.57$), showing no feature collapse.
 \end{itemize}
 
 \subsection{Attack Validity and Per-Clip Mechanism}
@@ -217,29 +219,31 @@ Downstream and geometric diagnostics (Table~\ref{tab:heldout}, Figure~\ref{fig:p
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/paper/fig4_attack_hierarchy_and_per_clip.png}
-\caption{\textbf{Left:} Attack-strength hierarchy across $N=60$ test clips, showing strict monotonic ordering from clean through random noise, FGSM, PGD-20, and PGD-50/EOT-8. \textbf{Right:} Per-clip \texttt{Final - Best} clean drift ($\Delta_{\mathrm{clean}}$) vs.\ adversarial change ($\Delta_{\mathrm{adv}}$) for \texttt{Adv 5e-5}; $60/60$ clips drift positively on clean inputs and $41/60$ lie below $y=x$ (contracting perturbation gap).}
+\caption{\textbf{Left:} Attack-strength hierarchy across $N=60$ test clips, showing strict monotonic ordering from clean through random noise, FGSM, PGD-20, and PGD-50/EOT-8. \textbf{Right:} Per-clip \texttt{Final - Best} clean drift ($\Delta_{\mathrm{clean}}$) vs.\ adversarial change ($\Delta_{\mathrm{adv}}$) for Adv ($5\times 10^{-5}$); $60/60$ clips drift positively on clean inputs and $41/60$ lie below $y=x$ (contracting perturbation gap).}
 \label{fig:validity}
 \end{figure}
 
-Strict attack-strength ordering ($\mathcal{L}_{\mathrm{clean}} < \mathcal{L}_{\mathrm{FGSM}} < \mathcal{L}_{\mathrm{PGD\text{-}20}}$ and $\mathcal{L}_{\mathrm{rand}} \le \mathcal{L}_{\mathrm{FGSM}}$; plus $\mathcal{L}_{\mathrm{PGD\text{-}20}} < \mathcal{L}_{\mathrm{PGD\text{-}50/EOT\text{-}8}}$ where evaluated) holds across all $25/25$ checkpoints. Under the heavy PGD-50/EOT-8 ($K_a=8, K_s=4$) convergence audit (Figure~\ref{fig:validity}, left), pretrained loss reaches $0.7222$, whereas adversarial fine-tuning (\texttt{lr1e5}, seed~11, best) achieves $0.6077$ and adversarial fine-tuning (\texttt{lr5e5}, seed~11, final) achieves $0.6096$, confirming genuine perturbation robustness without obfuscated gradients. Figure~\ref{fig:validity} (right) visualizes every unseen clip for \texttt{Adv 5e-5}: clean drift is universal ($60/60$ clips), pulling adversarial loss upward ($58/60$ clips), yet $41/60$ clips fall below the identity diagonal $y=x$, directly illustrating perturbation-gap contraction beneath clean target-alignment drift.
+Strict attack-strength ordering ($\mathcal{L}_{\mathrm{clean}} < \mathcal{L}_{\mathrm{FGSM}} < \mathcal{L}_{\mathrm{PGD\text{-}20}}$ and $\mathcal{L}_{\mathrm{rand}} \le \mathcal{L}_{\mathrm{FGSM}}$, plus $\mathcal{L}_{\mathrm{PGD\text{-}20}} < \mathcal{L}_{\mathrm{PGD\text{-}50/EOT\text{-}8}}$ where evaluated) holds across all $25/25$ checkpoints. Under the stronger PGD-50/EOT-8 ($K_a=8, K_s=4$) evaluation (Figure~\ref{fig:validity}, left), pretrained loss reaches $0.7222$. In contrast, Adv ($10^{-5}$, seed~11, best) achieves $0.6077$ and Adv ($5\times 10^{-5}$, seed~11, final) achieves $0.6096$, confirming genuine perturbation robustness without obfuscated gradients. Figure~\ref{fig:validity} (right) visualizes every unseen clip for Adv ($5\times 10^{-5}$): clean drift is universal ($60/60$ clips), pulling adversarial loss upward ($58/60$ clips), yet $41/60$ clips fall below the identity diagonal $y=x$, directly illustrating perturbation-gap contraction beneath clean target-alignment drift.
 
 \section{Discussion}
 
-Why does V-JEPA~2 behave differently from supervised classifiers under prolonged adversarial optimization? In cross-entropy classification~\cite{rice2020overfitting}, clean logits are already near-saturated around discrete one-hot targets, so excess optimization primarily sharpens or memorizes training perturbations near decision boundaries, widening the vulnerability margin on unseen examples. By contrast, in fixed-target masked latent prediction, the trainable context encoder and predictor continue fitting small-sample training mask geometries ($100$ clips) toward a rigid target space $f_{\bar{\theta}}$. Under mild adaptation (\texttt{lr1e5}), this movement stays near the pretrained clean manifold ($+0.0021$ clean loss) while smoothing local input sensitivity ($L_2$ drift $6.573 \to 0.634$). Under aggressive optimization (\texttt{lr5e5}), the predictor and encoder drift away from unseen clean target alignments regardless of whether training includes attacks ($\Delta_{\mathrm{clean}} = +0.0105$ adversarial vs.\ $+0.0081$ clean), inflating $\mathcal{L}_{\mathrm{adv}} = \mathcal{L}_{\mathrm{clean}} + \Delta_{\mathrm{pert}}$ even as Lipschitz-like perturbation sensitivity continues shrinking ($0.408 \to 0.317$, direct probe $46.7\% \to 54.4\%$). Practically, early stopping on total validation adversarial loss remains useful when clean latent prediction fidelity is critical, whereas monitoring $\Delta_{\mathrm{pert}} = \mathcal{L}_{\mathrm{adv}} - \mathcal{L}_{\mathrm{clean}}$ separately prevents misdiagnosing clean overfitting as collapsing robustness.
+The difference between V-JEPA~2 and supervised classifiers comes down to how clean loss behaves under prolonged optimization. In cross-entropy classification~\cite{rice2020overfitting}, clean logits are already near-saturated around discrete one-hot targets, so excess optimization primarily sharpens or memorizes training perturbations near decision boundaries, widening the vulnerability margin on unseen examples. By contrast, in fixed-target masked latent prediction, the trainable context encoder and predictor continue fitting small-sample training mask geometries ($100$ clips) toward a rigid target space $f_{\bar{\theta}}$. Under mild adaptation ($10^{-5}$), this movement stays close to the pretrained clean manifold ($+0.0021$ clean loss) while smoothing local input sensitivity ($L_2$ drift $6.573 \to 0.634$), and even lifts clean linear-probe accuracy slightly above clean fine-tuning ($91.7\%$ vs.\ $87.2\%$, or 3 additional clips on $N=60$). Under aggressive optimization ($5\times 10^{-5}$), the predictor and encoder drift away from unseen clean target alignments regardless of whether training includes attacks ($\Delta_{\mathrm{clean}} = +0.0105$ adversarial vs.\ $+0.0081$ clean). By Eq.~\eqref{eq:decomp}, this clean drift inflates $\mathcal{L}_{\mathrm{adv}} = \mathcal{L}_{\mathrm{clean}} + G$ even as local input sensitivity continues shrinking ($0.408 \to 0.317$, direct probe $46.7\% \to 54.4\%$).
+
+Practically, early stopping on total validation adversarial loss remains useful when clean latent prediction fidelity is critical. Tracking the perturbation gap $G = \mathcal{L}_{\mathrm{adv}} - \mathcal{L}_{\mathrm{clean}}$ alongside geometric and probe metrics separately prevents misdiagnosing clean overfitting as collapsing robustness.
 
 \section{Limitations and Threats to Validity}
 
 \begin{enumerate}
   \item \textbf{Frozen target encoder.} Fixing $f_{\bar{\theta}}$ cleanly separates context-predictor adaptation from representation drift, so our results do not establish whether EMA teacher updates used in full V-JEPA~2 pretraining exhibit identical dynamics.
-  \item \textbf{Adaptation scale and dataset.} Experiments use a 100-clip, 20-class UCF-101 adaptation split and three confirmation seeds under an $\epsilon = 4/255$ threat model; larger adaptation corpora or stronger attack budgets could alter the balance between clean drift and perturbation memorization.
-  \item \textbf{Pretraining overlap.} Because Meta's released \texttt{vitl.pt} checkpoint was pretrained on large-scale web video, overlap with UCF-101 cannot be ruled out, though strict source-group separation isolates adaptation generalization across clips within our study.
-  \item \textbf{Cross-device clean-probe backfill.} Held-out clean probe accuracies were evaluated on Apple M4 Max MPS in \texttt{float32} with \texttt{LinearPatchEmbed3D} after verifying exact \texttt{encoder\_sha256} parity with CUDA checkpoints, rather than inside the original CUDA \texttt{bfloat16} Stage~3 pass.
+  \item \textbf{Adaptation scale and dataset.} Experiments use a 100-clip, 20-class UCF-101 adaptation split, 60 held-out test clips (where 1 clip equals $1.67\%$ probe accuracy), and three confirmation seeds under an $\epsilon = 4/255$ threat model; larger adaptation corpora or stronger attack budgets could alter the balance between clean drift and perturbation memorization.
+  \item \textbf{Pretraining overlap.} Because Meta's released V-JEPA~2 ViT-L/16 checkpoint was pretrained on large-scale web video, overlap with UCF-101 cannot be ruled out, though strict source-group separation isolates adaptation generalization across clips within our study.
+  \item \textbf{Cross-device clean-probe evaluation.} Held-out clean probe accuracies were evaluated in \texttt{float32} on Apple M4 Max MPS rather than inside the \texttt{bfloat16} CUDA test pass, using the identical saved encoder weights.
   \item \textbf{Scope of claims.} Masked latent prediction robustness and linear-probe action accuracy do not by themselves establish robustness for downstream world-model planning or closed-loop control.
 \end{enumerate}
 
 \section{Reproducibility and Compute Accounting}
 
-All experiments pin upstream \texttt{facebookresearch/vjepa2} (commit \texttt{204698b}), the released \texttt{vitl.pt} weights, and our source-group-disjoint UCF-101 split manifests; full SHA-256 checksums for weights, manifests, and all 24 exported Stage~2 checkpoints ($29.15$~GiB) are archived in the public repository at \url{https://github.com/ItsKaiwenDu/vjepa2-robust-overfitting}, and all fine-tuned Stage~1 and Stage~2 checkpoints (both \texttt{.pt} and lossless \texttt{.safetensors}, with \texttt{SHA256SUMS.txt}) are publicly hosted at \url{https://huggingface.co/KaiwenDu/vjepa2-ucf101-robust-overfitting}. Across all 13 RunPod instances (October--December 2026, all deleted), total settled cloud compute spend was \$155.34 (\$155.33 unrounded): \$8.44 across 9 October feasibility and cost-screen pilots (RTX~5090, A40, RTX~PRO~4500~SE, RTX~3090), \$20.25 across 2 November RTX~4090 Stage~1 exploration pods ($20.54$ active GPU-hours), and \$126.65 across 2 December RTX~4090 pods covering Stage~2 confirmation ($70.38$ active GPU-hours across 12 runs) and Stage~3 held-out test evaluation ($60.15$ timed primary+diagnostic GPU-hours, $\sim 63$ wall-clock hours including probe and embedding passes). Total cloud spend remained \$4.66 beneath our \$160 compute cap (\$44.66 beneath the \$200 total study budget), while the local Apple M4 Max MPS clean-probe backfill and statistical analysis incurred zero cloud cost. Analysis scripts (\texttt{score\_clean\_probe.py} and \texttt{analyze\_paper\_results.py}) deterministically reproduce all statistical tables and figures from committed JSON outputs.
+All experiments build on the official V-JEPA~2 implementation~\cite{assran2025vjepa2}, the released ViT-L/16 checkpoint, and our source-group-disjoint UCF-101 split manifests. Exact commit pins, weight and manifest checksums, full split manifests, and deterministic plotting and statistical analysis scripts are archived in the GitHub repository linked in Section~1, and all fine-tuned Stage~1 and Stage~2 checkpoints are hosted in the linked Hugging Face release. Training and test evaluation ran on NVIDIA RTX~4090 cloud GPUs for $151$ active GPU-hours ($20.5$ hours in Stage~1, $70.4$ hours across 12 Stage~2 runs, and $60.2$ hours in Stage~3), at a total cloud spend of approximately \$155 including earlier feasibility pilots.
 
 \bibliographystyle{plain}
 \bibliography{references}
@@ -249,7 +253,7 @@ All experiments pin upstream \texttt{facebookresearch/vjepa2} (commit \texttt{20
 \section{Per-Seed Held-Out Test Replication}
 \label{app:perseed}
 
-Table~\ref{tab:perseed} reports paired \texttt{Final - Best} differences on held-out test ($N=60$ clips) separately for each confirmation seed ($11, 22, 33$), verifying that both baseline stability (\texttt{lr1e5}) and stress clean-drift dominance (\texttt{lr5e5}) replicate in every individual seed.
+Table~\ref{tab:perseed} reports paired \texttt{Final - Best} differences on held-out test ($N=60$ clips) separately for each confirmation seed ($11, 22, 33$), verifying that both baseline stability ($10^{-5}$) and stress clean-drift dominance ($5\times 10^{-5}$) replicate in every individual seed.
 
 \begin{table}[ht!]
 \centering
@@ -261,25 +265,25 @@ Table~\ref{tab:perseed} reports paired \texttt{Final - Best} differences on held
 \toprule
 Regime & Seed & Metric & $\Delta\,(F{-}B)$ & $95\%$ Bootstrap CI & Paired $t$ & Perm $p$ & Clips ($F{>}B / F{<}B$) \\
 \midrule
-\texttt{adv\_1e5} & 11 & Clean & $+0.0000$ & $[+0.0000, +0.0001]$ & $+2.38$ & $0.0191$ & $36/24$ \\
-\texttt{adv\_1e5} & 11 & Adv   & $+0.0001$ & $[-0.0001, +0.0002]$ & $+0.68$ & $0.5082$ & $32/28$ \\
-\texttt{adv\_1e5} & 11 & Gap   & $+0.0000$ & $[-0.0001, +0.0002]$ & $+0.21$ & $0.8313$ & $29/31$ \\
-\texttt{adv\_1e5} & 22 & Clean & $+0.0001$ & $[-0.0000, +0.0002]$ & $+1.77$ & $0.0848$ & $30/30$ \\
-\texttt{adv\_1e5} & 22 & Adv   & $-0.0001$ & $[-0.0005, +0.0002]$ & $-0.81$ & $0.4295$ & $21/39$ \\
-\texttt{adv\_1e5} & 22 & Gap   & $-0.0002$ & $[-0.0005, +0.0001]$ & $-1.28$ & $0.2120$ & $24/36$ \\
-\texttt{adv\_1e5} & 33 & Clean & $-0.0000$ & $[-0.0001, +0.0000]$ & $-1.19$ & $0.2467$ & $27/33$ \\
-\texttt{adv\_1e5} & 33 & Adv   & $-0.0000$ & $[-0.0003, +0.0001]$ & $-0.43$ & $0.6747$ & $22/38$ \\
-\texttt{adv\_1e5} & 33 & Gap   & $-0.0000$ & $[-0.0002, +0.0002]$ & $-0.19$ & $0.8600$ & $28/32$ \\
+Adv ($10^{-5}$) & 11 & Clean & $0.0000$ & $[0.0000, +0.0001]$ & $+2.38$ & $0.0191$ & $36/24$ \\
+Adv ($10^{-5}$) & 11 & Adv   & $+0.0001$ & $[-0.0001, +0.0002]$ & $+0.68$ & $0.5082$ & $32/28$ \\
+Adv ($10^{-5}$) & 11 & Gap   & $0.0000$ & $[-0.0001, +0.0002]$ & $+0.21$ & $0.8313$ & $29/31$ \\
+Adv ($10^{-5}$) & 22 & Clean & $+0.0001$ & $[0.0000, +0.0002]$ & $+1.77$ & $0.0848$ & $30/30$ \\
+Adv ($10^{-5}$) & 22 & Adv   & $-0.0001$ & $[-0.0005, +0.0002]$ & $-0.81$ & $0.4295$ & $21/39$ \\
+Adv ($10^{-5}$) & 22 & Gap   & $-0.0002$ & $[-0.0005, +0.0001]$ & $-1.28$ & $0.2120$ & $24/36$ \\
+Adv ($10^{-5}$) & 33 & Clean & $0.0000$ & $[-0.0001, 0.0000]$ & $-1.19$ & $0.2467$ & $27/33$ \\
+Adv ($10^{-5}$) & 33 & Adv   & $0.0000$ & $[-0.0003, +0.0001]$ & $-0.43$ & $0.6747$ & $22/38$ \\
+Adv ($10^{-5}$) & 33 & Gap   & $0.0000$ & $[-0.0002, +0.0002]$ & $-0.19$ & $0.8600$ & $28/32$ \\
 \midrule
-\texttt{adv\_5e5} & 11 & Clean & $+0.0107$ & $[+0.0094, +0.0122]$ & $+15.12$ & $0.0001$ & $60/0$ \\
-\texttt{adv\_5e5} & 11 & Adv   & $+0.0101$ & $[+0.0084, +0.0117]$ & $+11.58$ & $0.0001$ & $56/4$ \\
-\texttt{adv\_5e5} & 11 & Gap   & $-0.0006$ & $[-0.0016, +0.0004]$ & $-1.27$ & $0.2160$ & $20/40$ \\
-\texttt{adv\_5e5} & 22 & Clean & $+0.0110$ & $[+0.0097, +0.0124]$ & $+15.80$ & $0.0001$ & $59/1$ \\
-\texttt{adv\_5e5} & 22 & Adv   & $+0.0103$ & $[+0.0078, +0.0128]$ & $+8.14$  & $0.0001$ & $55/5$ \\
-\texttt{adv\_5e5} & 22 & Gap   & $-0.0008$ & $[-0.0029, +0.0011]$ & $-0.72$ & $0.5087$ & $28/32$ \\
-\texttt{adv\_5e5} & 33 & Clean & $+0.0099$ & $[+0.0087, +0.0111]$ & $+16.19$ & $0.0001$ & $59/1$ \\
-\texttt{adv\_5e5} & 33 & Adv   & $+0.0085$ & $[+0.0066, +0.0102]$ & $+9.33$  & $0.0001$ & $56/4$ \\
-\texttt{adv\_5e5} & 33 & Gap   & $-0.0014$ & $[-0.0031, -0.0001]$ & $-1.78$ & $0.0505$ & $24/36$ \\
+Adv ($5\times 10^{-5}$) & 11 & Clean & $+0.0107$ & $[+0.0094, +0.0122]$ & $+15.12$ & $<0.0001$ & $60/0$ \\
+Adv ($5\times 10^{-5}$) & 11 & Adv   & $+0.0101$ & $[+0.0084, +0.0117]$ & $+11.58$ & $<0.0001$ & $56/4$ \\
+Adv ($5\times 10^{-5}$) & 11 & Gap   & $-0.0006$ & $[-0.0016, +0.0004]$ & $-1.27$ & $0.2160$ & $20/40$ \\
+Adv ($5\times 10^{-5}$) & 22 & Clean & $+0.0110$ & $[+0.0097, +0.0124]$ & $+15.80$ & $<0.0001$ & $59/1$ \\
+Adv ($5\times 10^{-5}$) & 22 & Adv   & $+0.0103$ & $[+0.0078, +0.0128]$ & $+8.14$  & $<0.0001$ & $55/5$ \\
+Adv ($5\times 10^{-5}$) & 22 & Gap   & $-0.0008$ & $[-0.0029, +0.0011]$ & $-0.72$ & $0.5087$ & $28/32$ \\
+Adv ($5\times 10^{-5}$) & 33 & Clean & $+0.0099$ & $[+0.0087, +0.0111]$ & $+16.19$ & $<0.0001$ & $59/1$ \\
+Adv ($5\times 10^{-5}$) & 33 & Adv   & $+0.0085$ & $[+0.0066, +0.0102]$ & $+9.33$  & $<0.0001$ & $56/4$ \\
+Adv ($5\times 10^{-5}$) & 33 & Gap   & $-0.0014$ & $[-0.0031, -0.0001]$ & $-1.78$ & $0.0505$ & $24/36$ \\
 \bottomrule
 \end{tabular}}
 \end{table}

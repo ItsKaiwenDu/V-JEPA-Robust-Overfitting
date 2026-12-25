@@ -1,39 +1,14 @@
-# Dataset manifests
+# Dataset Manifests
 
-The first prepared manifests are in `ucf101-split1-v1/`: 2,020 training,
-505 validation, and 505 test videos with disjoint source groups. The
-metadata records source hashes, sampling recipe, and held-out groups.
-Full video-content integrity remains unchecked. See
-[the preparation guide](../../docs/data_and_attacks.md).
+Two tracked, checksum-pinned UCF-101 split-1 manifest sets live here:
 
-Use `train.csv`, `validation.csv`, and `test.csv`, plus `metadata.json` for the
-split recipe and checksums. The minimum per-video fields are:
+- **`ucf101-split1-v1/`** — Parent source-group-disjoint split (2,020 train / 505 validation / 505 test across 101 classes, manifest seed `20261016`). Verified at runtime during staged manifest replay.
+- **`ucf101-staged-20x5-v1/`** — Production 20-class source-group-disjoint study split (100 train / 20 train monitor / 20 exploration validation / 20 confirmation validation / 60 held-out test, seed `20261020`).
+
+Each CSV uses dataset-relative paths with columns:
 
 ```text
 video_id,relative_path,class_id,source_group_id
 ```
 
-`source_group_id` includes the class and original group identifier so group
-numbers from different classes are not conflated. Record exact temporal
-sampling and preprocessing in the preparation metadata or an associated
-clip manifest. File paths are relative to the dataset root.
-
-Before freezing manifests:
-
-- Confirm official split-1 membership and hold out validation groups first.
-- Exclude all validation-group videos from the training candidate pool.
-- Check video IDs, source groups, and content duplicates across splits.
-- Verify class counts and log unreadable/excluded videos without silently
-  replacing them differently for different training seeds.
-- Record manifest seed 20261016 and SHA-256 hashes; reuse the files for all seeds.
-
-Any later change creates a new protocol/manifest version. Keep per-machine
-path maps in `*.local.*` files, which are ignored.
-
-The October 20 [staged proposal](../../docs/budget_study_plan.md) is exported
-in `ucf101-staged-20x5-v1/`, with seed 20261020 and exact replay against the
-proposal. Original CSVs remain unchanged. All 100 training and 20 exploration
-clips passed deterministic re-decoding and exact-hash duplicate checks; the
-20-clip monitor reuses training pixels. Confirmation/test metadata is present,
-but their pixels remain unopened. Near-duplicate review and protocol freezing
-are pending. See [staged preparation](../../docs/staged_data_and_evaluation.md).
+`source_group_id` combines the class name and original UCF-101 video group so clips from the same source recording never cross splits. Do not modify tracked manifest CSVs or `metadata.json` files — `datasets/staged_files.py` verifies exact SHA-256 replay against [`configs/budget_study_plan.yaml`](../../configs/budget_study_plan.yaml) and [`report/checks/2026-10-20-staged-study-projection.json`](../../report/checks/2026-10-20-staged-study-projection.json).

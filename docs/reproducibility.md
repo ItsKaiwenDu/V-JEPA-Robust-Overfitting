@@ -1,89 +1,32 @@
-# Reproducibility and artifacts
+# Reproducibility and Artifacts
 
-## Before a confirmatory run
+## Provenance & Controls
 
-Record the project Git commit and any uncommitted diff, the upstream Meta
-commit, checkpoint SHA-256, resolved configuration and its hash, data
-manifest hash, preprocessing version, all random seeds, software versions,
-and GPU model/VRAM. Record the fixed-target protocol explicitly.
+Every training run records its resolved configuration, upstream commit pin (`204698b45b3712590f06245fbfba32d3be539812`), checkpoint paths, data manifest hashes, random seeds, precision policy (`bfloat16` autocast + TF32), and per-epoch metrics.
 
-Save the exact environment after the CUDA pilot. `requirements.txt` currently
-describes only scaffold dependencies and is not an experiment lockfile.
+- **Fixed-target protocol:** `target_encoder` stays frozen (`requires_grad=False`, `eval()`, clean inputs) across all training and evaluation runs. Only `encoder` and `predictor` are updated.
+- **Checksum-pinned manifests:** Source-group-disjoint UCF-101 split manifests under `data/manifests/ucf101-staged-20x5-v1/` are verified against deterministic proposal replay and SHA-256 checksums (`datasets/staged_files.py`, `datasets/staged_preparation.py`).
+- **Fresh adversaries & separate mask banks:** Evaluation generates fresh PGD adversaries per checkpoint on attack masks ($K_a = 4$, or $K_a = 8$ for convergence audits) and scores loss on independent unseen scoring masks ($K_s = 4$).
 
-## Directory contract
-
-Use the same run name across these locations:
+## Directory Contract
 
 ```text
-checkpoints/<condition>/[diagnostic/]<run-name>/
-runs/<condition>/[diagnostic/]<run-name>/
-report/<condition>/[diagnostic/]<run-name>/
+checkpoints/<condition>/<run-name>/   # latest.pt, best.pt, final.pt (gitignored)
+runs/<condition>/<run-name>/          # config_resolved.json, metrics.jsonl, summary.json (gitignored)
+runs/test_eval/                       # test_summary.json, clean_probe_mps.json, per_checkpoint/*.json (gitignored)
+report/figures/<phase>/               # summary_table.{md,csv}, training_curves.svg, overfitting_gap.svg
+report/figures/paper/                 # fig1–fig4 SVGs and 3× PNGs
+report/tables/test_eval/              # paper_summary.{md,csv}, paired_stats.{md,json}, test_summary.{md,csv}
 ```
 
-Examples are `adversarial-finetune/seed-0/` and
-`clean-finetune/diagnostic/seed-0/`. Use a new name for every rerun or protocol
-change. Diagnostics never overwrite main-study runs. Keep the frozen
-reference at `pretrained/reference/`.
+Use `--resume` to continue an interrupted run from atomic `latest.pt` checkpoints, or choose a distinct `--run-name` so existing runs are never overwritten.
 
-The future runner will save these artifacts:
+## Split & Selection Discipline
 
-| Artifact | Location | Contents |
-| --- | --- | --- |
-| `config.resolved.yaml` | Run directory | Actual settings used, including resolved local runtime choices |
-| `metadata.json` | Run directory | Provenance, seeds, device, environment, and start/end status |
-| `metrics.jsonl` | Run directory | Epoch/step, split, loss, attack settings, elapsed time |
-| Epoch weights and resume state | Checkpoint directory | Model/optimizer/scheduler/scaler/RNG state as appropriate |
-| `evaluation_results.csv` | Curated report run | Checkpoint, split, attack ID, metrics, sample counts |
-| Per-video evaluation records | Run directory | Video/group ID, checkpoint, attack ID, measured outcomes |
-| Figures and summary | Curated report run / `overall/` | Verified per-seed and aggregate results |
+1. **Stage 1 (Exploration):** Seed `0` on `exploration_validation` (20 clips) to lock optimization settings and identify the high-LR stress regime (`5e-5`, 50 epochs).
+2. **Stage 2 (Confirmation):** Seeds `11, 22, 33` on the previously unopened `confirmation_validation` split (20 clips), saving both `best.pt` (minimum validation PGD-20 loss) and `final.pt`.
+3. **Stage 3 (Locked Test):** Single pass over all 25 unique checkpoints on the previously unopened `test` split (60 clips), followed by paired bootstrap/permutation testing (`scripts/analyze_paper_results.py`, fixed RNG seed `20261212`).
 
-These filenames document planned interfaces; writers are not implemented.
-An attack ID must resolve to norm, epsilon, step size, iterations, restarts,
-objective, mask generation, precision, and candidate-selection rules. Do
-not mix results with different attack definitions under one CSV label.
+## Published Checkpoints
 
-## Split and selection discipline
-
-Track source-group-separated manifests with repository-relative or
-dataset-relative paths. Keep machine-specific path maps local. Reuse the
-same manifests across training seeds. Detect duplicate files and group
-overlap before training.
-
-Record the selected epoch from validation and the selection rule before
-final test evaluation. Fit probes using training labels and freeze probe
-choices through validation. Separate monitoring, attack calibration,
-checkpoint selection, and final test results in records and figure labels.
-
-## Reporting
-
-Show every training seed. Report losses in their defined units, accuracies
-as fractions or explicitly labeled percentages, and accuracy gaps in
-percentage points. A positive native-loss gap is final minus selected-best.
-Bootstrap by source-video group, not by independently sampled clips from
-the same source.
-
-Record completed, interrupted, failed, and excluded runs with reasons. Do
-not replace missing measurements with zeros or omit unsuccessful runs from
-the progress log. A low prediction loss does not by itself establish useful
-representations; inspect downstream behavior and collapse indicators.
-
-## Git and storage
-
-Commit source, configs, relative-path manifests, notes, and small curated
-reports. Keep videos, cached features, model weights, raw logs, and credentials
-out of Git. Preserve external artifact locations and hashes in the report
-when those artifacts are eventually released.
-
-Export needed artifacts before terminating a rental instance. Count file
-transfer, checkpoint storage, and idle time in the budget. Neither result
-hosting nor a public artifact release has been configured yet.
-
-## Implemented diagnostic records (October 20)
-
-The table above remains a proposed report-export interface. Actual bounded
-workflows now write `workflow.json`, checksum-bound per-clip `evaluation.json`,
-`calibration.json`, checkpoint `manifest.json`, and feature/probe files plus
-`summary.json`. They preserve source/data/runtime identity. Explicit in-place
-recovery of the new workflow is distinct from a rerun; current receipt paths
-require the same absolute artifact locations. See
-[workflow diagnostics](workflow_diagnostics.md) for exact behavior and limits.
+All Stage 1 (`seed-0` `best`) and Stage 2 (`seed-{11,22,33}` `best` and `final`) weights are archived in both `.pt` and `.safetensors` formats with `SHA256SUMS.txt` at [`KaiwenDu/vjepa2-ucf101-robust-overfitting`](https://huggingface.co/KaiwenDu/vjepa2-ucf101-robust-overfitting).

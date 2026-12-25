@@ -30,47 +30,47 @@
 <line x1="68" y1="82" x2="68" y2="336" stroke="#6b7280" stroke-width="1.2"/>
 <text x="20" y="209" text-anchor="middle" transform="rotate(-90 20 209)" class="axis-label">Held-Out Test L1 Loss</text>
 <rect x="78.0" y="234.7" width="34" height="101.3" fill="#3b82f6" fill-opacity="0.88"/>
-<rect x="78.0" y="110.7" width="34" height="124.0" fill="#ef4444" fill-opacity="0.88"/>
+<rect x="78.0" y="110.7" width="34" height="124.0" fill="#f59e0b" fill-opacity="0.90"/>
 <text x="95" y="105.7" text-anchor="middle" class="val-label">0.6774</text>
 <text x="95" y="350" text-anchor="middle" class="tick">Pre</text>
 <text x="95" y="362" text-anchor="middle" class="tick">trained</text>
 <rect x="129.0" y="254.3" width="34" height="81.7" fill="#3b82f6" fill-opacity="0.88"/>
-<rect x="129.0" y="135.6" width="34" height="118.7" fill="#ef4444" fill-opacity="0.88"/>
+<rect x="129.0" y="135.6" width="34" height="118.7" fill="#f59e0b" fill-opacity="0.90"/>
 <text x="146" y="130.6" text-anchor="middle" class="val-label">0.6578</text>
 <text x="146" y="350" text-anchor="middle" class="tick">Clean</text>
 <text x="146" y="362" text-anchor="middle" class="tick">1e-5 (B)</text>
 <rect x="174.0" y="254.5" width="34" height="81.5" fill="#3b82f6" fill-opacity="0.88"/>
-<rect x="174.0" y="133.5" width="34" height="121.0" fill="#ef4444" fill-opacity="0.88"/>
+<rect x="174.0" y="133.5" width="34" height="121.0" fill="#f59e0b" fill-opacity="0.90"/>
 <text x="191" y="128.5" text-anchor="middle" class="val-label">0.6594</text>
 <text x="191" y="350" text-anchor="middle" class="tick">Clean</text>
 <text x="191" y="362" text-anchor="middle" class="tick">1e-5 (F)</text>
 <rect x="227.0" y="232.0" width="34" height="104.0" fill="#3b82f6" fill-opacity="0.88"/>
-<rect x="227.0" y="211.5" width="34" height="20.5" fill="#ef4444" fill-opacity="0.88"/>
+<rect x="227.0" y="211.5" width="34" height="20.5" fill="#f59e0b" fill-opacity="0.90"/>
 <text x="244" y="206.5" text-anchor="middle" class="val-label">0.5980</text>
 <text x="244" y="350" text-anchor="middle" class="tick">Adv</text>
 <text x="244" y="362" text-anchor="middle" class="tick">1e-5 (B)</text>
 <rect x="272.0" y="232.0" width="34" height="104.0" fill="#3b82f6" fill-opacity="0.88"/>
-<rect x="272.0" y="211.6" width="34" height="20.4" fill="#ef4444" fill-opacity="0.88"/>
+<rect x="272.0" y="211.6" width="34" height="20.4" fill="#f59e0b" fill-opacity="0.90"/>
 <text x="289" y="206.6" text-anchor="middle" class="val-label">0.5980</text>
 <text x="289" y="350" text-anchor="middle" class="tick">Adv</text>
 <text x="289" y="362" text-anchor="middle" class="tick">1e-5 (F)</text>
 <rect x="325.0" y="238.7" width="34" height="97.3" fill="#3b82f6" fill-opacity="0.88"/>
-<rect x="325.0" y="155.4" width="34" height="83.3" fill="#ef4444" fill-opacity="0.88"/>
+<rect x="325.0" y="155.4" width="34" height="83.3" fill="#f59e0b" fill-opacity="0.90"/>
 <text x="342" y="150.4" text-anchor="middle" class="val-label">0.6422</text>
 <text x="342" y="350" text-anchor="middle" class="tick">Clean</text>
 <text x="342" y="362" text-anchor="middle" class="tick">5e-5 (B)</text>
 <rect x="370.0" y="228.4" width="34" height="107.6" fill="#3b82f6" fill-opacity="0.88"/>
-<rect x="370.0" y="152.8" width="34" height="75.6" fill="#ef4444" fill-opacity="0.88"/>
+<rect x="370.0" y="152.8" width="34" height="75.6" fill="#f59e0b" fill-opacity="0.90"/>
 <text x="387" y="147.8" text-anchor="middle" class="val-label">0.6443</text>
 <text x="387" y="350" text-anchor="middle" class="tick">Clean</text>
 <text x="387" y="362" text-anchor="middle" class="tick">5e-5 (F)</text>
 <rect x="423.0" y="228.0" width="34" height="108.0" fill="#3b82f6" fill-opacity="0.88"/>
-<rect x="423.0" y="214.0" width="34" height="14.0" fill="#ef4444" fill-opacity="0.88"/>
+<rect x="423.0" y="214.0" width="34" height="14.0" fill="#f59e0b" fill-opacity="0.90"/>
 <text x="440" y="209.0" text-anchor="middle" class="val-label">0.5961</text>
 <text x="440" y="350" text-anchor="middle" class="tick">Adv</text>
 <text x="440" y="362" text-anchor="middle" class="tick">5e-5 (B)</text>
 <rect x="468.0" y="214.6" width="34" height="121.4" fill="#3b82f6" fill-opacity="0.88"/>
-<rect x="468.0" y="201.8" width="34" height="12.8" fill="#ef4444" fill-opacity="0.88"/>
+<rect x="468.0" y="201.8" width="34" height="12.8" fill="#f59e0b" fill-opacity="0.90"/>
 <text x="485" y="196.8" text-anchor="middle" class="val-label">0.6057</text>
 <text x="485" y="350" text-anchor="middle" class="tick">Adv</text>
 <text x="485" y="362" text-anchor="middle" class="tick">5e-5 (F)</text>
@@ -141,10 +141,12 @@
 <line x1="729.8" y1="307" x2="729.8" y2="313" stroke="#d97706" stroke-width="1.6"/>
 <line x1="761.6" y1="307" x2="761.6" y2="313" stroke="#d97706" stroke-width="1.6"/>
 <polygon points="746.0,305.8 750.2,310 746.0,314.2 741.8,310" fill="#d97706"/>
-<rect x="85" y="392" width="12" height="11" fill="#3b82f6" fill-opacity="0.88"/>
-<text x="102" y="401" class="legend">Clean Loss (Stacked / Delta Clean)</text>
-<rect x="330" y="392" width="12" height="11" fill="#ef4444" fill-opacity="0.88"/>
-<text x="347" y="401" class="legend">Perturbation Gap Adv - Clean (Stacked / Delta Adv)</text>
-<polygon points="695,392 700,397.5 695,403 690,397.5" fill="#d97706"/>
-<text x="706" y="401" class="legend">Delta Perturbation Gap (Adv - Clean)</text>
+<rect x="78" y="391" width="12" height="11" fill="#3b82f6" fill-opacity="0.88"/>
+<rect x="95" y="393.5" width="7" height="7" fill="#2563eb"/>
+<text x="108" y="401" class="legend">Clean Loss (Left) / Delta Clean (Right)</text>
+<rect x="372" y="391" width="12" height="11" fill="#f59e0b" fill-opacity="0.90"/>
+<polygon points="394,392.3 398.2,396.5 394,400.7 389.8,396.5" fill="#d97706"/>
+<text x="405" y="401" class="legend">Perturbation Gap (Left) / Delta Gap (Right)</text>
+<circle cx="708" cy="396.5" r="4.0" fill="#dc2626"/>
+<text x="718" y="401" class="legend">Delta PGD-20 Adv Loss (Right)</text>
 </svg>

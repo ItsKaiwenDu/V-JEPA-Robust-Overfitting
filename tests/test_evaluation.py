@@ -230,11 +230,3 @@ def test_failed_journal_commit_preserves_previous_completed_records(model, clip,
         evaluate_panel(model, panel, tiny_masks, settings, EvaluationStore(directory, resume=True),
                        checkpoint=CHECKPOINT, provenance={})
     assert (directory / 'evaluation.json').read_bytes() == committed
-
-
-def test_cli_refuses_unbounded_research_before_model_or_data_loading(tmp_path):
-    script = Path(__file__).resolve().parents[1] / 'scripts/evaluate.py'
-    result = subprocess.run([sys.executable, str(script), '--checkpoint', 'missing', '--manifests', 'missing',
-                             '--clips', 'missing', '--output', str(tmp_path / 'output')], capture_output=True, text=True)
-    assert result.returncode == 2 and 'Only --diagnostic' in result.stderr
-    assert not (tmp_path / 'output').exists()

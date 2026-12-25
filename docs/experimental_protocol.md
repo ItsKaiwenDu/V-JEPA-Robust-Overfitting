@@ -1,16 +1,6 @@
-# Experimental protocol
+# Experimental Protocol
 
-Version 0.3, updated October 17, 2026. **Proposed; not preregistered or validated as a complete study.**
-Numerical defaults live in [configs/study.yaml](../configs/study.yaml).
-
-The latest [October 20 staged proposal](budget_study_plan.md) explicitly narrows
-the scope after the RTX 5090 measurements. It has not replaced this larger
-draft or frozen a new protocol.
-
-The October 19 [evaluation/compute proposal](evaluation_compute_plan.md)
-adds a reviewable schedule and cost ledger. It is not yet incorporated into
-this protocol or `study.yaml`; in particular, selecting only among scheduled
-strong-evaluation epochs would change the selection scope below.
+This document defines the fixed-target V-JEPA 2 adversarial fine-tuning protocol. Production hyperparameters live in [`configs/experiment_v1.yaml`](../configs/experiment_v1.yaml) (baseline `encoder_lr = 1e-5`, 30 epochs) and [`configs/experiment_v1_stress_lr5e5.yaml`](../configs/experiment_v1_stress_lr5e5.yaml) (high-LR stress `encoder_lr = 5e-5`, 50 epochs). The original 101-class and staged-subset reference configurations are preserved in [`configs/study.yaml`](../configs/study.yaml) and [`configs/budget_study_plan.yaml`](../configs/budget_study_plan.yaml).
 
 ## Question and scope
 
@@ -24,16 +14,13 @@ weight shapes. Missing or reinitialized trained layers are a failed loading
 check, not an acceptable silent fallback. Record the upstream commit and
 checkpoint SHA-256 before results are interpreted.
 
-The source revision is now pinned in the study configuration. The integration
-retains all ten predictor mask tokens found in the released checkpoint's
-metadata. Both mask families use token index 0 for our single sequence-length
-group, following the upstream wrapper. Input normalization uses mean
-`[0.485, 0.456, 0.406]` and standard deviation `[0.229, 0.224, 0.225]` inside
-the differentiable pixel path. Small local fixtures test these operations;
-the full pretrained CPU and MPS smoke tests pass and the checkpoint hash is
-recorded. The [Mac pilot](../report/checks/2026-10-19-mac-feasibility.md) measures
-updates and primary attack time; complete schedule/cost validation and CUDA
-feasibility remain pending. See [local model checks](smoke_test.md).
+The source revision is pinned to `204698b45b3712590f06245fbfba32d3be539812`.
+The integration retains all ten predictor mask tokens found in the released
+checkpoint's metadata. Both mask families use token index 0 for our single
+sequence-length group, following the upstream wrapper. Input normalization uses
+mean `[0.485, 0.456, 0.406]` and standard deviation `[0.229, 0.224, 0.225]`
+inside the differentiable pixel path. See [setup](setup.md) for environment
+verification and checkpoint sanity checks.
 
 The pretrained target encoder remains fixed for the entire study. Updating
 the context encoder and predictor while freezing targets is a deliberate
@@ -42,24 +29,20 @@ pretraining, V-JEPA 2.1, causal future prediction, or robot planning.
 
 ## Data and preprocessing
 
-Use [UCF101](https://www.crcv.ucf.edu/research/data-sets/ucf101/) official split 1.
-First hold out source-video groups from the official training partition for
-validation. Then sample 20 training and 5 validation videos per class, and
-5 test videos per class from the official test partition. No source group
-may cross partitions. Unselected videos in a validation group cannot return
-to training. Use manifest seed 20261016 and share the resulting manifests
-across all training seeds.
+Use [UCF101](https://www.crcv.ucf.edu/research/data-sets/ucf101/) official split 1
+via the source-group-disjoint 20-class staged manifests under
+[`data/manifests/ucf101-staged-20x5-v1/`](../data/manifests/ucf101-staged-20x5-v1/):
+100 training clips (5 per class), 20 exploration validation clips (1 per class),
+20 confirmation validation clips (1 per class), and 60 held-out test clips
+(3 per class). No source video group crosses partitions, and unselected videos
+in a validation group cannot return to training.
 
-Create one deterministic 16-frame, 256 x 256 clip per video and cache its clean
-target features. The proposed [preprocessing recipe](data_and_attacks.md)
-uses a centered 4 FPS window, nearest-frame selection, repeat-last handling
-for short videos, short-side resize, and center crop. Missing AVI timestamps
-are repaired only when every observed timestamp matches the declared
-constant frame rate; every repaired entry is recorded. Eight training clips
-have been decoded and reproduced exactly. Full dataset corruption/duplicate
-checks and target caching remain pending. Freeze the complete preparation
-before confirmatory runs. There is no stochastic image augmentation; masks
-remain stochastic.
+Create one deterministic 16-frame, 256 × 256 clip per video using a centered
+4 FPS window, nearest-frame selection, repeat-last handling for short videos,
+short-side resize, and center crop (`scripts/prepare_staged_clips.py`), and
+cache its clean target features. Missing AVI timestamps are repaired only when
+every observed timestamp matches the declared constant frame rate. There is no
+stochastic image augmentation; masks remain stochastic.
 
 Labels are used for balanced sampling and probes, never for the native
 fine-tuning objective. A held-out adaptation split is not a guarantee that
