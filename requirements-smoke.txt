@@ -1,4 +1,4 @@
-# Install the platform-appropriate torch/torchvision pair first; see docs/smoke_test.md.
+# Install the platform-appropriate torch/torchvision pair first; see docs/setup.md.
 # These versions were exercised by the local Python 3.11 CPU integration checks.
 PyYAML==6.0.3
 numpy==2.4.6

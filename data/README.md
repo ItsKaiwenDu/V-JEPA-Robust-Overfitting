@@ -2,25 +2,17 @@
 
 | Directory | Contents | Git policy |
 | --- | --- | --- |
-| `raw/` | Original UCF101 videos and annotations | Ignored |
-| `processed/` | Deterministic decoded clips | Ignored |
+| `raw/` | Original UCF-101 archive (`UCF101.rar`) and annotations | Ignored |
+| `processed/` | Deterministic decoded 16-frame 256×256 `.pt` clips | Ignored |
 | `features/` | Clean frozen-target feature cache | Ignored |
-| [manifests/](manifests/README.md) | Small split definitions, grouping, checksums, and provenance | Tracked when prepared |
+| [`manifests/`](manifests/README.md) | Source-group-disjoint split manifests, checksums, and provenance | Tracked |
 
-Grouped manifests are prepared in `manifests/ucf101-split1-v1/`. Official
-archives and eight extracted training videos are stored locally under
-`raw/`, with eight deterministic pilot clips under `processed/pilot-train-v1/`.
-Large assets remain ignored. Only those eight training videos have been
-decoded; complete dataset integrity and clean-target feature caching remain pending.
+Use the [official UCF-101 source](https://www.crcv.ucf.edu/research/data-sets/ucf101/) and place `UCF101.rar` at `data/raw/UCF101.rar`. Decode deterministic clips with:
 
-Use the [official UCF101 source](https://www.crcv.ucf.edu/research/data-sets/ucf101/)
-and record archive checksums and annotation versions. Follow the
-[protocol](../docs/experimental_protocol.md) when constructing splits.
+```bash
+make prepare-data PANEL=exploration
+make prepare-data PANEL=confirmation
+make prepare-data PANEL=test
+```
 
-Manifests should identify videos using dataset-relative paths; do not commit
-your username, SSH host, absolute data mount, access token, or video bytes.
-Machine-specific locations belong in ignored `configs/local.yaml`.
-
-Cache keys must include the source video, preprocessing version, clip/frame
-selection, target checkpoint hash, and normalization. Rebuild or invalidate
-the cache when any of those change.
+Follow [`docs/experimental_protocol.md`](../docs/experimental_protocol.md) and [`docs/setup.md`](../docs/setup.md) for data verification details. Machine-specific paths belong in ignored `configs/local.yaml`.

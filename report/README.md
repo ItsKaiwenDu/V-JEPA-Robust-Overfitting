@@ -1,61 +1,28 @@
-# Report and curated results
+# Paper, Figures, and Tables
 
-[main.tex](main.tex) is a LaTeX protocol/report outline, with references in
-[references.bib](references.bib). It contains no results and has not yet been
-compiled. A TeX installation is optional for repository setup.
+This directory contains the compiled research paper, LaTeX source, publication figures, statistical tables, and checksum-pinned data-provenance records.
 
-When TeX is available, compile from this directory:
+## Contents
+
+- [`paper.pdf`](paper.pdf): Compiled research paper (*Robust Overfitting in Adversarial Fine-Tuning of V-JEPA 2*).
+- [`main.tex`](main.tex) & [`references.bib`](references.bib): LaTeX manuscript and BibTeX bibliography.
+- [`figures/paper/`](figures/paper/): Publication SVG and 3× PNG figures included in `main.tex` (regenerated via `scripts/analyze_paper_results.py`).
+- [`figures/exploration/`](figures/exploration/) & [`figures/confirmation/`](figures/confirmation/): Stage 1 and Stage 2 training/validation curves and summary tables (regenerated via `scripts/plot_results.py`).
+- [`tables/test_eval/`](tables/test_eval/): Complete Stage 3 held-out test metrics ([`paper_summary.md`](tables/test_eval/paper_summary.md), [`paper_summary.csv`](tables/test_eval/paper_summary.csv), [`test_summary.md`](tables/test_eval/test_summary.md)) and paired bootstrap/permutation statistics ([`paired_stats.md`](tables/test_eval/paired_stats.md), [`paired_stats.json`](tables/test_eval/paired_stats.json)).
+- [`checks/`](checks/): Checksum-pinned dataset and staged-manifest provenance JSON files verified at runtime by `datasets/staged_files.py` and `datasets/staged_preparation.py` (do not modify).
+
+## Rebuilding the Paper
+
+From the repository root:
 
 ```bash
-latexmk -pdf main.tex
+make paper
 ```
 
-## Result directories
+Or directly inside `report/` with Tectonic or TeX Live:
 
-- `pretrained/`: the common initialization reference.
-- `clean-finetune/`: per-seed and aggregate clean adaptation results.
-- `adversarial-finetune/`: per-seed and aggregate native-loss PGD results.
-- `checks/`: implementation and attack-strength evidence.
-- `figures/` and `tables/`: cross-condition, publication-ready assets.
-
-The condition directories remain placeholders; `checks/` contains curated
-implementation checks and [Mac feasibility evidence](checks/2026-10-19-mac-feasibility.md).
-The [compute projection](checks/2026-10-19-compute-projection.json) is a
-partial planning calculation with explicitly unmeasured costs; it is not a
-cloud benchmark or research result. Its assumptions are in the
-[evaluation proposal](../docs/evaluation_compute_plan.md).
-There are no robust-overfitting findings yet. Use the condition/seed structure
-described in [reproducibility](../docs/reproducibility.md) when actual runs
-exist. Add small, verified CSVs, vector figures, and summaries here; keep raw
-logs, per-video caches, and weights in their ignored storage directories.
-
-## Planned figures
-
-1. Clean/adversarial train and validation loss versus epoch, per seed.
-2. Validation-selected best versus final held-out performance.
-3. Attack-strength, epsilon, and mask-transfer comparisons.
-4. Downstream probe performance and representation-collapse checks.
-
-Show uncertainty and failed/inconclusive findings. Do not create illustrative
-curves that could be mistaken for measurements. The pretrained reference has
-no training trajectory.
-
-The [October 22 shared-forward integration check](checks/2026-10-22-shared-forward-integration.md)
-records exact small-upstream CPU optimizer/workflow recovery and artifact
-precision checks. It is implementation evidence, not pretrained CUDA recovery
-or a robust-overfitting result.
-
-The [fresh shared-forward handoff](checks/2026-10-22-shared-workflow-handoff.md) records package/member/
-upstream/checkpoint/data/wheel verification and extracted CPU fixture results.
-Its execution is now recorded in the [verified CUDA outcome](checks/2026-10-22-shared-forward-cuda-workflow.md):
-436 host tests, representative numerical checks, exact bounded clean/adversarial
-recovery and final controls pass. Research findings and study admission remain pending.
-
-The [October 22 measured budget review](checks/2026-10-22-measured-budget-review.md)
-replaces old timing proxies for the explicit shared-forward candidate. Existing
-20-class and ten-class projections exceed the cap; research remains unadmitted.
-The JSON, offline calculator and targeted tests make the cost counts reproducible.
-
-The [lower-cost benchmark preparation](checks/2026-10-22-lower-cost-benchmark-preparation.md)
-records the user's retained 20-class scope, $0.29/hour A5000 quote, verified
-offline package and CPU checks. GPU execution and new-hardware recovery are pending.
+```bash
+tectonic -X compile main.tex && mv main.pdf paper.pdf
+# or:
+latexmk -pdf main.tex && cp main.pdf paper.pdf
+```

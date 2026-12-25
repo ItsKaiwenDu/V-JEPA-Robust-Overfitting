@@ -1,25 +1,21 @@
 # Repository Structure
 
-The repository keeps reusable model, attack, and dataset code in packages while keeping CLI scripts thin.
+The repository keeps reusable model, attack, and dataset code in packages while keeping CLI scripts thin. Run `make help` in the root directory for shorthand commands.
 
 | Location | Role |
 | --- | --- |
-| `README.md` | Project overview, experiment design, setup, and quickstart commands |
-| `AGENTS.md` | Concise standing rules and current status for AI coding assistants (< 150 lines) |
-| `goals.md` | Research milestones and completion checklist |
-| `progress.md` | Chronological lab notebook with verified evidence and next steps |
-| `setup_lambda_labs.md` | Cloud GPU setup, benchmarking, and launch workflow |
+| `README.md` | Project overview, key findings, experiment design, and quickstart |
+| `Makefile` | Shorthand targets for setup, verification, tests, training, evaluation, analysis, and paper build |
 | `attacks/` | Raw-pixel FGSM/PGD, sequential EOT, embedding-distance, and probe attacks |
-| `configs/` | Production config (`experiment_v1.yaml`) and historical study proposals |
+| `configs/` | Production configs (`experiment_v1*.yaml`) and checksum-pinned manifest specs |
 | `data/` | Tracked split manifests (`data/manifests/`); ignored raw/processed clips |
 | `datasets/` | UCF-101 split parser, deterministic decoder, and staged clip preparation |
-| `docs/` | Experimental protocol, setup, decisions, and reproducibility guides |
+| `docs/` | Experimental protocol, setup, repository structure, and reproducibility guides |
 | `external/` | Pinned Meta V-JEPA 2 checkout (`external/vjepa2/`, gitignored) |
-| `models/` | V-JEPA 2 adapter, production training/eval engine (`experiment.py`), probes, checkpointing |
-| `notes/` | Literature summaries and dated novelty audits |
-| `report/` | Paper LaTeX source (`main.tex`), verified check reports, figures, and tables |
-| `scripts/` | Production runner (`run_experiment.py`), plotting (`plot_results.py`), setup & data prep |
-| `tests/` | Automated CPU/GPU test suite (`pytest`) |
+| `models/` | V-JEPA 2 adapter, training/eval engine (`experiment.py`), probes, checkpointing, HF publishing |
+| `report/` | Compiled paper (`paper.pdf`), LaTeX source (`main.tex`), figures, tables, provenance JSONs |
+| `scripts/` | Production runner (`run_experiment.py`), Stage 3 test eval, analysis, plotting, data prep |
+| `tests/` | Automated CPU/unit test suite (`make test` / `pytest`) |
 | `checkpoints/`, `runs/`, `run_logs/` | Local weights, run metrics, checkpoints, and logs (gitignored) |
 
 ## Run & Result Organization
@@ -27,9 +23,12 @@ The repository keeps reusable model, attack, and dataset code in packages while 
 Experiments follow a `<condition>/<run-name>` layout matching [reproducibility conventions](reproducibility.md):
 
 ```text
-checkpoints/<condition>/<run-name>/   # latest.pt, best.pt, epoch_XXX.pt
+checkpoints/<condition>/<run-name>/   # latest.pt, best.pt, final.pt
 runs/<condition>/<run-name>/          # config_resolved.json, metrics.jsonl, summary.json
-report/figures/<phase>/               # summary_table.md/csv, training_curves.svg, overfitting_gap.svg
+runs/test_eval/                       # test_summary.json, clean_probe_mps.json, per_checkpoint/*.json
+report/figures/<phase>/               # summary_table.{md,csv}, training_curves.svg, overfitting_gap.svg
+report/figures/paper/                 # fig1–fig4 publication SVGs and 3× PNGs
+report/tables/test_eval/              # paper_summary.{md,csv}, paired_stats.{md,json}, test_summary.{md,csv}
 ```
 
 Conditions are `pretrained`, `clean-finetune`, and `adversarial-finetune`. Never overwrite an existing run directory; use `--resume` to continue an interrupted run or pick a distinct `--run-name`.

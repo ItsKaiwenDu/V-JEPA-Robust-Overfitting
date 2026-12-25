@@ -301,7 +301,7 @@ def _render_fig2_decomposition(per_ckpt_dir: Path, paired_stats: dict, out_path:
         h_clean = y_bot - y_clean
         h_gap = y_clean - y_adv
         lines.append(f'<rect x="{cx - bw / 2:.1f}" y="{y_clean:.1f}" width="{bw}" height="{h_clean:.1f}" fill="#3b82f6" fill-opacity="0.88"/>')
-        lines.append(f'<rect x="{cx - bw / 2:.1f}" y="{y_adv:.1f}" width="{bw}" height="{max(0.5, h_gap):.1f}" fill="#ef4444" fill-opacity="0.88"/>')
+        lines.append(f'<rect x="{cx - bw / 2:.1f}" y="{y_adv:.1f}" width="{bw}" height="{max(0.5, h_gap):.1f}" fill="#f59e0b" fill-opacity="0.90"/>')
         lines.append(f'<text x="{cx}" y="{y_adv - 5:.1f}" text-anchor="middle" class="val-label">{adv_m:.4f}</text>')
         lines.append(f'<text x="{cx}" y="{y_bot + 14}" text-anchor="middle" class="tick">{html.escape(l1)}</text>')
         lines.append(f'<text x="{cx}" y="{y_bot + 26}" text-anchor="middle" class="tick">{html.escape(l2)}</text>')
@@ -352,13 +352,15 @@ def _render_fig2_decomposition(per_ckpt_dir: Path, paired_stats: dict, out_path:
             else:
                 lines.append(f'<polygon points="{x_m:.1f},{ym - 4.2} {x_m + 4.2:.1f},{ym} {x_m:.1f},{ym + 4.2} {x_m - 4.2:.1f},{ym}" fill="{col}"/>')
 
-    # Combined legend bottom
-    lines.append('<rect x="85" y="392" width="12" height="11" fill="#3b82f6" fill-opacity="0.88"/>')
-    lines.append('<text x="102" y="401" class="legend">Clean Loss (Stacked / Delta Clean)</text>')
-    lines.append('<rect x="330" y="392" width="12" height="11" fill="#ef4444" fill-opacity="0.88"/>')
-    lines.append('<text x="347" y="401" class="legend">Perturbation Gap Adv - Clean (Stacked / Delta Adv)</text>')
-    lines.append('<polygon points="695,392 700,397.5 695,403 690,397.5" fill="#d97706"/>')
-    lines.append('<text x="706" y="401" class="legend">Delta Perturbation Gap (Adv - Clean)</text>')
+    # Combined legend bottom (distinct colors: blue = clean, orange = gap, red = delta adv)
+    lines.append('<rect x="78" y="391" width="12" height="11" fill="#3b82f6" fill-opacity="0.88"/>')
+    lines.append('<rect x="95" y="393.5" width="7" height="7" fill="#2563eb"/>')
+    lines.append('<text x="108" y="401" class="legend">Clean Loss (Left) / Delta Clean (Right)</text>')
+    lines.append('<rect x="372" y="391" width="12" height="11" fill="#f59e0b" fill-opacity="0.90"/>')
+    lines.append('<polygon points="394,392.3 398.2,396.5 394,400.7 389.8,396.5" fill="#d97706"/>')
+    lines.append('<text x="405" y="401" class="legend">Perturbation Gap (Left) / Delta Gap (Right)</text>')
+    lines.append('<circle cx="708" cy="396.5" r="4.0" fill="#dc2626"/>')
+    lines.append('<text x="718" y="401" class="legend">Delta PGD-20 Adv Loss (Right)</text>')
     lines.append("</svg>")
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -455,12 +457,12 @@ def _render_fig3_probe_and_embedding(per_ckpt_dir: Path, clean_probe: dict, out_
         if t2:
             lines.append(f'<text x="{rx}" y="{y_bot + 26}" text-anchor="middle" class="tick">{html.escape(t2)}</text>')
 
-    lines.append('<rect x="115" y="384" width="12" height="11" fill="#2563eb" fill-opacity="0.88"/>')
-    lines.append('<text x="132" y="393" class="legend">Clean Probe Acc (MPS Eval)</text>')
-    lines.append('<rect x="335" y="384" width="12" height="11" fill="#0ea5e9" fill-opacity="0.88"/>')
-    lines.append('<text x="352" y="393" class="legend">Native Transfer Probe Acc</text>')
-    lines.append('<rect x="550" y="384" width="12" height="11" fill="#10b981" fill-opacity="0.88"/>')
-    lines.append('<text x="567" y="393" class="legend">Direct PGD-20 Probe Acc</text>')
+    lines.append('<rect x="175" y="384" width="12" height="11" fill="#2563eb" fill-opacity="0.88"/>')
+    lines.append('<text x="192" y="393" class="legend">Clean Probe Acc</text>')
+    lines.append('<rect x="355" y="384" width="12" height="11" fill="#0ea5e9" fill-opacity="0.88"/>')
+    lines.append('<text x="372" y="393" class="legend">Native Transfer Probe Acc</text>')
+    lines.append('<rect x="575" y="384" width="12" height="11" fill="#10b981" fill-opacity="0.88"/>')
+    lines.append('<text x="592" y="393" class="legend">Direct PGD-20 Probe Acc</text>')
     lines.append("</svg>")
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

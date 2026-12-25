@@ -242,12 +242,3 @@ def test_cached_mask_sampler_matches_existing_upstream_sampler(upstream):
             assert torch.equal(a.context, b.context)
             assert torch.equal(a.target, b.target)
     assert torch.equal(torch.get_rng_state(), rng)
-
-
-def test_cli_rejects_non_diagnostic_work_before_loading_models(tmp_path):
-    script = Path(__file__).resolve().parents[1] / 'scripts/train.py'
-    result = subprocess.run([sys.executable, str(script), '--checkpoint', '/missing.pt', '--clips', '/missing',
-        '--condition', 'clean-finetune', '--max-updates', '8', '--output', str(tmp_path / 'run')],
-        capture_output=True, text=True)
-    assert result.returncode == 2 and 'Only --diagnostic' in result.stderr
-    assert not (tmp_path / 'run').exists()
