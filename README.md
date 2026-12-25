@@ -1,3 +1,5 @@
+![Banner](assets/banner.jpg)
+
 # V-JEPA 2 Robust Overfitting
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](report/paper.pdf)
@@ -120,6 +122,7 @@ make paper
 ```text
 vjepa2-robust-overfitting/
 ├── .github/workflows/       # CI scaffold and syntax checks
+├── assets/                  # Repository banner image
 ├── attacks/                 # Raw-pixel FGSM/PGD, sequential EOT, embedding & probe attacks
 ├── checkpoints/             # Ignored model weights and training checkpoints
 ├── configs/                 # Production configs (experiment_v1*.yaml) & checksummed manifest specs
