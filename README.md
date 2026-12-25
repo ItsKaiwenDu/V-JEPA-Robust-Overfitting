@@ -1,5 +1,11 @@
 # V-JEPA 2 Robust Overfitting
 
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](report/paper.pdf)
+[![Hugging Face Checkpoints](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Checkpoints-yellow.svg)](https://huggingface.co/KaiwenDu/vjepa2-ucf101-robust-overfitting)
+[![Repository Checks](https://github.com/ItsKaiwenDu/vjepa2-robust-overfitting/actions/workflows/repository-checks.yml/badge.svg)](https://github.com/ItsKaiwenDu/vjepa2-robust-overfitting/actions/workflows/repository-checks.yml)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 **Research question:** During adversarial fine-tuning of V-JEPA 2's native masked latent prediction loss, does performance on unseen videos deteriorate after initially improving, even while adversarial training loss continues to decrease?
 
 This project extends our [previous robust-overfitting study](https://github.com/ItsKaiwenDu/Robust-Overfitting) from supervised image classifiers to self-supervised latent video prediction.
@@ -17,6 +23,9 @@ Across source-group-disjoint UCF-101 splits, three confirmation seeds (`11, 22, 
 - **Attack validity:** Strict monotonic ordering (`Clean < FGSM < PGD-20 < PGD-50/EOT-8`, `Random <= FGSM`) holds across all `25/25` evaluated checkpoints.
 
 Complete numerical results and figures are tracked in [`report/tables/test_eval/paper_summary.md`](report/tables/test_eval/paper_summary.md), [`report/tables/test_eval/paired_stats.md`](report/tables/test_eval/paired_stats.md), and [`report/figures/paper/`](report/figures/paper/).
+
+![Held-out test loss decomposition](report/figures/paper/fig2_decomposition_heldout.png)
+*Held-out test loss decomposition (60 unseen clips, 3 seeds): under high-LR extended optimization (`5e-5`), post-peak adversarial loss increases (`+0.0096`) track ordinary clean target-alignment drift (`+0.0105`), while the perturbation gap (`Adv - Clean`) slightly narrows (`-0.0009`).*
 
 ## Experimental Protocol
 
@@ -37,6 +46,8 @@ Complete numerical results and figures are tracked in [`report/tables/test_eval/
 See [`docs/experimental_protocol.md`](docs/experimental_protocol.md) and [`docs/reproducibility.md`](docs/reproducibility.md) for full details.
 
 ## Quickstart
+
+> **Hardware & compute:** Full ViT-L/16 fine-tuning (`bfloat16` + TF32, microbatch 4, effective batch 8) ran on 24 GB NVIDIA RTX 4090 GPUs for 151 active GPU-hours total (~$155 cloud spend across all stages and pilots).
 
 Run `make help` to see all common setup, verification, replication, and paper-build targets:
 
@@ -130,6 +141,19 @@ vjepa2-robust-overfitting/
 ```
 
 > **Archival note:** This `main` branch is curated for external researchers. Complete chronological lab logs, preliminary hardware diagnostics, and pre-cleanup scripts are preserved on the [`raw`](https://github.com/ItsKaiwenDu/vjepa2-robust-overfitting/tree/raw) branch.
+
+## Citation
+
+If you build on this study, code, or checkpoints, please cite:
+
+```bibtex
+@misc{du2026vjepa2robustoverfitting,
+  title        = {Robust Overfitting in Adversarial Fine-Tuning of V-JEPA 2},
+  author       = {Kaiwen Du},
+  year         = {2026},
+  howpublished = {\url{https://github.com/ItsKaiwenDu/vjepa2-robust-overfitting}}
+}
+```
 
 ## Researcher & License
 

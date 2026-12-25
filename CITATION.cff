@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+type: software
+title: "Robust Overfitting in Adversarial Fine-Tuning of V-JEPA 2"
+message: "If you use this code, checkpoints, or paper in your research, please cite this work."
+authors:
+  - family-names: Du
+    given-names: Kaiwen
+repository-code: "https://github.com/ItsKaiwenDu/vjepa2-robust-overfitting"
+url: "https://huggingface.co/KaiwenDu/vjepa2-ucf101-robust-overfitting"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-24"
+keywords:
+  - V-JEPA 2
+  - robust overfitting
+  - adversarial fine-tuning
+  - self-supervised learning
+  - video representation learning
+  - UCF-101
+abstract: >-
+  Empirical study of robust overfitting during adversarial fine-tuning of V-JEPA 2 ViT-L/16
+  under its native masked latent L1 prediction objective with a frozen clean target encoder.
+  Includes reproducible training, PGD/EOT evaluation, linear-probe diagnostics, statistical
+  analysis, and paper source on source-group-disjoint UCF-101 splits.
