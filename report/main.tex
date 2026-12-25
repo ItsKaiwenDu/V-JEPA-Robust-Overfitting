@@ -3,6 +3,8 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
 \usepackage{microtype}
 \usepackage[section]{placeins}
 \usepackage[colorlinks=true,urlcolor=blue,citecolor=black,linkcolor=black]{hyperref}
@@ -32,7 +34,7 @@ In adversarially trained supervised classifiers, prolonged optimization routinel
 
 This structural difference raises an open empirical question: \emph{When V-JEPA~2 is adversarially fine-tuned under its own native masked latent prediction objective, does unseen-video adversarial performance deteriorate after peaking, and if so, why?} Specifically, if post-peak degradation occurs, does the model become more vulnerable to adversarial perturbations (as in supervised classifiers), or does a self-supervised predictive loss allow clean prediction drift and adversarial invariance to decouple?
 
-To isolate training dynamics without confounding teacher movement, we freeze the pretrained clean target encoder $f_{\bar{\theta}}$ and adversarially adapt only the context encoder $f_{\theta}$ and predictor $g_{\phi}$ against white-box $\ell_\infty$ pixel attacks ($\epsilon = 4/255$). We follow a three-stage split protocol on UCF-101~\cite{soomro2012ucf101}, partitioned by source video so clips from the same recording never appear in more than one split. Stage~1 explores one seed ($s=0$) on 20 validation clips to set hyperparameters and identify a high-learning-rate stress regime. Stage~2 tests both regimes ($\mathrm{lr}_{\mathrm{enc}} = 10^{-5}$ for 30 epochs vs.\ $\mathrm{lr}_{\mathrm{enc}} = 5 \times 10^{-5}$ for 50 epochs) across three independent seeds ($s \in \{11, 22, 33\}$) on a separate 20-clip confirmation split. Stage~3 evaluates all 25 saved checkpoints once on a held-out 60-clip test set using multi-step attacks, embedding-shift measurements, and linear probes.
+To isolate training dynamics without confounding teacher movement, we freeze the pretrained clean target encoder $f_{\bar{\theta}}$ and adversarially adapt only the context encoder $f_{\theta}$ and predictor $g_{\phi}$ against white-box $\ell_\infty$ pixel attacks ($\epsilon = 4/255$). We pair every adversarial run with a matched clean fine-tuning control to separate ordinary clean overfitting from adversarial-specific robust overfitting. We follow a three-stage split protocol on UCF-101, a 101-class human action video dataset~\cite{soomro2012ucf101}, partitioned by source video so clips from the same recording never appear in more than one split. Stage~1 explores one seed ($s=0$) on 20 validation clips to set hyperparameters and identify a high-learning-rate stress regime. Stage~2 tests both regimes ($\mathrm{lr}_{\mathrm{enc}} = 10^{-5}$ for 30 epochs vs.\ $\mathrm{lr}_{\mathrm{enc}} = 5 \times 10^{-5}$ for 50 epochs) across three independent seeds ($s \in \{11, 22, 33\}$) on a separate 20-clip confirmation split. Stage~3 evaluates all 25 saved checkpoints once on a held-out 60-clip test set using multi-step attacks, embedding-shift measurements, and linear probes.
 
 Our measurements establish three findings:
 \begin{enumerate}
@@ -57,7 +59,7 @@ Adversarial self-supervised learning has been explored in contrastive frameworks
 \section{Method and Experimental Protocol}
 
 \subsection{Native Masked Latent Prediction Objective and Loss Decomposition}
-Let $f_{\theta}$ denote the trainable ViT-L/16 context encoder, $g_{\phi}$ the trainable 12-layer predictor, and $f_{\bar{\theta}}$ the frozen clean target encoder from V-JEPA~2~\cite{assran2025vjepa2}. Following V-JEPA~2's multi-block spatiotemporal masking, each clean video clip $x \in [0,1]^{3 \times 16 \times 256 \times 256}$ is paired with context and target masks $M = (M_c, M_t)$. Target features are standardized across token channels and detached from gradient flow:
+Let $f_{\theta}$ denote the trainable ViT-L/16 context encoder, $g_{\phi}$ the trainable 12-layer predictor, and $f_{\bar{\theta}}$ the frozen clean target encoder from V-JEPA~2~\cite{assran2025vjepa2}. Following V-JEPA~2's multi-block spatiotemporal masking (hiding multiple contiguous 3D patch blocks across space and time), each clean video clip $x \in [0,1]^{3 \times 16 \times 256 \times 256}$ is paired with context and target masks $M = (M_c, M_t)$. Target features are standardized across token channels and detached from gradient flow:
 \begin{equation}
   y(x, M) = \operatorname{sg}\!\left[T_{M_t}\!\left(f_{\bar{\theta}}(\operatorname{norm}(x))\right)\right],
 \end{equation}
